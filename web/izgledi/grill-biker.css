@@ -1,0 +1,58 @@
+/* Moto garaža: rebrasti čelični lim, trkaće narančaste pruge i kromirani okretomjer. */
+@import url(../fonts/saira-stencil-one.css);
+@import url(../fonts/barlow-condensed-700.css);
+:root:root{
+ --fd:"saira-stencil-one",Impact,sans-serif;
+ --ft:"barlow-condensed-700",sans-serif;
+ --r1:6px;--r2:14px;--rc:6px;
+ --bg:#101215;--ink:#f5f6f7;--soft:#a7afb8;--card:#1a1e24;--line:#ffffff22;--price:#ff782e;
+ font-synthesis:none;
+}
+:is(h1,h2,h3,#brand){letter-spacing:.03em;line-height:1.02;text-transform:uppercase}
+#brand{font-size:23px}
+:root #stage{
+ color:#f5f6f7;
+ background:
+  linear-gradient(115deg,#0000 32%,#e05212 32% 35%,#ffffff 35% 36%,#e05212 36% 37.5%,#0000 37.5%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cg fill='%23ffffff' opacity='.06'%3E%3Cellipse cx='9' cy='9' rx='5' ry='2' transform='rotate(45 9 9)'/%3E%3Cellipse cx='27' cy='9' rx='5' ry='2' transform='rotate(-45 27 9)'/%3E%3Cellipse cx='9' cy='27' rx='5' ry='2' transform='rotate(-45 9 27)'/%3E%3Cellipse cx='27' cy='27' rx='5' ry='2' transform='rotate(45 27 27)'/%3E%3C/g%3E%3C/svg%3E") 0 0/36px 36px,
+  linear-gradient(160deg,#1d2128,#0d0f12);
+ border:2px solid #454d59;
+}
+/* Kromirani obruč okretomjera s crvenim poljem */
+.a1{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.16);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;
+ background:
+  radial-gradient(circle,#15181d 0 60%,#0000 61%),
+  conic-gradient(from -130deg,#cfd6de 0 180deg,#ff3b1f 180deg 250deg,#0000 250deg);
+ border:5px solid #9aa4b0;
+ box-shadow:0 0 0 2px #262b33,0 18px 34px #000c;
+}
+/* Kazaljka okretomjera prati položaj jela */
+.a2{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.04);aspect-ratio:1;translate:-50% -50%;
+ transition:transform .7s cubic-bezier(.25,1.3,.4,1);
+ transform:rotate(calc(-115deg + var(--at)*220deg));
+}
+.a2::before{
+ content:"";position:absolute;left:50%;top:6%;width:4px;height:44%;translate:-50% 0;
+ background:linear-gradient(#ff4d1c,#ff9a3c);border-radius:3px;
+}
+.dish{filter:drop-shadow(0 16px 16px #000c)}
+#floats{display:none}
+
+#copy h2{font-size:clamp(26px,8vw,44px)}
+#copy p{color:#c9d0d8;font-weight:400}
+#stage .round{border-color:#9aa4b0;background:#101215cc}
+#cats [aria-current=true]{background:#e05212;color:#fff}
+
+#intro{background:linear-gradient(115deg,#0000 38%,#e05212 38% 42%,#fff 42% 43%,#0000 43%),linear-gradient(160deg,#1f242c,#0c0e11)}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:6px solid #9aa4b0;background:#14171ccc}
+.hello{background:linear-gradient(#0000,#0c0e11f0 42%)}
+.hello h1{font-size:clamp(36px,11vw,82px)}.hello p{color:#ff9452}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+#cats [aria-current=true]{background:var(--red)}
+#copy h2{text-shadow:0 2px 10px #000d}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){#stage{--max:94vw}#copy{background:linear-gradient(#10121500,#101215eb 24%)}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){#copy{background:#101215e6;padding:26px 30px;border-radius:14px}}

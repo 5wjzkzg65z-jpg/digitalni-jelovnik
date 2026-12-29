@@ -1,0 +1,53 @@
+/* Teksaški BBQ: crveno-bijeli karirani papir za posluživanje na drvenom pultu uz teksašku zvijezdu. */
+@import url(../fonts/archivo-black.css);
+@import url(../fonts/barlow-500.css);
+:root:root{
+ --fd:"archivo-black",Impact,sans-serif;
+ --ft:"barlow-500",system-ui,sans-serif;
+ --r1:10px;--r2:18px;--rc:10px;
+ --bg:#faf3e6;--ink:#24140e;--soft:#664c3e;--card:#ffffff;--line:#24140e1f;--price:#b8281c;
+ font-synthesis:none;
+}
+:is(h1,h2,h3,#brand){text-transform:uppercase;letter-spacing:-.01em;line-height:1.04}
+#brand{font-size:20px}
+:root #stage{
+ color:#24140e;
+ background:
+  repeating-linear-gradient(90deg,#eadbc2 0 38px,#e0ceaf 38px 40px),
+  #efe1c9;
+ border:2px solid #8c4a27;
+}
+/* Zvijezda Teksasa u krugu iza jela */
+.a1{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.16);aspect-ratio:1;translate:-50% -50%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='92' fill='%23fff9ed' stroke='%23b8281c' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='82' fill='none' stroke='%231d3b6e' stroke-width='2' stroke-dasharray='6 5'/%3E%3Cpolygon points='100,24 118,76 174,76 128,109 146,162 100,130 54,162 72,109 26,76 82,76' fill='%23b8281c' opacity='.22'/%3E%3C/svg%3E") 50% 50%/100% 100% no-repeat;
+}
+/* Crveno-bijeli karirani mesarski papir na liniji pulta */
+.a2{
+ left:0;right:0;top:var(--pult);height:28px;
+ background:
+  conic-gradient(#c92a1d 25%,#ffffff 0 50%,#f29b94 0 75%,#ffffff 0) 0 0/22px 22px;
+ border-top:2px solid #b8281c;
+ border-bottom:3px solid #5e3219;
+}
+/* Drveni pult ispod papira */
+.a3{
+ left:0;right:0;top:calc(var(--pult) + 28px);bottom:0;
+ background:linear-gradient(180deg,#fdf7ec,#f2e4cc);
+}
+.dish{filter:drop-shadow(0 12px 12px #3b1c0b33)}
+#floats{display:none}
+
+#copy{color:#24140e;padding-bottom:8px}
+#copy h2{font-size:clamp(22px,7vw,38px);color:#8f1b11}
+#copy p{color:#4d372b;margin:5px auto 10px}
+#stage .round{border-color:#8c4a2766;background:#ffffffd9;color:#24140e}
+#cats [aria-current=true]{background:#b8281c;color:#fff}
+
+#intro{background:conic-gradient(#c92a1d 25%,#fff 0 50%,#f29b94 0 75%,#fff 0) 0 0/32px 32px;color:#24140e}
+#intro::before{content:"";position:absolute;inset:18px;background:#faf3e6;border:3px solid #1d3b6e;border-radius:14px}
+#iArt,#intro .hello{z-index:2}
+.hello{background:none;color:#24140e;padding-inline:32px}
+.hello h1{color:#b8281c;font-size:clamp(32px,9.8vw,72px)}.hello p{color:#1d3b6e;font-weight:600}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){:root #stage{--C:calc(var(--ch) + 32px)}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#copy{background:#ffffffeb;padding:28px 32px 20px;border-radius:14px;border:2px solid #8c4a274d}}

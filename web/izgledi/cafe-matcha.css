@@ -1,0 +1,324 @@
+@import url(../fonts/tenor-sans.css);
+@import url(../fonts/jost-500.css);
+
+/* Kyoto čajana (Sakura & Matcha) — tema: day, lay: mirno */
+:root:root{
+ --fd:"tenor-sans",Georgia,serif;
+ --ft:"jost-500",system-ui,sans-serif;
+ --bg:#f5f0e5;
+ --ink:#1d231b;
+ --soft:#586153;
+ --card:#fbf8f1;
+ --line:#26322221;
+ --price:#356327;
+ --r1:6px;
+ --r2:14px;
+ --rc:6px;
+ --lift:30px;
+ --washi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%238c7d63' stroke-opacity='.1' stroke-width='.7'%3E%3Cpath d='M6 18c22 4 38-3 62 2M64 42c24-5 42 3 66-2M12 78c28 5 48-4 82 3M34 114c24-4 52 5 78-1M24 8c-3 26 4 48-2 74M98 16c4 28-3 54 2 88M54 92c14 3 26-2 42 2'/%3E%3C/g%3E%3C/svg%3E");
+ color-scheme:light;
+ font-synthesis:none;
+}
+
+:root :is(h1,h2,h3,#brand){
+ font-family:var(--fd);
+ font-weight:400;
+ letter-spacing:.03em;
+ line-height:1.14;
+}
+#brand{letter-spacing:.05em;text-transform:uppercase;font-size:19px}
+header{border-bottom:1px solid var(--line)}
+
+/* Kategorije kao bambusove pločice */
+#cats{background:var(--bg);border-bottom:1px solid #8c724d24}
+#cats button{
+ letter-spacing:.04em;
+ font-size:14.5px;
+ border:1px solid transparent;
+ transition:background .25s,color .25s,border-color .25s;
+}
+#cats [aria-current=true]{
+ background:var(--ink);
+ color:var(--card);
+ border-color:#8c724d55;
+ box-shadow:0 3px 10px #1d231b1a;
+}
+
+/* Pozornica: ručni washi papir, tokonoma mirnoća */
+:root:root #stage{
+ --pod:14px;
+ color:var(--ink);
+ background:
+  var(--washi),
+  radial-gradient(circle at var(--mx) var(--my),#fffdf8 0%,#f7f2e6 44%,#ebe3d1 80%,#e2d8c3 100%);
+ border:1px solid #9c7e544a;
+ box-shadow:inset 0 0 0 4px #fbf8f199,0 14px 34px #2c241614;
+}
+
+/* a1: Izlazeće sunce u boji cinobera iza slastice */
+#scene .a1{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*.96);
+ height:calc(var(--s)*.96);
+ translate:-50% -50%;
+ border-radius:50%;
+ background:
+  radial-gradient(circle at 38% 34%,#e0554a 0%,#cc3d33 58%,#b63229 100%);
+ box-shadow:0 0 0 10px #4a7c3a14,0 0 42px #cc3d3324;
+ opacity:.9;
+}
+
+/* a3: Ceremonijalni matcha enso krug oko sunca */
+#scene .a3{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.28);
+ height:calc(var(--s)*1.28);
+ translate:-50% -50%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cpath d='M110 16a94 94 0 1 1-69 30.5' fill='none' stroke='%234a7c3a' stroke-opacity='.34' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M110 25a85 85 0 1 1-52 17.8' fill='none' stroke='%234a7c3a' stroke-opacity='.16' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='110' cy='110' r='78' fill='none' stroke='%23b58c4f' stroke-opacity='.36' stroke-width='1.1' stroke-dasharray='3 6'/%3E%3C/svg%3E") center/contain no-repeat;
+ rotate:calc(var(--turn,0)*-26deg);
+ transition:rotate 1.1s cubic-bezier(.2,.75,.2,1);
+}
+
+/* a2: Nježna grana trešnjina cvijeta (sakura) */
+#scene .a2{
+ right:24px;
+ top:6px;
+ width:min(58vw,250px);
+ aspect-ratio:260/175;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 175'%3E%3Cg fill='none' stroke='%23543d31' stroke-linecap='round'%3E%3Cpath stroke-width='3.6' d='M262 18c-46 10-86 28-132 54-30 17-58 26-88 30'/%3E%3Cpath stroke-width='2.2' d='M178 46c-14 22-30 38-54 50M130 72c-16-8-34-10-54-6M206 32c-8 16-12 30-10 46'/%3E%3C/g%3E%3Cg fill='%235d8c47'%3E%3Cellipse cx='152' cy='52' rx='7' ry='3.2' transform='rotate(-28 152 52)'/%3E%3Cellipse cx='96' cy='64' rx='6.5' ry='3' transform='rotate(18 96 64)'/%3E%3Cellipse cx='64' cy='96' rx='6.5' ry='2.8' transform='rotate(-15 64 96)'/%3E%3C/g%3E%3Cg fill='%23f8c6d0' stroke='%23e896a8' stroke-width='.7'%3E%3Cg transform='translate(124 72)'%3E%3Ccircle cy='-10' r='6.5'/%3E%3Ccircle cx='9.5' cy='-3' r='6.5'/%3E%3Ccircle cx='6' cy='8' r='6.5'/%3E%3Ccircle cx='-6' cy='8' r='6.5'/%3E%3Ccircle cx='-9.5' cy='-3' r='6.5'/%3E%3Ccircle r='3.6' fill='%23c73b42' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(188 74) scale(.86)'%3E%3Ccircle cy='-10' r='6.5'/%3E%3Ccircle cx='9.5' cy='-3' r='6.5'/%3E%3Ccircle cx='6' cy='8' r='6.5'/%3E%3Ccircle cx='-6' cy='8' r='6.5'/%3E%3Ccircle cx='-9.5' cy='-3' r='6.5'/%3E%3Ccircle r='3.6' fill='%23c73b42' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(74 66) scale(.78)'%3E%3Ccircle cy='-10' r='6.5'/%3E%3Ccircle cx='9.5' cy='-3' r='6.5'/%3E%3Ccircle cx='6' cy='8' r='6.5'/%3E%3Ccircle cx='-6' cy='8' r='6.5'/%3E%3Ccircle cx='-9.5' cy='-3' r='6.5'/%3E%3Ccircle r='3.5' fill='%23c73b42' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(44 101) scale(.68)'%3E%3Ccircle cy='-10' r='6.5'/%3E%3Ccircle cx='9.5' cy='-3' r='6.5'/%3E%3Ccircle cx='6' cy='8' r='6.5'/%3E%3Ccircle cx='-6' cy='8' r='6.5'/%3E%3Ccircle cx='-9.5' cy='-3' r='6.5'/%3E%3Ccircle r='3.5' fill='%23c73b42' stroke='none'/%3E%3C/g%3E%3Ccircle cx='158' cy='86' r='4.5' fill='%23f39fb1'/%3E%3Ccircle cx='104' cy='96' r='4' fill='%23f39fb1'/%3E%3C/g%3E%3C/svg%3E") right top/contain no-repeat;
+ transform-origin:100% 10%;
+ animation:sakuraBreeze 8s ease-in-out infinite alternate;
+}
+@keyframes sakuraBreeze{
+ from{transform:rotate(-1.6deg)}
+ to{transform:rotate(2.2deg)}
+}
+
+/* a4: Latice sakure u mirnom letu */
+#scene .a4{
+ inset:12px 36px 38%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 150'%3E%3Cg fill='%23f2a7b8' fill-opacity='.55'%3E%3Cpath d='M38 28c5-4 11 1 8 7-3 5-10 4-11-1 0-3 1-5 3-6z'/%3E%3Cpath d='M96 52c6-3 10 3 6 8-4 4-10 2-10-3 0-2 2-4 4-5z'/%3E%3Cpath d='M168 112c5-4 11 1 8 7-3 5-10 4-11-1 0-3 1-5 3-6z'/%3E%3Cpath d='M62 118c4-4 9 0 7 5-2 4-8 4-9 0 0-2 1-4 2-5z'/%3E%3Cpath d='M204 48c5-3 9 2 6 7-3 4-9 2-9-2 0-2 1-4 3-5z'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;
+}
+
+/* a5: Seigaiha vodeni žig pri dnu tokonome */
+#scene .a5{
+ inset:auto 0 0;
+ height:44%;
+ background:
+  linear-gradient(#f5f0e500,#f4eee1eb 42%,#efe7d6),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36' viewBox='0 0 72 36'%3E%3Cg fill='none' stroke='%234a7c3a' stroke-opacity='.11' stroke-width='1'%3E%3Ccircle cx='36' cy='36' r='10'/%3E%3Ccircle cx='36' cy='36' r='18'/%3E%3Ccircle cx='36' cy='36' r='26'/%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3Ccircle cx='0' cy='36' r='18'/%3E%3Ccircle cx='0' cy='36' r='26'/%3E%3Ccircle cx='72' cy='36' r='18'/%3E%3Ccircle cx='72' cy='36' r='26'/%3E%3C/g%3E%3C/svg%3E") 0 100%/72px 36px;
+}
+
+/* b1, b2: Drvene shoji rešetkaste pregrade na lijevom i desnom rubu koje klize prema van na .mijena */
+#front .b1,#front .b2{
+ top:0;
+ bottom:0;
+ width:30px;
+ background:
+  repeating-linear-gradient(180deg,#a67c4e 0 2.5px,#0000 2.5px 46px),
+  repeating-linear-gradient(90deg,#a67c4e 0 2px,#fcf9f2d9 2px 13px,#a67c4e 13px 15px,#fcf9f2d9 15px 27px);
+ box-shadow:0 0 16px #2b21131a;
+}
+#front .b1{
+ left:0;
+ border-right:3.5px solid #8e653a;
+}
+#front .b2{
+ right:0;
+ border-left:3.5px solid #8e653a;
+}
+#stage.mijena #front .b1{animation:shojiLeft .82s cubic-bezier(.2,.82,.22,1) both}
+#stage.mijena #front .b2{animation:shojiRight .82s cubic-bezier(.2,.82,.22,1) both}
+@keyframes shojiLeft{
+ 0%{transform:translateX(78%)}
+ 100%{transform:translateX(0)}
+}
+@keyframes shojiRight{
+ 0%{transform:translateX(-78%)}
+ 100%{transform:translateX(0)}
+}
+
+/* rbr: Cinober crveni kvadratni hanko pečat */
+.rbr{
+ display:grid;
+ place-items:center;
+ position:absolute;
+ left:42px;
+ top:16px;
+ width:42px;
+ height:42px;
+ background:#c6372d;
+ color:#fff8f0;
+ border:2px solid #a52820;
+ outline:1.5px solid #fff8f0bf;
+ outline-offset:-4px;
+ border-radius:3px;
+ font:700 15px/1 var(--fd);
+ letter-spacing:.02em;
+ box-shadow:0 3px 10px #8f231b2b;
+}
+.rbr i{
+ display:block;
+ font-style:normal;
+ font-size:9.5px;
+ opacity:.88;
+ margin-top:1px;
+}
+#stage.mijena .rbr{animation:hankoStamp .48s cubic-bezier(.22,1.25,.36,1) both}
+@keyframes hankoStamp{
+ 0%{scale:1.26;opacity:.35;rotate:-6deg}
+ 100%{scale:1;opacity:1;rotate:0deg}
+}
+
+/* tocke: Mirno kamenje u zen vrtu */
+.tocke{
+ display:flex;
+ gap:6px;
+ position:absolute;
+ left:50%;
+ top:16px;
+ translate:-50% 0;
+}
+.tocke i{
+ width:6px;
+ height:6px;
+ border-radius:50%;
+ background:#1d231b29;
+ transition:width .3s,background .3s;
+}
+.tocke i.on{
+ width:20px;
+ border-radius:4px;
+ background:#4a7c3a;
+}
+
+/* Tekst i gumbi na pozornici */
+#copy{padding:0 40px 16px}
+#copy h2{
+ color:var(--ink);
+ font-size:clamp(23px,6.8vw,38px);
+ letter-spacing:.035em;
+}
+#copy p{
+ color:var(--soft);
+ font-size:15.5px;
+ line-height:1.45;
+}
+.badge{
+ background:#eef4ea;
+ color:#2f5723;
+ border:1px solid #4a7c3a40;
+ border-radius:4px;
+ letter-spacing:.03em;
+}
+.badge.deal{
+ background:#fbe6e3;
+ color:#9e2820;
+ border-color:#c6372d40;
+}
+.main{
+ background:var(--red);
+ color:var(--on);
+ border:1px solid #0000001a;
+ box-shadow:0 4px 14px color-mix(in srgb,var(--red) 30%,transparent);
+ letter-spacing:.03em;
+}
+#stage .round{
+ border-color:#8e653a66;
+ background:#fbf8f1cc;
+ color:var(--ink);
+}
+.mini button{color:#355929;text-decoration-color:#4a7c3a77}
+
+/* Popis, kartice i donja traka */
+#q,.chip,#lang{border-color:#8e653a38;background:var(--card)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--card)}
+#rows h3{
+ border-left:3px solid #c6372d;
+ padding-left:10px;
+ letter-spacing:.04em;
+}
+.row{border-bottom-color:#8e653a26}
+#dock{
+ background:color-mix(in srgb,var(--card) 95%,transparent);
+ border-top:1px solid #8e653a33;
+}
+
+/* Intro zaslon dobrodošlice */
+:root:root #intro{
+ color:var(--ink);
+ background:
+  var(--washi),
+  radial-gradient(circle at 50% 36%,#fffdf8 0%,#f4ede0 52%,#e4dac5 100%);
+}
+:root:root #intro::before{
+ content:"";
+ position:absolute;
+ inset:12px;
+ border:1px solid #9c7e5459;
+ pointer-events:none;
+ z-index:2;
+}
+#iArt::before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:36%;
+ width:min(76vw,44svh);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ border-radius:50%;
+ background:radial-gradient(circle at 38% 34%,#e0554a 0%,#c6372d 62%,#b22e25 100%);
+ box-shadow:0 0 0 16px #4a7c3a17,0 0 50px #c6372d24;
+ pointer-events:none;
+}
+:root:root #intro .embers{
+ display:block;
+ background:
+  radial-gradient(ellipse 5px 3px at center,#f4a6b8 65%,#0000 72%) 0 0/110px 140px,
+  radial-gradient(ellipse 4px 2.5px at center,#f8c6d2 65%,#0000 72%) 52px 66px/150px 180px;
+ opacity:.75;
+}
+:root:root .hello{
+ z-index:3;
+ background:linear-gradient(#f5f0e500,#f5f0e5eb 38%,#f5f0e5);
+}
+:root:root .hello h1{color:var(--ink);letter-spacing:.04em}
+:root:root .hello p{color:var(--soft)}
+
+/* Računalo (široki zaslon): opis lijevo unutar shoji okvira, slastica desno */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #front .b1,#front .b2{
+  width:44px;
+  background:
+   repeating-linear-gradient(180deg,#a67c4e 0 3px,#0000 3px 56px),
+   repeating-linear-gradient(90deg,#a67c4e 0 2px,#fcf9f2d9 2px 19px,#a67c4e 19px 21.5px,#fcf9f2d9 21.5px 41px);
+ }
+ #copy{
+  left:calc(5% + 26px);
+  width:36%;
+  padding:0;
+ }
+ #copy h2{font-size:clamp(38px,4.4vw,68px)}
+ #scene .a2{
+  right:48px;
+  top:10px;
+  width:min(32vw,360px);
+ }
+ #scene .a5{height:32%}
+ .rbr{
+  left:calc(var(--mx) - var(--s)*.64);
+  top:12%;
+  width:48px;
+  height:48px;
+  font-size:16px;
+ }
+ .tocke{
+  left:calc(5% + 26px);
+  top:auto;
+  bottom:26px;
+  translate:0 0;
+ }
+}

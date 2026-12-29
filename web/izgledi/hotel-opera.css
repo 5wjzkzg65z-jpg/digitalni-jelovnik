@@ -1,0 +1,47 @@
+/* Carska opera: grimizni baršun carske lože, pozlaćene štukature i sjaj kristalnog lustera. */
+@import url(../fonts/cinzel-decorative-700.css);
+@import url(../fonts/cormorant-garamond-500.css);
+:root:root{
+ --fd:"cinzel-decorative-700",Georgia,serif;
+ --ft:"cormorant-garamond-500",Georgia,serif;
+ --r1:6px;--r2:16px;--rc:6px;
+ --bg:#120407;--ink:#faf0dc;--soft:#cbb0b4;--card:#21080e;--line:#e6be6a36;--price:#f2cd7d;
+ font-synthesis:none;
+}
+body{font-size:17.5px}
+#brand{font-size:19px}
+:root #stage{
+ color:#faf0dc;
+ background:
+  radial-gradient(ellipse at var(--mx) 12%,#ffd98a38 0%,#0000 52%),
+  radial-gradient(circle at var(--mx) var(--my),#630e1d 0%,#2b060d 58%,#130306 100%);
+ border:2px solid #d9af57;
+ box-shadow:inset 0 0 0 6px #1c0509,inset 0 0 0 7.5px #d9af5766;
+}
+/* Kristalni luster na vrhu iznad jela */
+.a1{
+ left:var(--mx);top:0;width:120px;height:64px;translate:-50% 0;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 64'%3E%3Cg fill='none' stroke='%23f2cd7d' stroke-width='1.5'%3E%3Cline x1='60' y1='0' x2='60' y2='14'/%3E%3Cpath d='M20 18c20 14 60 14 80 0M28 28c16 12 48 12 64 0M40 38c10 8 30 8 40 0'/%3E%3C/g%3E%3Cg fill='%23fff8e3'%3E%3Ccircle cx='20' cy='18' r='2.5'/%3E%3Ccircle cx='40' cy='24' r='2.5'/%3E%3Ccircle cx='60' cy='26' r='3'/%3E%3Ccircle cx='80' cy='24' r='2.5'/%3E%3Ccircle cx='100' cy='18' r='2.5'/%3E%3Ccircle cx='60' cy='48' r='3.5'/%3E%3C/g%3E%3C/svg%3E") 50% 0/100% 100% no-repeat;
+ filter:drop-shadow(0 4px 12px #ffd47899);
+}
+/* Pozlaćeni štukaturni medaljon iza tanjura */
+.a2{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.18);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;
+ border:2px solid #e6be6a;
+ box-shadow:0 0 0 6px #330810,0 0 0 8px #e6be6a66,0 18px 36px #000c;
+}
+.dish{filter:drop-shadow(0 18px 18px #000c)}
+#floats{display:none}
+
+#copy h2{font-size:clamp(22px,6.8vw,38px);color:#fae6b6}
+#copy p{color:#e0c8cb;font-size:18px}
+#stage .round{border-color:#e6be6a88;background:#1a0509aa}
+#cats [aria-current=true]{background:#a61c2e;color:#fff;border:1px solid #e6be6a80}
+
+#intro{background:radial-gradient(circle at 50% 34%,#6b1020,#120306 72%);border:2px solid #d9af57}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid #e6be6a;box-shadow:0 0 0 7px #24060b,0 0 0 9px #e6be6a55}
+.hello{background:linear-gradient(#0000,#120306eb 42%)}
+.hello h1{color:#fae6b6;font-size:clamp(32px,9.6vw,72px)}.hello p{color:#e6be6a}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){:root #stage{--lift:28px;--pod:18px;--puni:.82}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#copy{background:#1c050ad9;padding:30px 34px 22px;border:1px solid #d9af5766;border-radius:8px}}

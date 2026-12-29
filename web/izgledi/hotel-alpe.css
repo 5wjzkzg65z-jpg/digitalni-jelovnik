@@ -1,0 +1,402 @@
+@import url(../fonts/gloock.css);
+@import url(../fonts/inter-tight-500.css);
+
+/* Planinski chalet · Chalet Snježni Vrh (hotel-alpe)
+   Five-star Alpine chalet: warm brushed larch timber frame, twilight snow-capped peaks & stars,
+   soft hearth firelight rising from below & subtle geometric Alpine woodcut border (mirno). */
+
+:root:root {
+  --fd:"gloock", Georgia, serif;
+  --ft: "inter-tight-500", system-ui, sans-serif;
+  --bg: #100c0a;
+  --ink: #f7f1e8;
+  --soft: #c7b8a6;
+  --card: #1b1411;
+  --line: #e5be9029;
+  --price: #f39d5c;
+  --r1: 10px;
+  --r2: 18px;
+  --rc: 8px;
+  --lift: 28px;
+  font-synthesis: none;
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 85% 40% at 50% 100%, #401e0e45, transparent 70%),
+    linear-gradient(180deg, #0e0b09, #140f0c);
+}
+
+:is(h1, h2, h3, #brand) {
+  letter-spacing: .005em;
+}
+
+/* ---------- Header & Categories ---------- */
+header {
+  border-bottom: 1px solid #e5be9021;
+}
+
+#brand {
+  color: #faf3e8;
+}
+
+#tableTag {
+  color: #e49b62;
+  font-size: 13px;
+}
+
+#lang {
+  background: #1f1713;
+  border-color: #e5be903b;
+  color: #f7f1e8;
+}
+
+#cats {
+  background: #100c0aeb;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e5be901c;
+}
+
+#cats button {
+  color: #c2b29f;
+  border: 1px solid transparent;
+  padding: 9px 15px;
+}
+
+#cats [aria-current=true] {
+  background: linear-gradient(180deg, #4f2c18, #301a0e);
+  color: #fff3e3;
+  border-color: #e2955675;
+  box-shadow: 0 4px 14px #0008, inset 0 1px 0 #ffc79629;
+}
+
+/* ---------- Intro Splash ---------- */
+#intro {
+  background:
+    radial-gradient(ellipse 80% 36% at 50% 100%, #8a3a1466, transparent 66%),
+    radial-gradient(circle at 50% 32%, #1d3557 0%, #101d33 44%, #0d0908 82%);
+  color: #f7f1e8;
+}
+
+#intro .embers {
+  display: block;
+  background:
+    radial-gradient(circle, #fff8f0cc 0 1.4px, transparent 2.8px) 0 0 / 96px 128px,
+    radial-gradient(circle, #dce9f8aa 0 1px, transparent 2.2px) 44px 56px / 136px 168px;
+  animation: snowFall 12s linear infinite;
+  opacity: .5;
+}
+
+@keyframes snowFall {
+  to { background-position: 24px 256px, -18px 336px; }
+}
+
+#iArt::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: min(82vw, 48svh);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpath fill='%23162a47' d='M0 175l48-56 32 28 46-66 42 52 34-34 38 46v95H0z'/%3E%3Cpath fill='%23eef4fb' opacity='.85' d='M126 81l18 22-16 8-13-11-11 9-9-6zM48 119l15 14-14 6-12-7zM196 105l16 20-16 5-11-11z'/%3E%3Cpath fill='%23f7b38a' opacity='.4' d='M126 81l18 22-16 8-2-30z'/%3E%3C/svg%3E") center / cover no-repeat,
+    linear-gradient(180deg, #091326 0%, #1b3358 55%, #5c4657 80%, #24150e 100%);
+  border: 9px solid #4d2e19;
+  outline: 1px solid #e3a26966;
+  box-shadow:
+    inset 0 0 0 2px #c8874e55,
+    0 24px 60px #000c,
+    0 12px 50px #ff6e2430;
+  pointer-events: none;
+}
+
+#iArt > .cloche:not(.logo) {
+  animation: reveal 1.6s cubic-bezier(.2, .7, .2, 1) both;
+  transition: transform .9s cubic-bezier(.45, -.15, .3, 1), opacity .4s .4s;
+  transform-origin: 70% 30%;
+}
+
+#intro.gone {
+  transition: opacity .5s .75s, scale .5s .75s;
+}
+
+#intro.gone .cloche {
+  transform: translate(46%, -70%) scale(1.25) rotate(34deg);
+  opacity: 0;
+}
+
+.hello {
+  background: linear-gradient(transparent, #120c09eb 42%, #0d0806 100%);
+}
+
+.hello h1 {
+  color: #fbf4ea;
+  text-shadow: 0 3px 22px #000b;
+}
+
+.hello p {
+  color: #dfcbb5;
+}
+
+.hello .main {
+  background: linear-gradient(180deg, #db7534, #ac4e18);
+  color: #fff9f2;
+  border: 1px solid #f2a76f;
+  box-shadow: 0 10px 28px #0009, 0 0 24px #ff6d2238;
+}
+
+/* ---------- Stage: Alpine Chalet Panoramic Window & Hearth ---------- */
+:root #stage {
+  --sill: calc(100% - var(--ch, 236px) - 8px);
+  color: #f7f1e8;
+  border: 1px solid #c9884d59;
+  box-shadow: 0 22px 52px #000b;
+  background:
+    linear-gradient(180deg,
+      #071021 0%,
+      #102241 24%,
+      #223b60 44%,
+      #54475d 58%,
+      #241610 68%,
+      #150d09 100%);
+}
+
+/* a1: Crisp Alpine twilight stars & rosy alpenglow */
+#scene .a1 {
+  inset: 14px 14px calc(100% - var(--sill)) 14px;
+  background:
+    radial-gradient(circle at 18% 18%, #fff 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 33% 11%, #fffc 0 1px, transparent 2px),
+    radial-gradient(circle at 49% 21%, #fffe 0 1.3px, transparent 2.4px),
+    radial-gradient(circle at 67% 14%, #fffb 0 1.1px, transparent 2px),
+    radial-gradient(circle at 82% 22%, #fffd 0 1.4px, transparent 2.5px),
+    radial-gradient(circle at 75% 32%, #fff9 0 1px, transparent 2px),
+    radial-gradient(circle at 26% 31%, #fff9 0 1px, transparent 2px),
+    radial-gradient(ellipse 85% 38% at 54% 78%, #f0956d45, transparent 72%);
+}
+
+/* a2: Panoramic snow-capped Alpine peaks & spruce foothills */
+#scene .a2 {
+  left: 10px;
+  right: 10px;
+  bottom: calc(100% - var(--sill));
+  height: min(62%, 340px);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 220' preserveAspectRatio='none'%3E%3Cpath fill='%23162844' d='M0 220V138l54-46 42 30 68-68 54 48 48-34 62 52 78-76 62 58 54-44 64 56 68-54 66 56v64z'/%3E%3Cpath fill='%23274166' d='M164 54l-46 48 28 8 18-16 14 14 40-6zM406 44l-54 58 34 10 20-20 18 18 44-8zM654 60l-46 48 30 8 16-14 22 14 44-12z'/%3E%3Cpath fill='%23eef4fb' opacity='.9' d='M164 54l32 28-18 10-14-14-14 12-10-6zM406 44l40 36-22 12-18-18-16 14-14-8zM54 92l24 18-16 7-12-9-12 7zM522 58l28 24-18 8-10-10-14 9zM654 60l34 28-18 10-16-14-14 10z'/%3E%3Cpath fill='%23f9b995' opacity='.42' d='M164 54l32 28-18 10-14-38zM406 44l40 36-22 12-18-48zM654 60l34 28-18 10-16-38z'/%3E%3Cpath fill='%230b131e' d='M0 220v-44l18-16 14 14 16-20 15 18 18-14 16 16 20-22 16 19 22-17 18 18 20-24 18 22 22-16 19 18 24-22 18 20 22-15 18 16 24-24 20 22 22-18 18 17 24-20 19 18 22-16 20 18 24-22 20 20 24-16 20 17 26-20 22 20 24-15 18 16 19-14v40z'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 680px 100%;
+  background-position: calc(50% + var(--turn, 0) * -22px) 100%;
+  transition: background-position 1.05s cubic-bezier(.22, .75, .2, 1);
+}
+
+/* a3: Brushed larch wood chalet window mullions & lower larch wainscoting sill */
+#scene .a3 {
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 22%, #29180d88 22.2% 22.8%, transparent 23%, transparent 77%, #29180d88 77.2% 77.8%, transparent 78%) 0 0 / 100% var(--sill) no-repeat,
+    repeating-linear-gradient(180deg, #21130b 0 8px, #1b1009 8px 17px, #27170d 17px 23px) 0 var(--sill) / 100% calc(100% - var(--sill)) no-repeat;
+}
+
+/* Timber window sill beam at var(--sill) */
+#scene .a4 {
+  left: 0;
+  right: 0;
+  top: calc(var(--sill) - 6px);
+  height: 14px;
+  background:
+    repeating-linear-gradient(90deg, #5c381f 0 34px, #4b2d18 34px 68px, #684125 68px 102px);
+  border-top: 1px solid #e3a26875;
+  border-bottom: 2px solid #0e0805;
+  box-shadow: 0 8px 20px #000a;
+}
+
+/* a5: Soft warm hearth firelight glow rising from the bottom */
+#scene .a5 {
+  inset: auto -12% -10% -12%;
+  height: 62%;
+  background:
+    radial-gradient(ellipse 68% 72% at 50% 100%, #ff772459 0%, #d44d132b 46%, transparent 74%);
+  animation: hearthGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes hearthGlow {
+  from { opacity: .76; transform: scaleY(.96); }
+  to { opacity: 1; transform: scaleY(1.05); }
+}
+
+#stage.mijena #scene .a5 {
+  animation: hearthFlare .75s ease-out;
+}
+
+@keyframes hearthFlare {
+  0% { opacity: .7; }
+  38% { opacity: 1; filter: brightness(1.3); }
+  100% { opacity: .9; }
+}
+
+/* b1: Brushed larch wood outer frame & geometric Alpine chalet woodcut border */
+#front .b1 {
+  inset: 0;
+  box-shadow:
+    inset 0 0 0 10px #3a2213,
+    inset 0 0 0 11px #d9975b59,
+    inset 0 12px 26px #0008;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='14' viewBox='0 0 48 14'%3E%3Cg fill='none' stroke='%23e8aa70' stroke-width='1' opacity='.52'%3E%3Cpath d='M0 7l6-5 6 5-6 5zM24 2l5 5-5 5-5-5zM36 7l6-5 6 5-6 5z'/%3E%3Ccircle cx='24' cy='7' r='1.3' fill='%23e8aa70'/%3E%3C/g%3E%3C/svg%3E") 0 12px / 48px 14px repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='14' viewBox='0 0 48 14'%3E%3Cg fill='none' stroke='%23e8aa70' stroke-width='1' opacity='.42'%3E%3Cpath d='M0 7l6-5 6 5-6 5zM24 2l5 5-5 5-5-5zM36 7l6-5 6 5-6 5z'/%3E%3Ccircle cx='24' cy='7' r='1.3' fill='%23e8aa70'/%3E%3C/g%3E%3C/svg%3E") 0 calc(100% - 11px) / 48px 14px repeat-x;
+}
+
+/* ---------- Chalet Course Marker ---------- */
+#note .rbr {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  position: absolute;
+  top: 28px;
+  right: 20px;
+  padding: 4px 11px;
+  border-radius: 6px;
+  background: #1b120dcc;
+  border: 1px solid #e3a2684d;
+  font: 500 12.5px/1.2 var(--ft);
+  letter-spacing: .06em;
+  color: #f3c89b;
+}
+
+#note .rbr i {
+  font-style: normal;
+  opacity: .65;
+}
+
+/* ---------- Copy & Controls ---------- */
+#copy {
+  padding-bottom: 22px;
+}
+
+#copy h2 {
+  color: #fbf5ec;
+  text-shadow: 0 2px 16px #0c0705d9;
+}
+
+#copy p {
+  color: #dfd0be;
+  text-shadow: 0 1px 10px #0c0705cc;
+}
+
+.badge {
+  background: #2b1b12;
+  color: #f7caa0;
+  border: 1px solid #e3a26859;
+  border-radius: 6px;
+}
+
+.badge.deal {
+  background: linear-gradient(135deg, #f09e59, #c46322);
+  color: #1a0c05;
+  border-color: #fbc693;
+}
+
+#stage .round {
+  color: #f7e6d2;
+  border-color: #e5be9059;
+  background: #1e130db8;
+}
+
+.acts .main {
+  background: linear-gradient(180deg, #dc7635, #ab4e18);
+  color: #fff9f2;
+  border: 1px solid #f0a46b;
+  box-shadow: 0 6px 20px #0008, 0 0 18px #ff6e222e;
+}
+
+.mini button {
+  color: #ecc39b;
+  text-decoration-color: #e3a26875;
+}
+
+/* Desktop: Wide Alpine chalet picture window right, warm larch timber & hearth glow left */
+@media (min-width:900px) and (min-aspect-ratio:1/1) {
+  :root #stage {
+    --sill: 83%;
+  }
+  #scene .a3 {
+    background:
+      linear-gradient(90deg, #160e09eb 0%, #160e09c7 36%, transparent 48%) 0 0 / 100% var(--sill) no-repeat,
+      linear-gradient(90deg, transparent 45%, #362012aa 45.2% 45.7%, transparent 46%, transparent 72%, #36201277 72.2% 72.6%, transparent 72.9%) 0 0 / 100% var(--sill) no-repeat,
+      repeating-linear-gradient(180deg, #21130b 0 9px, #1a0f09 9px 18px, #27170d 18px 25px) 0 var(--sill) / 100% calc(100% - var(--sill)) no-repeat;
+  }
+  #note .rbr {
+    top: 32px;
+    right: 28px;
+    font-size: 13.5px;
+  }
+  #copy {
+    padding: 0;
+  }
+  #copy h2 {
+    font-size: clamp(40px, 4.5vw, 68px);
+  }
+  #copy p {
+    color: #e6d8c7;
+    font-size: 18px;
+  }
+}
+
+/* ---------- Below-Stage List, Dock & Sheets ---------- */
+#q {
+  background: #1b1411;
+  border-color: #e5be9036;
+  color: #f7f1e8;
+}
+
+.chip {
+  background: #1b1411;
+  border-color: #e5be902e;
+  color: #dfd0be;
+}
+
+.chip[aria-pressed=true] {
+  background: linear-gradient(180deg, #d97434, #a84d17);
+  color: #fff9f2;
+  border-color: #f0a46b;
+}
+
+#rows h3 {
+  color: #f5b985;
+  border-bottom: 1px solid #e5be9026;
+  padding-bottom: 6px;
+}
+
+.row strong {
+  font-family: var(--fd);
+  font-weight: 400;
+  font-size: 18.5px;
+  color: #faf3e9;
+}
+
+#dock {
+  background: #17110ef2;
+  backdrop-filter: blur(10px);
+  border-top: 1px solid #e5be902e;
+}
+
+#dock .cart {
+  background: linear-gradient(180deg, #dc7635, #ab4e18);
+  color: #fff9f2;
+}
+
+dialog {
+  background: #191310;
+  border: 1px solid #e5be9038;
+}
+
+.top,
+.bar {
+  background: #191310;
+}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+.acts .main,#dock .cart,.hello .main{background:linear-gradient(180deg,#ad5019,#934011)}

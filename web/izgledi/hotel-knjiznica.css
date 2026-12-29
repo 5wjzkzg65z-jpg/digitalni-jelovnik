@@ -1,0 +1,76 @@
+/* Klub i knjižnica: tamnozelena Chesterfield koža, zlatotisak knjiga i mjedena pločica. */
+@import url(../fonts/old-standard-tt-700.css);
+@import url(../fonts/spectral-500.css);
+:root:root{
+ --fd:"old-standard-tt-700",Georgia,serif;
+ --ft:"spectral-500",Georgia,serif;
+ --r1:4px;--r2:10px;--rc:4px;
+ --bg:#0a140f;--ink:#f3ebd9;--soft:#b5ae9a;--card:#12221a;--line:#d4b16a36;--price:#e2bf74;
+ font-synthesis:none;
+}
+:is(h1,h2,h3,#brand){line-height:1.08}
+#brand{font-size:21px;letter-spacing:.02em}
+:root #stage{
+ color:#f3ebd9;
+ background:
+  radial-gradient(circle at var(--mx) var(--my),#1b3b2c 0%,#0d2017 58%,#08130e 100%);
+ border:2px solid #b89248;
+ box-shadow:inset 0 0 0 6px #0a140f,inset 0 0 0 7px #b8924866;
+}
+/* Uzorak Chesterfield prošivene kože s gumbima */
+.a1{
+ inset:0;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84'%3E%3Cpath d='M42 0L84 42 42 84 0 42z' fill='none' stroke='%23040a07' stroke-width='1.6' opacity='.55'/%3E%3Cpath d='M42 2L82 42 42 82 2 42z' fill='none' stroke='%23ffffff' stroke-width='.7' opacity='.07'/%3E%3Ccircle cx='42' cy='0' r='3' fill='%23040a07'/%3E%3Ccircle cx='42' cy='84' r='3' fill='%23040a07'/%3E%3Ccircle cx='0' cy='42' r='3' fill='%23040a07'/%3E%3Ccircle cx='84' cy='42' r='3' fill='%23040a07'/%3E%3Ccircle cx='42' cy='42' r='3.2' fill='%23050c08' stroke='%23c5a054' stroke-opacity='.25' stroke-width='.8'/%3E%3C/svg%3E") 50% 50%/84px 84px;
+ opacity:.85;
+}
+/* Pozlaćeni okvir paspartua oko jela (galerija) */
+.a2{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.12);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;
+ background:radial-gradient(circle,#173326 0 64%,#0e2118 100%);
+ border:2px solid #c9a252;
+ box-shadow:0 0 0 6px #0d1f16,0 0 0 8px #c9a25288,0 18px 34px #000b;
+}
+/* Mjedena kataloška pločica s rednim brojem na vrhu */
+.rbr{
+ display:inline-block;position:absolute;left:50%;top:14px;translate:-50% 0;
+ padding:2px 14px;border-radius:3px;
+ background:linear-gradient(135deg,#e3c47a,#b38b3c 55%,#d4b265);
+ color:#181206;font:700 13px/1.5 var(--fd);letter-spacing:.08em;
+ border:1px solid #f7e3ad;box-shadow:0 4px 10px #0008;
+}
+.rbr::before{content:"KAT. "}
+.rbr i{font-style:normal}
+
+.dish{filter:drop-shadow(0 18px 16px #000b)}
+#floats{display:none}
+
+#copy h2{font-size:clamp(24px,7.2vw,40px);color:#f7edd6}
+#copy p{color:#cfc6b0}
+#stage .round{border-color:#c9a25280;color:#f3ebd9;background:#0a140f99}
+#cats [aria-current=true]{background:#b89248;color:#120e05}
+
+#intro{
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84'%3E%3Cpath d='M42 0L84 42 42 84 0 42z' fill='none' stroke='%23040a07' stroke-width='1.6' opacity='.6'/%3E%3Ccircle cx='42' cy='42' r='3' fill='%23040a07'/%3E%3C/svg%3E") 50% 50%/84px 84px,
+  radial-gradient(circle at 50% 36%,#1c3d2d,#09130e 72%);
+ border:10px solid #0a140f;
+ outline:2px solid #c9a252;outline-offset:-14px;
+}
+#iArt::before{
+ content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;background:#132b1f;border:2px solid #c9a252;
+ box-shadow:0 0 0 7px #0a140f,0 0 0 9px #c9a25280;
+}
+.hello{background:linear-gradient(#0000,#08110ce8 42%)}
+.hello h1{color:#f5e6c4;font-size:clamp(34px,10.5vw,76px)}
+.hello p{color:#d8be84}
+
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:36px;--pod:16px;--puni:.86}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ .rbr{left:69%}
+ #copy{background:#0b1711e6;padding:30px 34px 22px;border:1px solid #c9a25266;border-radius:6px}
+}
+@media (min-width:900px) and (min-aspect-ratio:1/1){:root[data-lay=galerija] .dish[data-p="-1"]{opacity:0;pointer-events:none}}

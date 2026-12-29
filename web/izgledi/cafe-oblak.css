@@ -1,0 +1,52 @@
+/* Mliječni oblak: mekani bijeli oblaci i nježni pastelni lukovi na nebesko-plavoj pozornici. */
+@import url(../fonts/baloo-2-800.css);
+@import url(../fonts/jost-500.css);
+:root:root{
+ --fd:"baloo-2-800",sans-serif;
+ --ft:"jost-500",system-ui,sans-serif;
+ --r1:24px;--r2:28px;--rc:24px;
+ --bg:#f2f8ff;--ink:#162942;--soft:#526a87;--card:#ffffff;--line:#16294217;--price:#2360a8;
+ font-synthesis:none;
+}
+#brand{font-size:23px}
+:root #stage{
+ color:#162942;
+ background:linear-gradient(180deg,#a6d8ff 0%,#d7eeff 52%,#fff6fa 100%);
+ border:2px solid #ffffff;
+ box-shadow:0 12px 28px #2e6fb81a;
+}
+/* Nježni pastelni luk duge iza slastice */
+.a1{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.28);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;
+ background:radial-gradient(circle,#ffffff 0 50%,#ffd4e5 51% 57%,#fff1b8 57% 63%,#c4f2e0 63% 69%,#0000 70%);
+ opacity:.85;
+}
+/* Slojevi pahuljastih bijelih oblaka koji klize pri listanju */
+.a2,.a3{
+ left:0;right:0;
+ transition:background-position 1s cubic-bezier(.25,.8,.25,1);
+}
+.a2{
+ top:calc(var(--my) + var(--s)*.08);height:110px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 110'%3E%3Cpath fill='%23ffffff' opacity='.85' d='M0 110V64a34 34 0 0146-24 44 44 0 0182-8 38 38 0 0166 12 42 42 0 0178-6 36 36 0 0156 14 32 32 0 0132 12v46z'/%3E%3C/svg%3E") calc(var(--turn)*-42px) 0/360px 100% repeat-x;
+}
+.a3{
+ top:calc(var(--my) + var(--s)*.24);bottom:0;
+ background:#ffffff;
+}
+.dish{filter:drop-shadow(0 12px 14px #1d497826)}
+#floats{display:none}
+
+#copy{color:#162942}
+#copy h2{font-size:clamp(26px,8vw,44px);color:#1a4780}
+#copy p{color:#496180;margin:4px auto 10px}
+#stage .round{border-color:#2e6fb838;background:#f2f8ff;color:#1a4780}
+#cats [aria-current=true]{background:#2e6fb8;color:#fff}
+
+#intro{background:linear-gradient(180deg,#9ed4ff,#e8f4ff 60%,#ffffff);color:#162942}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff 0 54%,#ffd4e5 55% 62%,#fff1b8 62% 69%,#0000 70%)}
+.hello{background:linear-gradient(#ffffff00,#ffffffeb 38%,#ffffff);color:#162942}
+.hello h1{color:#1a4780;font-size:clamp(38px,11.5vw,82px)}.hello p{color:#496180}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){:root #stage{--lift:16px;--pod:18px;--puni:.86}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){.a2{top:56%}.a3{top:72%}#copy{background:#ffffffeb;padding:28px 32px 20px;border-radius:24px;box-shadow:0 10px 24px #1d497814}}

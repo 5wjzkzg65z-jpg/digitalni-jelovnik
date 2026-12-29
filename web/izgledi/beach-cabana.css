@@ -1,0 +1,317 @@
+@import url(../fonts/cormorant-garamond-600i.css);
+@import url(../fonts/jost-500.css);
+
+/* Bijela kabana (Bijela Kabana) — single-theme day, lay: mirno */
+:root:root{
+ --fd:"cormorant-garamond-600i",Georgia,serif;
+ --ft:"jost-500",system-ui,"Segoe UI",sans-serif;
+ --r1:24px;
+ --r2:28px;
+ --rc:99px;
+ --bg:#faf6ef;
+ --ink:#241c16;
+ --soft:#6b5c4f;
+ --card:#ffffff;
+ --line:#241c161c;
+ --price:#9c5121;
+ --lift:20px;
+ font-synthesis:none;
+ color-scheme:light;
+}
+
+h1,h2,h3,#brand{
+ font-family:var(--fd);
+ font-style:normal;
+ letter-spacing:-.01em;
+ line-height:1.05;
+}
+#brand{font-size:24px}
+
+/* ---------- UVODNI ZASLON (#intro) ---------- */
+:root #intro{
+ background:
+  repeating-linear-gradient(104deg,#8c643e14 0 14px,transparent 14px 34px),
+  linear-gradient(180deg,#dff1f5 0%,#bce5ea 38%,#5fc0c8 56%,#f6efe4 56.4%,#efe4d4 100%);
+ color:#241c16;
+}
+#intro::before,#intro::after{
+ content:"";
+ position:absolute;
+ top:0;
+ bottom:0;
+ width:min(30vw,220px);
+ pointer-events:none;
+ z-index:1;
+ background:
+  repeating-linear-gradient(90deg,#ffffffeb 0 16px,#efe8dcbf 16px 28px,#ffffffd9 28px 42px,#e5dccce6 42px 52px);
+ box-shadow:0 0 40px #241c1614;
+}
+#intro::before{
+ left:0;
+ clip-path:polygon(0 0,100% 0,68% 46%,84% 100%,0 100%);
+}
+#intro::after{
+ right:0;
+ clip-path:polygon(0 0,100% 0,100% 100%,16% 100%,32% 46%);
+}
+#iArt::before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:37%;
+ width:min(82vw,48svh);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ border-radius:50%;
+ background:radial-gradient(circle,#ffffffeb 0%,#fff9efaa 52%,transparent 74%);
+ box-shadow:0 20px 60px #9c6e4424;
+ animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both;
+}
+#iArt>:not(.logo){z-index:2}
+.hello{
+ z-index:3;
+ background:linear-gradient(transparent,#faf5ede8 36%,#f6eee2);
+ color:#241c16;
+}
+.hello h1{
+ font-size:clamp(46px,13.5vw,90px);
+ color:#241c16;
+}
+.hello p{color:#655445;font-size:18px}
+.hello .main{
+ background:#b86b35;
+ color:#fff;
+ box-shadow:0 10px 26px #b86b353b;
+ letter-spacing:.03em;
+}
+
+/* ---------- ZAGLAVLJE I KATEGORIJE ---------- */
+#cats{
+ background:var(--bg);
+ border-bottom:1px solid var(--line);
+ gap:6px;
+}
+#cats button{
+ font-size:15px;
+ letter-spacing:.02em;
+}
+#cats [aria-current=true]{
+ background:#241c16;
+ color:#faf6ef;
+}
+
+/* ---------- POZORNICA (#stage): BIJELA MEDITERANSKA KABANA ---------- */
+:root #stage{
+ --sea:calc(var(--my) + var(--s)*.24);
+ color:#241c16;
+ border:1px solid #d9cbb8;
+ box-shadow:inset 0 1px 0 #fff,0 16px 38px #664d3618;
+ background:
+  radial-gradient(circle at var(--mx) calc(var(--my) - var(--s)*.06),#ffffffd9 0%,#fffdf866 44%,transparent 68%),
+  linear-gradient(180deg,
+   #d9eef3 0%,
+   #eef8fa calc(var(--sea) - 34px),
+   #68c8cf calc(var(--sea) - 33px),
+   #39aab8 calc(var(--sea) + 6px),
+   #96e0dd calc(var(--sea) + 28px),
+   #f5ede1 calc(var(--sea) + 32px),
+   #efe4d3 100%
+  );
+}
+
+/* a1: SJENICA OD TRSTIKE I BAMBUSA NA VRHU */
+#scene .a1{
+ inset:0 0 auto;
+ height:46px;
+ background:
+  linear-gradient(180deg,#5c3e2442,transparent),
+  repeating-linear-gradient(90deg,#c79d6b 0 9px,#a4794a 9px 12px,#dfc096 12px 20px,#8c6339 20px 23px);
+ border-bottom:4px solid #7d5732;
+ box-shadow:0 8px 18px #3d281424;
+}
+
+/* a2: PRUGE SUNČEVE SVJETLOSTI KROZ TRSTIKU */
+#scene .a2{
+ inset:46px -10% auto;
+ height:56%;
+ background:repeating-linear-gradient(106deg,#7a553313 0 13px,#ffffff2e 13px 31px);
+ -webkit-mask:linear-gradient(180deg,#000,#0004 52%,transparent);
+ mask:linear-gradient(180deg,#000,#0004 52%,transparent);
+}
+
+/* a3: ODSJAJ SUNCA NA MIRNOJ TIRKIZNOJ PUČINI */
+#scene .a3{
+ left:var(--mx);
+ top:calc(var(--sea) - 8px);
+ width:calc(var(--s)*1.4);
+ height:34px;
+ translate:-50% 0;
+ background:
+  radial-gradient(ellipse at 50% 25%,#ffffffcc 0 18%,#ffffff44 52%,transparent 76%);
+ filter:blur(1.5px);
+}
+
+/* a4: TANKI DRVENI OKVIR KABANE */
+#scene .a4{
+ inset:46px 10px 10px;
+ border-left:2px solid #cbb49766;
+ border-right:2px solid #cbb49766;
+}
+
+/* b1 i b2: PROZRAČNE BIJELE LANENE ZAVJESE (razmaknu se na .mijena) */
+#front .b1,#front .b2{
+ top:44px;
+ bottom:0;
+ width:min(24vw,148px);
+ transform-origin:50% 0%;
+ filter:drop-shadow(0 10px 20px #3d2c1c1a);
+}
+#front .b1{
+ left:-8px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 500' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='f1' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23f5efe6' stop-opacity='.96'/%3E%3Cstop offset='.22' stop-color='%23ffffff' stop-opacity='.94'/%3E%3Cstop offset='.42' stop-color='%23e8dfd2' stop-opacity='.88'/%3E%3Cstop offset='.64' stop-color='%23ffffff' stop-opacity='.9'/%3E%3Cstop offset='.84' stop-color='%23ece4d8' stop-opacity='.72'/%3E%3Cstop offset='1' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23f1)' d='M0 0h128C116 96 86 184 58 262c22 72 42 152 50 238H0z'/%3E%3Cpath fill='none' stroke='%23ffffff' stroke-opacity='.75' stroke-width='2' d='M24 0c-2 98-8 186-14 262 8 76 16 156 20 238M56 0c-6 96-18 184-26 262 12 76 24 156 30 238M92 0C82 96 62 184 44 262c16 74 30 154 38 238'/%3E%3Cpath fill='%23c49a6c' d='M0 256h61a5 5 0 0 1 0 10H0z'/%3E%3C/svg%3E") left top/100% 100% no-repeat;
+ animation:linenIdleL 7.5s ease-in-out infinite alternate;
+}
+#front .b2{
+ right:-8px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 500' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='f2' x1='1' y1='0' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23f5efe6' stop-opacity='.96'/%3E%3Cstop offset='.22' stop-color='%23ffffff' stop-opacity='.94'/%3E%3Cstop offset='.42' stop-color='%23e8dfd2' stop-opacity='.88'/%3E%3Cstop offset='.64' stop-color='%23ffffff' stop-opacity='.9'/%3E%3Cstop offset='.84' stop-color='%23ece4d8' stop-opacity='.72'/%3E%3Cstop offset='1' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23f2)' d='M140 0H12c12 96 42 184 70 262-22 72-42 152-50 238h108z'/%3E%3Cpath fill='none' stroke='%23ffffff' stroke-opacity='.75' stroke-width='2' d='M116 0c2 98 8 186 14 262-8 76-16 156-20 238M84 0c6 96 18 184 26 262-12 76-24 156-30 238M48 0c10 96 30 184 48 262-16 74-30 154-38 238'/%3E%3Cpath fill='%23c49a6c' d='M140 256H79a5 5 0 0 0 0 10h61z'/%3E%3C/svg%3E") right top/100% 100% no-repeat;
+ animation:linenIdleR 7.5s -2.5s ease-in-out infinite alternate;
+}
+@keyframes linenIdleL{
+ from{transform:scaleX(1) skewX(0deg)}
+ to{transform:scaleX(1.05) skewX(1.2deg)}
+}
+@keyframes linenIdleR{
+ from{transform:scaleX(1) skewX(0deg)}
+ to{transform:scaleX(1.05) skewX(-1.2deg)}
+}
+
+/* Povjetarac napuhne i razmakne zavjese pri svakoj promjeni jela */
+#stage.mijena #front .b1{
+ animation:billowLeft 1.15s cubic-bezier(.22,.82,.26,1) both;
+}
+#stage.mijena #front .b2{
+ animation:billowRight 1.15s cubic-bezier(.22,.82,.26,1) both;
+}
+@keyframes billowLeft{
+ 0%{transform:scaleX(1.55) skewX(5deg);opacity:.98}
+ 45%{transform:scaleX(.9) skewX(-1.5deg)}
+ 100%{transform:scaleX(1) skewX(0deg)}
+}
+@keyframes billowRight{
+ 0%{transform:scaleX(1.55) skewX(-5deg);opacity:.98}
+ 45%{transform:scaleX(.9) skewX(1.5deg)}
+ 100%{transform:scaleX(1) skewX(0deg)}
+}
+
+/* Mirno njihanje ukrasa */
+.c-cocktail #floats,.c-cocktail .f>*{animation:none}
+.f>*{animation:sway calc(var(--t)*2) ease-in-out infinite alternate}
+
+/* Diskretne točke položaja ispod sjenice */
+.tocke{
+ display:flex;
+ gap:8px;
+ position:absolute;
+ top:58px;
+ left:50%;
+ translate:-50% 0;
+}
+.tocke i{
+ width:6px;
+ height:6px;
+ border-radius:50%;
+ background:#241c16;
+ opacity:.24;
+ transition:opacity .35s,transform .35s;
+}
+.tocke i.on{
+ opacity:.88;
+ background:#b86b35;
+ transform:scale(1.35);
+}
+
+/* ---------- OPIS JELA (#copy) ---------- */
+#copy h2{
+ font-size:clamp(30px,8.8vw,48px);
+ color:#241c16;
+}
+#copy p{
+ color:#56473b;
+ font-size:16px;
+ line-height:1.45;
+}
+.badge{
+ background:#ffffff;
+ color:#241c16;
+ border:1px solid #241c1622;
+ font-weight:500;
+}
+.badge.deal{
+ background:#f6dfc0;
+ color:#5c2e0e;
+ border-color:#b86b3544;
+}
+.acts .main{
+ box-shadow:0 8px 22px #b86b3533;
+}
+#stage .round{
+ background:#ffffffcc;
+ border-color:#241c1630;
+ color:#241c16;
+}
+.mini button{
+ color:#4d3e32;
+}
+
+/* ---------- MOBILNI PRIKAZ ---------- */
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{
+  --lift:44px;
+  --pod:10px;
+  --puni:.88;
+  --max:68vw;
+ }
+ #front .b1,#front .b2{
+  width:min(19vw,92px);
+ }
+ #copy{
+  padding:16px 22px 18px;
+  background:linear-gradient(180deg,transparent,#f5ede1e6 24%,#efe4d3f8);
+ }
+}
+
+/* ---------- DESKTOP PRIKAZ ---------- */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ :root:root{--s:min(34vw,52svh)}
+ :root #stage{--sea:66%}
+ #front .b1{width:min(9vw,126px)}
+ #front .b2{width:min(12vw,168px)}
+ #copy{
+  left:7%;
+  width:36%;
+  background:#ffffffdb;
+  border:1px solid #dfd3c2;
+  border-radius:26px;
+  padding:30px 34px 26px;
+  box-shadow:0 18px 42px #5c432814;
+  backdrop-filter:blur(10px);
+ }
+ #copy h2{font-size:clamp(46px,5vw,76px)}
+ #copy p{font-size:18px;margin:12px 0 22px}
+ .tocke{left:69%}
+}
+
+/* ---------- POPIS I KARTICE ---------- */
+#rows h3{
+ font-size:32px;
+ color:#241c16;
+ border-bottom:1px solid var(--line);
+ padding-bottom:4px;
+}
+#dock{
+ background:color-mix(in srgb,#ffffff 92%,transparent);
+ backdrop-filter:blur(12px);
+}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+.hello .main{background:var(--red)}

@@ -1,0 +1,282 @@
+@import url(../fonts/chonburi.css);
+@import url(../fonts/inter-tight-500.css);
+
+/* Napulj i Vezuv · Pizzeria Vulcano (classic-vezuv)
+   Twilight silhouette of Mount Vesuvius & Monte Somma over the Bay of Naples,
+   glowing crater embers, volcanic basalt platter & Neapolitan street festoon bulbs. */
+
+:root:root{
+ --fd:"chonburi",Georgia,serif;
+ --ft:"inter-tight-500",system-ui,"Segoe UI",sans-serif;
+ --r1:14px;
+ --r2:26px;
+ --rc:22px;
+ --lift:40px;
+ --bg:#0a0912;
+ --ink:#fbf1e6;
+ --soft:#cbb6a5;
+ --card:#161320;
+ --line:#ffd4b024;
+ --price:#ff8f54;
+ font-synthesis:none;
+ color-scheme:dark;
+}
+
+body{
+ background:
+  radial-gradient(ellipse at 55% 0%,#3a182655,transparent 55%),
+  linear-gradient(180deg,#0c0a15 0%,#08070d 100%);
+}
+
+/* ---------- zaglavlje i kategorije ---------- */
+#brand{
+ font-size:clamp(20px,5.2vw,25px);
+ letter-spacing:.01em;
+ color:#fff4e8;
+ text-shadow:0 2px 14px #e0481e44;
+}
+#tableTag{
+ background:#1d1829;
+ border:1px solid #ffb37a30;
+ border-radius:99px;
+ padding:3px 11px;
+ color:#e4cbb8;
+}
+#lang{
+ background:#171422;
+ border-color:#ffd4b02e;
+}
+#lang option{background:#171422;color:#fbf1e6}
+
+#cats{
+ background:color-mix(in srgb,var(--bg) 92%,transparent);
+ border-bottom:1px solid #ffd4b017;
+ gap:6px;
+}
+#cats button{
+ color:#c9b4a3;
+ border:1px solid transparent;
+}
+#cats [aria-current=true]{
+ background:linear-gradient(135deg,#e0481e,#b52a0e);
+ color:#fff8f2;
+ border-color:#ff9c6655;
+ box-shadow:0 4px 16px #e0481e4d,inset 0 1px 0 #ffffff40;
+}
+
+/* ---------- pozornica: Vezuv, Napuljski zaljev, bazalt i ulične lampice ---------- */
+#stage#stage{
+ color:#fbf1e6;
+ border:1px solid #ffb68529;
+ box-shadow:
+  inset 0 0 60px #05040a,
+  0 20px 46px #00000099;
+ background:
+  radial-gradient(circle at 66% 36%,#ff591f45 0%,#b8291422 24%,transparent 52%),
+  radial-gradient(circle at 18% 16%,#fff4d2 0 1px,transparent 2px) 0 0/150px 130px,
+  radial-gradient(circle at 74% 12%,#ffd7a8aa 0 1px,transparent 2px) 40px 20px/190px 160px,
+  linear-gradient(180deg,#0e1126 0%,#1f1632 32%,#4d1e2a 53%,#7d2b22 62%,#0b1020 62.5%,#070811 100%);
+}
+
+/* a1: dvostruki greben Monte Somma i krater Vezuva sa žarom i svjetlima obale */
+#scene .a1{
+ inset:0;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 640' preserveAspectRatio='none'%3E%3Cdefs%3E%3CradialGradient id='cr' cx='.66' cy='.42' r='.24'%3E%3Cstop offset='0' stop-color='%23ffcf6e' stop-opacity='.95'/%3E%3Cstop offset='.32' stop-color='%23ff5719' stop-opacity='.7'/%3E%3Cstop offset='.7' stop-color='%23a61e14' stop-opacity='.25'/%3E%3Cstop offset='1' stop-color='%23a61e14' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='mt' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231d1324'/%3E%3Cstop offset='.5' stop-color='%23120d1a'/%3E%3Cstop offset='1' stop-color='%230a0913'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1000' height='640' fill='url(%23cr)'/%3E%3Cpath d='M0 398L90 384 185 352 290 302 368 262 418 282 470 306 545 268 624 218 648 214 674 221 700 215 785 276 882 344 1000 388V410H0Z' fill='url(%23mt)'/%3E%3Cpath d='M626 218Q662 232 699 215Q674 224 648 219Z' fill='%23ff7a2e' opacity='.88'/%3E%3Cpath d='M290 302L368 262 418 282 375 314Z' fill='%232c192b' opacity='.55'/%3E%3Cg fill='%23ffd28a' opacity='.78'%3E%3Ccircle cx='140' cy='396' r='1.8'/%3E%3Ccircle cx='175' cy='398' r='1.4'/%3E%3Ccircle cx='222' cy='395' r='1.9'/%3E%3Ccircle cx='268' cy='397' r='1.5'/%3E%3Ccircle cx='330' cy='396' r='2'/%3E%3Ccircle cx='410' cy='398' r='1.5'/%3E%3Ccircle cx='468' cy='396' r='2.1'/%3E%3Ccircle cx='525' cy='397' r='1.6'/%3E%3Ccircle cx='590' cy='395' r='2'/%3E%3Ccircle cx='655' cy='397' r='1.8'/%3E%3Ccircle cx='718' cy='396' r='2.1'/%3E%3Ccircle cx='778' cy='398' r='1.5'/%3E%3Ccircle cx='842' cy='396' r='1.9'/%3E%3Ccircle cx='910' cy='398' r='1.4'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+
+/* a2: ljeskanje odraza žara i lampica na površini Napuljskog zaljeva */
+#scene .a2{
+ inset:61% 0 0;
+ background:
+  radial-gradient(ellipse 36% 55% at 66% 6%,#ff6a2b36,transparent 75%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 220' preserveAspectRatio='none'%3E%3Crect width='600' height='220' fill='%23080b16' fill-opacity='.72'/%3E%3Cg stroke='%23ff944d' stroke-linecap='round' opacity='.36'%3E%3Cpath d='M340 12h96' stroke-width='2.2'/%3E%3Cpath d='M355 24h72' stroke-width='2'/%3E%3Cpath d='M328 38h114' stroke-width='1.8'/%3E%3Cpath d='M364 54h60' stroke-width='1.8'/%3E%3Cpath d='M346 72h84' stroke-width='1.5'/%3E%3Cpath d='M372 94h44' stroke-width='1.4'/%3E%3Cpath d='M110 18h54' stroke-width='1.4' stroke='%23ffd28a'/%3E%3Cpath d='M195 28h40' stroke-width='1.2' stroke='%23ffd28a'/%3E%3Cpath d='M470 22h48' stroke-width='1.3' stroke='%23ffd28a'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+
+/* a3: tamni vulkanski bazaltni kamen (Pietra Lavica) ispod pizze */
+#scene .a3{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.15);
+ height:calc(var(--s)*1.15);
+ translate:-50% -50%;
+ border-radius:50%;
+ rotate:calc(var(--turn,0)*-36deg);
+ transition:rotate .8s cubic-bezier(.2,.8,.2,1),opacity .35s,box-shadow .45s;
+ background:
+  radial-gradient(circle at 34% 28%,#38333f 0%,#1f1c26 54%,#121018 84%,#2c2531 96%,#0d0b11 100%);
+ box-shadow:
+  inset 0 2px 5px #ffffff1f,
+  inset 0 -6px 14px #000000cc,
+  0 0 0 2px #ff7b3a2e,
+  0 20px 44px #000000d9,
+  0 0 38px #e0481e42;
+}
+#scene .a3::before{
+ content:"";
+ position:absolute;
+ inset:4.5%;
+ border-radius:50%;
+ border:1.5px dashed #ff9b5e36;
+ background:
+  radial-gradient(circle,#ff662418 1px,transparent 2px) 0 0/18px 18px,
+  radial-gradient(circle,#ffffff0d 1px,transparent 2px) 9px 9px/22px 22px;
+}
+
+/* a4: vulkanske iskre koje plutaju iz kratera */
+#scene .a4{
+ inset:0;
+ background:
+  radial-gradient(circle,#ffb35c 0 1.5px,transparent 3px) 20px 40px/120px 160px,
+  radial-gradient(circle,#ff5b24 0 1.2px,transparent 2.6px) 75px 95px/160px 210px;
+ animation:embers 11s linear infinite;
+ opacity:.55;
+ -webkit-mask:linear-gradient(transparent 10%,#000 45%,transparent 85%);
+ mask:linear-gradient(transparent 10%,#000 45%,transparent 85%);
+}
+
+#stage.mijena #scene .a3{
+ box-shadow:
+  inset 0 2px 5px #ffffff29,
+  0 0 0 2px #ff945766,
+  0 20px 44px #000000d9,
+  0 0 58px #ff5a1f7a;
+}
+#stage.split #scene .a3{opacity:.22}
+
+/* b1: napuljski ulični vijenac toplih žarulja na ovješenoj žici (catenary festoon) */
+#front .b1{
+ inset:0 -2% auto;
+ height:62px;
+ transform-origin:50% 0;
+ animation:vezuvLights 5.5s ease-in-out infinite alternate;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 90' preserveAspectRatio='none'%3E%3Cdefs%3E%3CradialGradient id='gl'%3E%3Cstop offset='0' stop-color='%23fffbe0'/%3E%3Cstop offset='.32' stop-color='%23ffb957' stop-opacity='.92'/%3E%3Cstop offset='.68' stop-color='%23ff6f21' stop-opacity='.34'/%3E%3Cstop offset='1' stop-color='%23ff6f21' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M-10 6Q450 58 910 8' fill='none' stroke='%23110e17' stroke-width='2.6'/%3E%3Cpath d='M-10 6Q450 58 910 8' fill='none' stroke='%23ffbe7d' stroke-opacity='.25' stroke-width='1'/%3E%3Cg%3E%3Crect x='77' y='13' width='6' height='6' rx='1' fill='%23191522'/%3E%3Ccircle cx='80' cy='30' r='22' fill='url(%23gl)'/%3E%3Ccircle cx='80' cy='25' r='5.5' fill='%23fff8d9'/%3E%3Crect x='177' y='21' width='6' height='6' rx='1' fill='%23191522'/%3E%3Ccircle cx='180' cy='38' r='23' fill='url(%23gl)'/%3E%3Ccircle cx='180' cy='33' r='5.8' fill='%23fff8d9'/%3E%3Crect x='287' y='27' width='6' height='6' rx='1' fill='%23191522'/%3E%3Ccircle cx='290' cy='44' r='24' fill='url(%23gl)'/%3E%3Ccircle cx='290' cy='39' r='6' fill='%23fff8d9'/%3E%3Crect x='397' y='31' width='6' height='6' rx='1' fill='%23191522'/%3E%3Ccircle cx='400' cy='48' r='25' fill='url(%23gl)'/%3E%3Ccircle cx='400' cy='43' r='6.2' fill='%23fff8d9'/%3E%3Crect x='507' y='31' width='6' height='6' rx='1' fill='%23191522'/%3E%3Ccircle cx='510' cy='48' r='25' fill='url(%23gl)'/%3E%3Ccircle cx='510' cy='43' r='6.2' fill='%23fff8d9'/%3E%3Crect x='617' y='27' width='6' height='6' rx='1' fill='%23191522'/%3E%3Ccircle cx='620' cy='44' r='24' fill='url(%23gl)'/%3E%3Ccircle cx='620' cy='39' r='6' fill='%23fff8d9'/%3E%3Crect x='727' y='21' width='6' height='6' rx='1' fill='%23191522'/%3E%3Ccircle cx='730' cy='38' r='23' fill='url(%23gl)'/%3E%3Ccircle cx='730' cy='33' r='5.8' fill='%23fff8d9'/%3E%3Crect x='827' y='14' width='6' height='6' rx='1' fill='%23191522'/%3E%3Ccircle cx='830' cy='31' r='22' fill='url(%23gl)'/%3E%3Ccircle cx='830' cy='26' r='5.5' fill='%23fff8d9'/%3E%3C/g%3E%3C/svg%3E") top/100% 100% no-repeat;
+}
+@keyframes vezuvLights{
+ from{transform:rotate(-.5deg)}
+ to{transform:rotate(.6deg)}
+}
+
+/* ---------- opis jela i gumbi ---------- */
+#copy{
+ background:linear-gradient(180deg,transparent,#07060dd9 34%,#07060df2 100%);
+ padding-top:16px;
+}
+#copy h2{
+ font-size:clamp(26px,7.6vw,44px);
+ letter-spacing:.01em;
+ color:#fff6ec;
+ text-shadow:0 2px 18px #000,0 0 26px #e0481e44;
+}
+#copy p{
+ color:#e4d3c5;
+ text-shadow:0 1px 8px #000c;
+}
+.badge{
+ background:#251c2e;
+ color:#ffd7b3;
+ border:1px solid #ff8c5255;
+}
+.badge.deal{
+ background:linear-gradient(135deg,#ffb340,#ff6f20);
+ color:#180c06;
+ border:0;
+}
+.acts .main{
+ background:linear-gradient(135deg,#ec5224,#b82c0e);
+ color:#fff9f4;
+ box-shadow:inset 0 1px 0 #ffffff4d,0 8px 24px #e0481e52;
+}
+#stage .round{
+ background:#171322cc;
+ border-color:#ffd4b045;
+ color:#fff4e8;
+}
+.mini button{
+ color:#ffd9bc;
+ text-decoration-color:#ff7e4299;
+}
+.tag{
+ background:#15111feb;
+ color:#fff5eb;
+ border:1px solid #ff8c5266;
+}
+
+/* ---------- popis, traka i listovi ---------- */
+#q{
+ background:#161320;
+ border-color:#ffd4b029;
+}
+.chip{
+ background:#161320;
+ border-color:#ffd4b026;
+}
+.chip[aria-pressed=true]{
+ background:#ff8f54;
+ color:#140a06;
+ border-color:#ff8f54;
+}
+#rows h3{
+ color:#fff3e6;
+ border-bottom:1px solid #ff8f5433;
+ padding-bottom:6px;
+}
+#dock{
+ background:color-mix(in srgb,#13101c 94%,transparent);
+ border-top-color:#ffd4b022;
+}
+dialog{
+ background:#161320;
+ border-top:3px solid #e0481e;
+}
+
+/* ---------- uvodni zaslon (#intro) ---------- */
+#intro{
+ background:
+  radial-gradient(circle at 50% 42%,#ff551c59 0%,#7a1e1c38 38%,transparent 68%),
+  linear-gradient(180deg,#0c0f22 0%,#26162f 44%,#4f1d22 64%,#08070f 65%);
+}
+#intro .embers{
+ display:block;
+ opacity:.75;
+}
+#iArt::before{
+ content:"";
+ position:absolute;
+ inset:auto 0 34%;
+ height:26svh;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 260' preserveAspectRatio='none'%3E%3Cpath d='M0 260L140 218 280 142 365 98 430 132 540 76 620 26 655 34 692 24 810 120 920 198 1000 236V260Z' fill='%230d0a14'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;
+ pointer-events:none;
+}
+.hello{
+ background:linear-gradient(transparent,#08070fe8 38%,#08070f 100%);
+}
+.hello h1{
+ font-size:clamp(40px,11.5vw,78px);
+ color:#fff5eb;
+ text-shadow:0 4px 26px #e0481e66;
+}
+.hello p{color:#f0d2be}
+
+/* ---------- prilagodba za računalo ---------- */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #stage#stage{
+  --my:53%;
+ }
+ #front .b1{
+  height:74px;
+ }
+ #copy{
+  background:radial-gradient(ellipse at 35% 50%,#080710bf,#08071000 76%);
+  padding:22px 24px 22px 10px;
+  border-radius:24px;
+ }
+ #copy h2{
+  font-size:clamp(42px,4.8vw,74px);
+ }
+}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+#cats [aria-current=true],.acts .main{background:linear-gradient(135deg,#c93c12,#a8290c)}

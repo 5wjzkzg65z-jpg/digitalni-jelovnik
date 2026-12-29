@@ -1,0 +1,285 @@
+@import url(../fonts/ribeye-marrow.css);
+@import url(../fonts/old-standard-tt-700.css);
+
+/* Saloon i rodeo (Rodeo Saloon Grill) — tema:'day', lay:'plakat' */
+:root:root{
+ --fd:"ribeye-marrow",Georgia,serif;
+ --ft:"old-standard-tt-700",Georgia,serif;
+ --r1:4px;
+ --r2:10px;
+ --rc:4px;
+ --bg:#e7d4b0;
+ --ink:#231208;
+ --soft:#5d3e27;
+ --card:#f5e7ca;
+ --line:#381d0d30;
+ --price:#8f2412;
+ color-scheme:light;
+ font-synthesis:none;
+ --starBadge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='36' fill='%23efe0c0' stroke='%2343210e' stroke-width='2.5'/%3E%3Ccircle cx='40' cy='40' r='31' fill='none' stroke='%238f2412' stroke-width='1.3' stroke-dasharray='3 2.5'/%3E%3Cpolygon points='40,12 46,29 64,26 51,40 64,54 46,51 40,68 34,51 16,54 29,40 16,26 34,29' fill='%23b57c2c' stroke='%23381b0a' stroke-width='2'/%3E%3Cg fill='%23381b0a'%3E%3Ccircle cx='40' cy='11' r='2.6'/%3E%3Ccircle cx='65' cy='25.5' r='2.6'/%3E%3Ccircle cx='65' cy='54.5' r='2.6'/%3E%3Ccircle cx='40' cy='69' r='2.6'/%3E%3Ccircle cx='15' cy='54.5' r='2.6'/%3E%3Ccircle cx='15' cy='25.5' r='2.6'/%3E%3C/g%3E%3Ccircle cx='40' cy='40' r='8' fill='%23efe0c0' stroke='%23381b0a' stroke-width='1.8'/%3E%3C/svg%3E");
+ --medallion:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23593118'%3E%3Ccircle cx='110' cy='110' r='102' stroke-width='3.5' stroke-dasharray='9 5' stroke-opacity='.45'/%3E%3Ccircle cx='110' cy='110' r='94' stroke-width='1.6' stroke-opacity='.45'/%3E%3Ccircle cx='110' cy='110' r='76' stroke-width='1.2' stroke-dasharray='3 4' stroke-opacity='.4'/%3E%3C/g%3E%3Cpolygon points='110,24 126,75 180,68 142,110 180,152 126,145 110,196 94,145 40,152 78,110 40,68 94,75' fill='%23c89648' fill-opacity='.2' stroke='%238f2412' stroke-opacity='.38' stroke-width='2.2'/%3E%3Cg fill='%23593118' fill-opacity='.38'%3E%3Ccircle cx='110' cy='22' r='4.5'/%3E%3Ccircle cx='182' cy='67' r='4.5'/%3E%3Ccircle cx='182' cy='153' r='4.5'/%3E%3Ccircle cx='110' cy='198' r='4.5'/%3E%3Ccircle cx='38' cy='153' r='4.5'/%3E%3Ccircle cx='38' cy='67' r='4.5'/%3E%3C/g%3E%3C/svg%3E");
+ --rope:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M-2 7C3 1 9 1 14 7M10 7c5-6 11-6 16 0' fill='none' stroke='%235a3218' stroke-width='2' stroke-linecap='round' opacity='.65'/%3E%3C/svg%3E");
+}
+
+header{border-bottom:2px double #47241044}
+#brand{text-transform:uppercase;letter-spacing:.04em;color:#231208}
+#cats{background:#e7d4b0;border-bottom:2px double #4724103b}
+#cats button{text-transform:uppercase;letter-spacing:.05em;font-size:14px;color:#54351e}
+#cats [aria-current=true]{
+ background:#8f2412;
+ color:#fbf1dc;
+ border:1px solid #381b0a;
+ box-shadow:2px 2px 0 #381b0a66;
+}
+
+/* Pozornica: osunčani stari pergament plakata Divljeg zapada */
+#stage,.day #stage{
+ color:#231208;
+ border:2px solid #4a2611;
+ box-shadow:0 14px 32px #3b1e0b33,inset 0 0 54px #9a69324d;
+ background:
+  radial-gradient(ellipse at 50% 45%,#faf0d7 0%,#edd7ae 56%,#d6b27c 100%);
+}
+
+/* Drvorezni zrakasti kotač (a1) i šerifova zvijezda s konopom iza jela (a2) */
+#scene .a1{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.58);
+ height:calc(var(--s)*1.58);
+ translate:-50% -50%;
+ border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,#8f241212 0deg 5deg,#0000 5deg 12deg);
+ -webkit-mask:radial-gradient(circle,#0000 28%,#000 42%,#0000 71%);
+ mask:radial-gradient(circle,#0000 28%,#000 42%,#0000 71%);
+ rotate:calc(var(--turn,0)*15deg);
+ transition:rotate .85s cubic-bezier(.2,.8,.2,1);
+}
+#scene .a2{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.34);
+ height:calc(var(--s)*1.34);
+ translate:-50% -50%;
+ background:var(--medallion) 50% 50%/contain no-repeat;
+ rotate:calc(var(--turn,0)*-20deg);
+ transition:rotate .85s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Kružni drvorezni natpis lokala oko zvijezde */
+.prsten{
+ display:block;
+ width:calc(var(--s)*1.46);
+ height:calc(var(--s)*1.46);
+ fill:#4b2611;
+ opacity:.62;
+ font:700 8.6px/1 var(--ft);
+ letter-spacing:2.6px;
+}
+
+/* Dvostruki okvir s pletenim konopom (b1) i 4 šerifove zvijezde u kutovima (b2) */
+#front .b1{
+ inset:9px;
+ border:3px double #472410;
+ pointer-events:none;
+ background:
+  var(--rope) 0 3px/22px 7px repeat-x,
+  var(--rope) 0 calc(100% - 3px)/22px 7px repeat-x;
+}
+#front .b2{
+ inset:4px;
+ background:
+  var(--starBadge) 0 0/32px 32px no-repeat,
+  var(--starBadge) 100% 0/32px 32px no-repeat,
+  var(--starBadge) 0 100%/32px 32px no-repeat,
+  var(--starBadge) 100% 100%/32px 32px no-repeat;
+}
+
+/* Drvorezni stil plakata u #copy */
+#copy h2{
+ text-transform:uppercase;
+ letter-spacing:.03em;
+ color:#231208;
+ text-shadow:2px 2px 0 #faf0d7,3px 3px 0 #8f241245;
+}
+#copy p{
+ color:#351c0d;
+ line-height:1.38;
+}
+.mijena #copy h2{animation:posterStamp .38s cubic-bezier(.2,.9,.3,1)}
+@keyframes posterStamp{
+ from{scale:1.05;opacity:.55}
+ to{scale:1;opacity:1}
+}
+
+.badge{
+ background:#3b1e0e;
+ color:#f8ecd2;
+ border:1px solid #8f2412;
+ border-radius:3px;
+ text-transform:uppercase;
+ letter-spacing:.05em;
+}
+.badge.deal{
+ background:#8f2412;
+ color:#fff5df;
+}
+.acts .main{
+ background:#8f2412;
+ color:#fdf4e2;
+ border:2px solid #361a0a;
+ box-shadow:3px 3px 0 #361a0a77;
+ text-transform:uppercase;
+ letter-spacing:.04em;
+}
+#stage .round{
+ border:2px solid #3b1e0e;
+ background:#f6ead0cc;
+ color:#231208;
+}
+.mini button{
+ color:#7c1d0d;
+ text-transform:uppercase;
+ letter-spacing:.04em;
+ font-size:14px;
+}
+
+/* Popis i donja navigacija */
+#q,.chip,#lang{border-color:#3b1e0e4d}
+#rows h3{
+ text-transform:uppercase;
+ color:#231208;
+ border-bottom:3px double #4724104d;
+ padding-bottom:4px;
+}
+#dock{
+ background:#efe0c1f5;
+ border-top:3px double #4724104d;
+}
+#dock .cart{
+ background:#8f2412;
+ color:#fff6e5;
+ border:1.5px solid #361a0a;
+}
+
+/* Uvodni zaslon (#intro) — Western broadside plakat */
+#intro{
+ background:
+  radial-gradient(circle at 50% 36%,#faf0d7 0%,#e2c391 52%,#b5854b 100%);
+ color:#231208;
+}
+#intro::before{
+ content:"";
+ position:absolute;
+ inset:12px;
+ border:4px double #472410;
+ pointer-events:none;
+ z-index:2;
+}
+#iArt::before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:36%;
+ width:min(86vw,50svh);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ background:var(--medallion) 50% 50%/contain no-repeat;
+ animation:spin 120s linear infinite;
+}
+.hello{
+ background:linear-gradient(#0000,#e6cda0ee 38%,#d8b57f 100%);
+}
+.hello h1{
+ text-transform:uppercase;
+ color:#231208;
+ text-shadow:2px 2px 0 #faf0d7,4px 4px 0 #8f24124d;
+}
+.hello p{color:#4b2a14}
+.hello .main{
+ background:#8f2412;
+ color:#fff6e5;
+ border:2px solid #361a0a;
+ box-shadow:4px 4px 0 #361a0a77;
+ text-transform:uppercase;
+ letter-spacing:.05em;
+}
+
+/* Mobitel (plakat): naslov kao drvorezni banner na vrhu, opis i radnje pri dnu unutar okvira */
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ [data-lay=plakat] #copy{
+  --ts:max(25px,min(56px,calc(var(--H)*.092),calc(118vw/var(--rijec,8))));
+ }
+ [data-lay=plakat] #copy>*{
+  left:22px;
+  right:22px;
+ }
+ [data-lay=plakat] #copy .znakovi{top:12px}
+ [data-lay=plakat] #copy h2{
+  top:38px;
+  padding:4px 0 6px;
+  border-top:2px solid #47241066;
+  border-bottom:2px solid #47241066;
+ }
+ [data-lay=plakat] #copy p{
+  bottom:124px;
+  font-size:15.5px;
+  background:#f4e4c3cc;
+  padding:3px 8px;
+  border-radius:4px;
+ }
+ [data-lay=plakat] #copy .acts{bottom:64px}
+ [data-lay=plakat] #copy .mini{bottom:14px}
+}
+
+/* Računalo (plakat): čisti uokvireni saloon-plakat u lijevom stupcu bez preklapanja s jelom desno */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #stage{--mx:70%;--my:50%}
+ #front .b1{inset:14px}
+ #front .b2{
+  inset:7px;
+  background-size:40px 40px;
+ }
+ [data-lay=plakat] #copy{
+  position:absolute;
+  left:5%;
+  right:auto;
+  width:38%;
+  max-width:460px;
+  top:50%;
+  bottom:auto;
+  translate:0 -50%;
+  padding:26px 28px 22px;
+  text-align:center;
+  background:linear-gradient(180deg,#faf0d8eb,#eed8b0eb);
+  border:3px double #472410;
+  box-shadow:5px 5px 0 #47241033;
+  z-index:5;
+ }
+ [data-lay=plakat] #copy>*{
+  position:static;
+  left:auto;
+  right:auto;
+  top:auto;
+  bottom:auto;
+ }
+ [data-lay=plakat] #copy h2{
+  font-size:clamp(32px,3.7vw,56px);
+  padding:8px 0 10px;
+  margin-bottom:10px;
+  border-top:2px solid #47241066;
+  border-bottom:2px solid #47241066;
+ }
+ [data-lay=plakat] #copy p{
+  font-size:17.5px;
+  margin:12px auto 20px;
+ }
+ [data-lay=plakat] #copy .acts,[data-lay=plakat] #copy .mini{
+  justify-content:center;
+ }
+ [data-lay=plakat] #copy .mini{margin-top:8px}
+}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){:root[data-lay=plakat] #stage{--s:min(82vw,calc((var(--H) - 196px - var(--ph,45px) - var(--nh,90px))*.94))}}
+@media (max-height:680px) and (max-width:899px){:root[data-lay=plakat] #copy{--ts:23px}:root[data-lay=plakat] #copy h2{top:30px;padding:2px 0 3px}}

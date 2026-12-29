@@ -1,0 +1,57 @@
+/* Kapetanov dnevnik: kožni uvez s mjedenim kutnicima, zlatnim sidrom i kompasom. */
+@import url(../fonts/cinzel-decorative-700.css);
+@import url(../fonts/old-standard-tt-400.css);
+:root:root{
+ --fd:"cinzel-decorative-700",Georgia,serif;
+ --ft:"old-standard-tt-400",Georgia,serif;
+ --r1:6px;--r2:14px;--rc:6px;
+ --bg:#120d09;--ink:#f4e9d4;--soft:#c2ae8e;--card:#1f160f;--line:#d4a65633;--price:#e8bd6b;
+ font-synthesis:none;
+}
+:is(h1,h2,h3,#brand){line-height:1.08}
+#brand{font-size:19px}
+:root #stage{
+ color:#24160a;
+ background:
+  radial-gradient(circle at var(--mx) var(--my),#3b2616 0%,#1c1109 62%,#110a05 100%);
+ border:3px solid #9e6b24;
+ box-shadow:inset 0 0 0 5px #1c1109,inset 0 0 0 6px #d4a65666;
+}
+/* Zlatni kompasni krug i sidro iza tanjura */
+.a1{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.24);aspect-ratio:1;translate:-50% -50%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23d4a656' stroke-opacity='.55'%3E%3Ccircle cx='100' cy='100' r='92' stroke-width='1.5' stroke-dasharray='3 4'/%3E%3Ccircle cx='100' cy='100' r='82' stroke-width='1.2'/%3E%3Cpath d='M100 4v14M100 182v14M4 100h14M182 100h14M32 32l10 10M158 158l10 10M168 32l-10 10M42 158l-10 10' stroke-width='1.8'/%3E%3C/g%3E%3C/svg%3E") 50% 50%/100% 100% no-repeat;
+ transition:transform 1s cubic-bezier(.2,.8,.2,1);
+ transform:rotate(calc(var(--turn)*30deg));
+}
+.prsten{display:block;fill:#d4a656;opacity:.45;font:700 8.5px/1 var(--ft);letter-spacing:2.4px}
+/* Mjedeni kutnici kožnog uveza */
+:is(.b1,.b2){
+ top:6px;width:38px;height:38px;
+ background:linear-gradient(135deg,#ebd08d,#9e6b24 65%,#5e3d10);
+ clip-path:polygon(0 0,100% 0,0 100%);
+}
+.b1{left:6px}.b2{right:6px;scale:-1 1}
+.dish{filter:drop-shadow(0 18px 16px #000c)}
+#floats{display:none}
+
+/* Stranica kapetanova dnevnika (etiketa) */
+#copy{
+ background:
+  repeating-linear-gradient(180deg,#0000 0 25px,#8c6a3d1c 25px 26px),
+  linear-gradient(180deg,#faf0da,#eddab6);
+ border:2px solid #9e6b24;border-radius:8px;
+ outline:1px dashed #7a511988;outline-offset:-6px;
+ box-shadow:0 14px 32px #000b;
+ color:#24160a;
+}
+#copy h2{color:#3d2209;font-size:clamp(22px,6.8vw,36px)}
+#copy p{color:#4a351e;margin:5px auto 10px}
+#stage .round{border-color:#9e6b24;color:#3d2209;background:#ffffff66}
+#cats [aria-current=true]{background:#9e6b24;color:#fff}
+
+#intro{background:radial-gradient(circle at 50% 36%,#3b2616,#120b06 72%);border:8px solid #1f140b;outline:2px solid #d4a656;outline-offset:-12px}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px dashed #d4a65688}
+.hello{margin:0 16px 20px;width:auto;padding:28px 20px 24px;border-radius:10px;background:linear-gradient(180deg,#faf0da,#eddab6);color:#24160a;border:2px solid #9e6b24}
+.hello h1{color:#3d2209;font-size:clamp(30px,9.2vw,68px)}.hello p{color:#4a351e}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#copy{padding:36px 36px 24px}}

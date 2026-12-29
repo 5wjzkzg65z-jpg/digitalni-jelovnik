@@ -1,0 +1,396 @@
+@import url(../fonts/bebas-neue.css);
+@import url(../fonts/inter-tight-500.css);
+
+/* Kino-plakat · Pizzeria Cinecittà (classic-plakat)
+   Dual night/day vintage Italian Cinecittà cinema poster: bold diagonal constructivist
+   color planes (tomato red, warm cream, espresso black), 35mm film-strip perforations,
+   theatre spotlight cone illuminating var(--mx), var(--my) & towering poster headline. */
+
+:root{
+ --fd:"bebas-neue",Impact,"Arial Narrow",sans-serif;
+ --ft:"inter-tight-500",system-ui,"Segoe UI",sans-serif;
+ --r1:4px;
+ --r2:10px;
+ --rc:4px;
+ --bg:#120d0c;
+ --ink:#f6ede0;
+ --soft:#cbbba6;
+ --card:#1d1614;
+ --line:#f6ede024;
+ --price:#ffbf47;
+ --tomato:#c82b1d;
+ --cream:#f3e6cf;
+ --espresso:#120d0c;
+ font-synthesis:none;
+ color-scheme:dark;
+}
+
+:root.day{
+ --bg:#f4ead7;
+ --ink:#16100e;
+ --soft:#574840;
+ --card:#fbf5e9;
+ --line:#16100e24;
+ --price:#b52114;
+ color-scheme:light;
+}
+
+/* ---------- zaglavlje i kategorije ---------- */
+#brand{
+ font-size:clamp(24px,6vw,31px);
+ letter-spacing:.05em;
+ text-transform:uppercase;
+}
+#tableTag{
+ font-family:var(--fd);
+ font-size:15px;
+ letter-spacing:.08em;
+ text-transform:uppercase;
+ background:var(--tomato);
+ color:#fbf4e6;
+ padding:2px 10px;
+ border-radius:3px;
+}
+#lang{
+ border-radius:4px;
+ background:var(--card);
+ font-weight:700;
+}
+#lang option{background:var(--card);color:var(--ink)}
+
+#cats{
+ gap:6px;
+ border-bottom:2px solid var(--line);
+}
+#cats button{
+ font-family:var(--fd);
+ font-size:18px;
+ letter-spacing:.06em;
+ text-transform:uppercase;
+ border-radius:3px;
+ border:1px solid var(--line);
+ background:var(--card);
+}
+#cats [aria-current=true]{
+ background:var(--tomato);
+ color:#fbf4e6;
+ border-color:var(--tomato);
+ box-shadow:3px 3px 0 var(--ink);
+}
+
+/* ---------- pozornica: dijagonalne konstruktivističke plohe, reflektor i 35mm film ---------- */
+#stage{
+ color:var(--ink);
+ border:2px solid #f3e6cf33;
+ box-shadow:0 20px 44px #00000080;
+ /* Espresso-crna podloga s dijagonalnim plohama rajčica-crvene i tople kreme */
+ background:
+  linear-gradient(118deg,
+   #120d0c 0 43%,
+   #f3e6cf 43.1% 45.4%,
+   #c82b1d 45.5% 74%,
+   #181110 74.1% 100%);
+}
+
+:root.day #stage{
+ color:var(--ink);
+ border:2px solid #16100e;
+ box-shadow:6px 6px 0 #16100e1f,0 16px 36px #16100e1c;
+ /* Topla krem podloga s dijagonalnom crvenom i espresso-crnom plohom u zoni jela */
+ background:
+  linear-gradient(118deg,
+   #f5ebd8 0 45%,
+   #16100e 45.1% 47.2%,
+   #c82b1d 47.3% 75%,
+   #efe1c6 75.1% 100%);
+}
+
+/* a1: snop kino-reflektora (spotlight cone) koji obasjava var(--mx), var(--my) */
+#scene .a1{
+ inset:0;
+ background:
+  radial-gradient(circle at var(--mx) var(--my),#fff8e66b 0 calc(var(--s)*.48),#ffd98a29 calc(var(--s)*.72),transparent calc(var(--s)*.98)),
+  conic-gradient(from 196deg at 96% -6%,transparent 0deg,#fff6df14 14deg,#fff6df3b 28deg,#fff6df14 42deg,transparent 56deg);
+ mix-blend-mode:screen;
+}
+:root.day #scene .a1{
+ background:
+  radial-gradient(circle at var(--mx) var(--my),#fffdf7bf 0 calc(var(--s)*.5),#ffe7a855 calc(var(--s)*.75),transparent calc(var(--s)*1.02)),
+  conic-gradient(from 196deg at 96% -6%,transparent 0deg,#fff9e838 14deg,#fff9e878 28deg,#fff9e838 42deg,transparent 56deg);
+ mix-blend-mode:normal;
+}
+
+/* a2: filmski ciljnik / kolut (leader ring) oko pizze */
+#scene .a2{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.2);
+ height:calc(var(--s)*1.2);
+ translate:-50% -50%;
+ border-radius:50%;
+ rotate:calc(var(--turn,0)*-45deg);
+ transition:rotate .78s cubic-bezier(.2,.8,.2,1),opacity .35s;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Ccircle cx='120' cy='120' r='116' fill='none' stroke='%23f6ede0' stroke-opacity='.55' stroke-width='2'/%3E%3Ccircle cx='120' cy='120' r='108' fill='none' stroke='%23f6ede0' stroke-opacity='.38' stroke-width='1.5' stroke-dasharray='8 6'/%3E%3Cpath d='M120 0v26M120 214v26M0 120h26M214 120h26' stroke='%23f6ede0' stroke-opacity='.65' stroke-width='2.2'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+:root.day #scene .a2{
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Ccircle cx='120' cy='120' r='116' fill='none' stroke='%2316100e' stroke-opacity='.5' stroke-width='2.2'/%3E%3Ccircle cx='120' cy='120' r='108' fill='none' stroke='%2316100e' stroke-opacity='.35' stroke-width='1.5' stroke-dasharray='8 6'/%3E%3Cpath d='M120 0v26M120 214v26M0 120h26M214 120h26' stroke='%2316100e' stroke-opacity='.6' stroke-width='2.4'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+
+/* Kratki bljesak kino-projektora kod promjene jela (.mijena) */
+#stage.mijena #scene .a1{animation:cineProjector .36s ease-out}
+@keyframes cineProjector{
+ 25%{opacity:.55}
+ 55%{opacity:1.15}
+}
+#stage.split #scene .a2{opacity:.18}
+
+/* b1: 35mm filmska vrpca s perforacijama uz lijevi rub pozornice */
+#front .b1{
+ left:0;
+ top:0;
+ bottom:0;
+ width:28px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='56' viewBox='0 0 36 56'%3E%3Crect width='36' height='56' fill='%230e0a09'/%3E%3Crect x='33.5' width='1.5' height='56' fill='%23c82b1d'/%3E%3Crect x='7' y='6' width='15' height='10' rx='2.2' fill='%23f3e6cf'/%3E%3Crect x='7' y='34' width='15' height='10' rx='2.2' fill='%23f3e6cf'/%3E%3Crect x='27' y='21' width='3' height='6' fill='%23ffbf47' opacity='.65'/%3E%3C/svg%3E") left top/28px 46px repeat-y;
+ box-shadow:3px 0 12px #00000059;
+}
+
+/* Redni broj kadra (.rbr) kao oznaka filmske role */
+.rbr{
+ display:block;
+ position:absolute;
+ right:16px;
+ top:12px;
+ font:400 18px/1 var(--fd);
+ letter-spacing:.08em;
+ padding:4px 9px 3px;
+ background:#120d0cd9;
+ color:#f6ede0;
+ border:1px solid #f6ede040;
+ border-radius:3px;
+}
+.rbr i{font-style:normal;opacity:.65}
+:root.day .rbr{
+ background:#16100e;
+ color:#f5ebd8;
+}
+
+/* ---------- plakatni naslov, opis i gumbi ---------- */
+#copy h2{
+ letter-spacing:.035em;
+ text-transform:uppercase;
+ line-height:.94;
+ color:#f7efe2;
+ text-shadow:3px 3px 0 #120d0c,0 4px 18px #00000080;
+}
+:root.day #copy h2{
+ color:#16100e;
+ text-shadow:3px 3px 0 #f5ebd8,5px 5px 0 #c82b1d55;
+}
+#copy p{
+ font-weight:500;
+}
+.badge{
+ border-radius:3px;
+ font-family:var(--fd);
+ font-size:14px;
+ letter-spacing:.07em;
+ text-transform:uppercase;
+ padding:2px 9px 1px;
+ background:#f3e6cf;
+ color:#120d0c;
+}
+:root.day .badge{
+ background:#16100e;
+ color:#f5ebd8;
+}
+.badge.deal{
+ background:#ffbf47;
+ color:#120d0c;
+}
+.acts .main{
+ font-family:var(--fd);
+ font-size:20px;
+ letter-spacing:.06em;
+ text-transform:uppercase;
+ background:var(--tomato);
+ color:#fff8f0;
+ border:1.5px solid #fff8f040;
+ box-shadow:4px 4px 0 #090606;
+}
+:root.day .acts .main{
+ border-color:#16100e;
+ box-shadow:4px 4px 0 #16100e;
+}
+#stage .round{
+ border-radius:4px;
+ background:#120d0ce6;
+ border:1.5px solid #f3e6cf80;
+ color:#f6ede0;
+}
+:root.day #stage .round{
+ background:#fbf5e9f0;
+ border:1.5px solid #16100e;
+ color:#16100e;
+ box-shadow:2px 2px 0 #16100e;
+}
+.mini button{
+ font-family:var(--fd);
+ font-size:17px;
+ letter-spacing:.07em;
+ text-transform:uppercase;
+ text-decoration-thickness:2px;
+ text-decoration-color:var(--tomato);
+}
+.tag{
+ border-radius:3px;
+ font-family:var(--fd);
+ font-size:16px;
+ letter-spacing:.06em;
+ text-transform:uppercase;
+ background:#120d0cf2;
+ color:#f6ede0;
+ border:1px solid #ffbf47;
+}
+
+/* ---------- popis, traka i listovi ---------- */
+#q{
+ border-radius:4px;
+ border-width:1.5px;
+}
+.chip{
+ border-radius:4px;
+}
+.chip[aria-pressed=true]{
+ background:var(--tomato);
+ color:#fbf4e6;
+ border-color:var(--tomato);
+}
+#rows h3{
+ font-size:32px;
+ letter-spacing:.05em;
+ text-transform:uppercase;
+ border-left:5px solid var(--tomato);
+ padding-left:10px;
+}
+#dock{
+ border-top:2px solid var(--line);
+}
+dialog{
+ border-radius:10px 10px 0 0;
+ border-top:4px solid var(--tomato);
+}
+
+/* ---------- uvodni zaslon (#intro) ---------- */
+#intro{
+ background:
+  radial-gradient(circle at 50% 36%,#fff6df3d 0%,transparent 48%),
+  linear-gradient(124deg,#120d0c 0 42%,#f3e6cf 42.1% 44.5%,#c82b1d 44.6% 76%,#120d0c 76.1% 100%);
+}
+#intro::before{
+ content:"";
+ position:absolute;
+ left:0;
+ top:0;
+ bottom:0;
+ width:32px;
+ z-index:2;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='56' viewBox='0 0 36 56'%3E%3Crect width='36' height='56' fill='%230b0807'/%3E%3Crect x='33.5' width='1.5' height='56' fill='%23c82b1d'/%3E%3Crect x='7' y='6' width='15' height='10' rx='2.2' fill='%23f3e6cf'/%3E%3Crect x='7' y='34' width='15' height='10' rx='2.2' fill='%23f3e6cf'/%3E%3C/svg%3E") left top/32px 50px repeat-y;
+}
+.hello{
+ padding-left:48px;
+ background:linear-gradient(transparent,#0e0a09eb 38%,#0e0a09 100%);
+}
+.hello h1{
+ font-size:clamp(52px,15vw,98px);
+ letter-spacing:.04em;
+ text-transform:uppercase;
+ color:#f7efe2;
+ text-shadow:4px 4px 0 #c82b1d;
+}
+.hello p{color:#efe0ca}
+.hello .main{
+ font-family:var(--fd);
+ font-size:22px;
+ letter-spacing:.07em;
+ text-transform:uppercase;
+ box-shadow:4px 4px 0 #000;
+}
+
+/* ---------- mobitel: plakatni raspored bez preklapanja s 35mm vrpcom ---------- */
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ [data-lay=plakat] #stage{
+  background:
+   linear-gradient(180deg,#120d0ce0 0 18%,transparent 34% 64%,#120d0ceb 78% 100%),
+   linear-gradient(122deg,#120d0c 0 38%,#f3e6cf 38.1% 41%,#c82b1d 41.1% 74%,#181110 74.1% 100%);
+ }
+ :root.day[data-lay=plakat] #stage{
+  background:
+   linear-gradient(180deg,#f5ebd8f2 0 18%,transparent 32% 64%,#f5ebd8f5 77% 100%),
+   linear-gradient(122deg,#f5ebd8 0 40%,#16100e 40.1% 42.6%,#c82b1d 42.7% 72%,#efe1c6 72.1% 100%);
+ }
+ [data-lay=plakat] #copy{
+  --ts:max(34px,min(78px,calc(var(--H)*.115),calc(142vw/var(--rijec,8))));
+ }
+ [data-lay=plakat] #copy>*{
+  left:40px;
+  right:16px;
+ }
+ [data-lay=plakat] #copy h2{
+  top:22px;
+  padding-right:44px;
+ }
+ [data-lay=plakat] #copy p{
+  color:var(--ink);
+  text-shadow:0 1px 10px var(--bg);
+ }
+}
+
+/* ---------- računalo: visoki filmski naslov lijevo, jelo pod reflektorom desno ---------- */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #front .b1{
+  width:36px;
+  background-size:36px 56px;
+ }
+ #stage{
+  --mx:70%;
+  --my:50%;
+  --s:min(37vw,58svh);
+  background:
+   linear-gradient(112deg,
+    #120d0c 0 46%,
+    #f3e6cf 46.1% 48.2%,
+    #c82b1d 48.3% 79%,
+    #181110 79.1% 100%);
+ }
+ :root.day #stage{
+  background:
+   linear-gradient(112deg,
+    #f5ebd8 0 46%,
+    #16100e 46.1% 48.1%,
+    #c82b1d 48.2% 79%,
+    #efe1c6 79.1% 100%);
+ }
+ #copy{
+  left:max(5.5%,54px);
+  right:auto;
+  width:37%;
+  top:50%;
+  bottom:auto;
+  translate:0 -50%;
+  padding:16px 18px 16px 0;
+  text-align:left;
+ }
+ #copy h2{
+  font-size:min(clamp(50px,5.8vw,88px),calc(35cqw/var(--rijec,8)*1.9),calc(var(--H)*.22));
+  line-height:.93;
+ }
+ #copy p{
+  color:var(--ink);
+  max-width:30em;
+ }
+ dialog{border-radius:10px}
+}

@@ -1,0 +1,261 @@
+@import url(../fonts/anton.css);
+@import url(../fonts/inter-tight-500.css);
+
+/* Lijevano željezo (Gusan Steak & Grill) — tema:'night', lay:'pad' */
+:root:root{
+ --fd:"anton",Impact,sans-serif;
+ --ft:"inter-tight-500",system-ui,sans-serif;
+ --r1:6px;
+ --r2:16px;
+ --rc:6px;
+ --bg:#0a0a0c;
+ --ink:#f5f2ed;
+ --soft:#b6b0a8;
+ --card:#151619;
+ --line:#ffffff21;
+ --price:#ff7930;
+ color-scheme:dark;
+ font-synthesis:none;
+ --skillet:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Cdefs%3E%3CradialGradient id='iron' cx='.42' cy='.38' r='.65'%3E%3Cstop offset='0' stop-color='%232e3036'/%3E%3Cstop offset='.58' stop-color='%2318191d'/%3E%3Cstop offset='.86' stop-color='%230d0e11'/%3E%3Cstop offset='1' stop-color='%23292b30'/%3E%3C/radialGradient%3E%3ClinearGradient id='rim' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23454850'/%3E%3Cstop offset='.5' stop-color='%2317181c'/%3E%3Cstop offset='1' stop-color='%23303238'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23rim)' stroke='%23070709' stroke-width='2'%3E%3Cpath d='M48 64L30 46a12 12 0 0 1 17-17l18 18z'/%3E%3Cpath d='M39 46a5 5 0 1 0 7-7 5 5 0 0 0-7 7z' fill='%230a0a0c'/%3E%3Cpath d='M188 174l58 58a14 14 0 0 1-20 20l-58-58z'/%3E%3Cellipse cx='233' cy='233' rx='5' ry='8' transform='rotate(-45 233 233)' fill='%230a0a0c'/%3E%3Cpath d='M184 52l21-7-7 21zM52 184l-7 21 21-7z'/%3E%3C/g%3E%3Ccircle cx='130' cy='130' r='96' fill='url(%23rim)' stroke='%23060608' stroke-width='2.5'/%3E%3Ccircle cx='130' cy='130' r='86' fill='url(%23iron)' stroke='%233a3d45' stroke-width='1.5'/%3E%3Ccircle cx='130' cy='130' r='79' fill='none' stroke='%2308080a' stroke-width='4'/%3E%3C/svg%3E");
+}
+
+header{border-bottom:1px solid var(--line)}
+#brand{text-transform:uppercase;letter-spacing:.04em;color:#f5f2ed}
+#cats{background:#0a0a0c;border-bottom:1px solid var(--line)}
+#cats button{text-transform:uppercase;letter-spacing:.05em;font-size:14.5px}
+#cats [aria-current=true]{
+ background:linear-gradient(180deg,#e85618,#ab3208);
+ color:#fff;
+ box-shadow:0 4px 14px #ff4d0a44;
+}
+
+/* Pozornica: kovani gusan, žeravica ispod tave */
+#stage,.day #stage{
+ --lift:24px;
+ color:#f5f2ed;
+ border:1px solid #ffffff1f;
+ box-shadow:0 20px 46px #000d;
+ background:
+  radial-gradient(circle at var(--mx) var(--my),#ff48002b 0%,#5216041f 42%,#0000 68%),
+  radial-gradient(circle at 20% 20%,#25272d 0 1px,#0000 1.5px) 0 0/22px 22px,
+  linear-gradient(180deg,#141518 0%,#0d0e11 56%,#09090b 100%);
+}
+
+/* Ljevaonički reljefni natpis kategorije u pozadini */
+.rijec{
+ display:block;
+ position:absolute;
+ left:50%;
+ top:10px;
+ translate:-50% 0;
+ font:400 calc(112cqw/var(--len,7))/1 var(--fd);
+ text-transform:uppercase;
+ letter-spacing:.06em;
+ white-space:nowrap;
+ color:#ffffff08;
+ text-shadow:0 -1px 0 #0009,0 1px 0 #ffffff0f;
+}
+
+/* Gusana tava s dva izljeva za masnoću i drškom (a1) */
+#scene .a1{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.54);
+ height:calc(var(--s)*1.54);
+ translate:-50% -50%;
+ background:var(--skillet) 50% 50%/contain no-repeat;
+ filter:drop-shadow(0 22px 30px #000e);
+}
+
+/* Dijagonalna gusana rebra unutar tave (a2) */
+#scene .a2{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*.94);
+ height:calc(var(--s)*.94);
+ translate:-50% -50%;
+ border-radius:50%;
+ background:
+  radial-gradient(circle,#0000 56%,#09090be6 100%),
+  repeating-linear-gradient(-45deg,#101114 0 9px,#26282e 9px 12px,#3b3e46 12px 13.5px,#16171b 13.5px 17px);
+ box-shadow:inset 0 0 22px 8px #070709;
+}
+
+/* Užarena crveno-narančasta rebra kad odrezak padne na gusan (.mijena -> a3) */
+#scene .a3{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*.94);
+ height:calc(var(--s)*.94);
+ translate:-50% -50%;
+ border-radius:50%;
+ background:
+  radial-gradient(circle,#ffe07d 0%,#ff6d14 36%,#c92204 66%,#0000 84%);
+ -webkit-mask:repeating-linear-gradient(-45deg,#0000 0 9px,#000 10px 14.5px,#0000 15.5px 17px);
+ mask:repeating-linear-gradient(-45deg,#0000 0 9px,#000 10px 14.5px,#0000 15.5px 17px);
+ opacity:.34;
+ filter:drop-shadow(0 0 12px #ff450088);
+}
+
+/* Vanjski žar oko ruba gusane tave (a4) i iskre prženja (b1) */
+#scene .a4{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.24);
+ height:calc(var(--s)*1.24);
+ translate:-50% -50%;
+ border-radius:50%;
+ background:radial-gradient(circle,#ff510845 0%,#ff33001c 54%,#0000 74%);
+ opacity:.5;
+}
+#front .b1{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.2);
+ height:calc(var(--s)*1.2);
+ translate:-50% -50%;
+ border-radius:50%;
+ background:
+  radial-gradient(circle at 14% 28%,#ffb74d 0 2px,#0000 3px),
+  radial-gradient(circle at 86% 24%,#ff6e24 0 2.2px,#0000 3.5px),
+  radial-gradient(circle at 18% 76%,#ff9130 0 1.8px,#0000 3px),
+  radial-gradient(circle at 84% 74%,#ffd166 0 2px,#0000 3.2px),
+  radial-gradient(circle at 50% 8%,#ff5714 0 2px,#0000 3.2px),
+  radial-gradient(circle at 64% 91%,#ffa73b 0 1.8px,#0000 3px);
+ opacity:0;
+}
+
+.mijena #scene :is(.a1,.a2,.a3){animation:ironSlam .62s cubic-bezier(.22,.8,.32,1)}
+.mijena #scene .a3{animation:ironSlam .62s cubic-bezier(.22,.8,.32,1),searGlow 1.55s ease-out}
+.mijena #scene .a4{animation:panAura 1.55s ease-out}
+.mijena #front .b1{animation:sizzleSparks .95s .32s ease-out}
+
+@keyframes ironSlam{
+ 0%,56%{transform:translateY(0) scale(1)}
+ 70%{transform:translateY(4px) scale(.985)}
+ 86%{transform:translateY(-1.5px) scale(1.004)}
+ 100%{transform:translateY(0) scale(1)}
+}
+@keyframes searGlow{
+ 0%{opacity:.28;filter:brightness(1)}
+ 28%,44%{opacity:1;filter:brightness(1.45) drop-shadow(0 0 22px #ff4d0a)}
+ 100%{opacity:.34;filter:brightness(1)}
+}
+@keyframes panAura{
+ 0%{opacity:.4;scale:.95}
+ 36%{opacity:1;scale:1.08}
+ 100%{opacity:.5;scale:1}
+}
+@keyframes sizzleSparks{
+ 0%{opacity:0;scale:.78}
+ 25%{opacity:1}
+ 100%{opacity:0;scale:1.18}
+}
+
+/* Ljevaonička pločica s rednim brojem */
+.rbr{
+ display:block;
+ position:absolute;
+ top:14px;
+ left:16px;
+ padding:4px 10px;
+ background:#17181cd9;
+ border:1px solid #ffffff26;
+ border-left:3px solid #e85618;
+ border-radius:4px;
+ font:400 17px/1 var(--fd);
+ letter-spacing:.06em;
+ color:#f5f2ed;
+}
+.rbr i{font-style:normal;color:#9d9890;font-size:.82em;margin-left:2px}
+
+/* Tipografija i gumbi */
+#copy h2{
+ text-transform:uppercase;
+ letter-spacing:.025em;
+ color:#faf7f2;
+ text-shadow:0 3px 16px #000d;
+}
+#copy p{
+ color:#d6d0c7;
+}
+.badge{
+ background:#22242a;
+ color:#ff9e66;
+ border:1px solid #ff6a2455;
+ text-transform:uppercase;
+ letter-spacing:.04em;
+}
+.badge.deal{
+ background:#ff7930;
+ color:#120904;
+ border-color:#fff5;
+}
+.acts .main{
+ background:linear-gradient(180deg,#ea5819,#b33407);
+ color:#fff;
+ border:1px solid #ff9d6655;
+ box-shadow:0 6px 20px #e8561840;
+ letter-spacing:.02em;
+}
+#stage .round{
+ border-color:#ffffff38;
+ background:#17181ccc;
+ color:#f5f2ed;
+}
+.mini button{color:#ff965b}
+
+/* Popis i donja traka */
+#rows h3{text-transform:uppercase;letter-spacing:.04em;color:#faf7f2}
+#dock{background:#121316f2;border-top:1px solid #ffffff1f}
+
+/* Uvodni zaslon (#intro) */
+#intro{
+ background:
+  radial-gradient(circle at 50% 36%,#d94e1478 0%,#3a120555 46%,#09090b 82%),
+  #09090b;
+ color:#faf7f2;
+}
+#iArt::before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:36%;
+ width:min(90vw,54svh);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ background:var(--skillet) 50% 50%/contain no-repeat;
+ filter:drop-shadow(0 26px 42px #000e);
+ opacity:.9;
+}
+.hello{
+ background:linear-gradient(#0000,#09090bf2 42%);
+}
+.hello h1{
+ text-transform:uppercase;
+ letter-spacing:.03em;
+ color:#fff;
+ text-shadow:0 4px 22px #000e;
+}
+.hello p{color:#dfd6cb}
+.hello .main{
+ background:linear-gradient(180deg,#ea5819,#b33407);
+ color:#fff;
+ border:1px solid #ff9d6666;
+ box-shadow:0 8px 26px #d94e1455;
+}
+
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #stage{--mx:69%;--my:50%}
+ #copy{
+  left:5%;
+  width:38%;
+  max-width:460px;
+ }
+ #copy h2{font-size:clamp(42px,4.8vw,74px)}
+ #copy p{font-size:18.5px}
+ .rijec{top:16px;opacity:.8}
+}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+.acts .main,.hello .main{background:linear-gradient(180deg,#c9470f,#a82f06)}

@@ -1,0 +1,51 @@
+/* Damask čelik: valovite linije japanskog kovanog Damask čelika na tamnom škriljevcu. */
+@import url(../fonts/tenor-sans.css);
+@import url(../fonts/inter-tight-500.css);
+:root:root{
+ --fd:"tenor-sans",sans-serif;
+ --ft:"inter-tight-500",system-ui,sans-serif;
+ --r1:4px;--r2:12px;--rc:4px;
+ --bg:#0c0d10;--ink:#f2f0ec;--soft:#a2a6b0;--card:#15181e;--line:#ffffff1f;--price:#e08c4a;
+ font-synthesis:none;
+}
+:is(h1,h2,h3,#brand){letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
+#brand{font-size:18px}
+:root #stage{
+ color:#f2f0ec;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='110' viewBox='0 0 220 110'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='1.2'%3E%3Cpath d='M0 18c36-14 74 14 110 0s74-14 110 0M0 36c36-16 74 16 110 0s74-16 110 0M0 55c36-18 74 18 110 0s74-18 110 0M0 74c36-16 74 16 110 0s74-16 110 0M0 92c36-14 74 14 110 0s74-14 110 0'/%3E%3C/g%3E%3C/svg%3E") 0 0/220px 110px,
+  radial-gradient(circle at var(--mx) var(--my),#22262e,#0e1014 70%);
+ border:1px solid #b8652a66;
+}
+/* Pločica tamnog škriljevca s bakrenim obrubom i zakovicama iza odreska */
+.a1{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.12);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;
+ background:radial-gradient(circle,#1c2026 0 66%,#121418 100%);
+ border:1.5px solid #b8652a;
+ box-shadow:0 0 0 6px #14171c,0 0 0 7px #ffffff1a,0 20px 38px #000d;
+}
+.rbr{
+ display:inline-block;position:absolute;left:50%;top:14px;translate:-50% 0;
+ padding:2px 12px;border:1px solid #b8652a88;color:#e08c4a;font:400 12px/1.4 var(--fd);letter-spacing:.12em;
+ background:#0c0d10cc;
+}
+.rbr i{font-style:normal}
+.dish{filter:drop-shadow(0 20px 18px #000d)}
+#floats{display:none}
+
+#copy h2{font-size:clamp(22px,6.6vw,38px)}
+#copy p{color:#b6bac4}
+#stage .round{border-color:#b8652a88;background:#0c0d1099}
+#cats [aria-current=true]{background:#b8652a;color:#fff}
+
+#intro{background:radial-gradient(circle at 50% 36%,#232830,#0a0b0e 72%)}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(86vw,50svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1.5px solid #b8652a;background:#15181ecc}
+.hello{background:linear-gradient(#0000,#0a0b0eeb 42%)}
+.hello h1{font-size:clamp(30px,9.2vw,68px)}.hello p{color:#e08c4a}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){:root #stage{--lift:34px;--pod:16px;--puni:.86}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){.rbr{left:69%}#copy{background:#101217d9;padding:28px 32px 20px;border-left:2px solid #b8652a}}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+#cats [aria-current=true]{background:var(--red)}
+@media (min-width:900px) and (min-aspect-ratio:1/1){:root[data-lay=galerija] .dish[data-p="-1"]{opacity:0;pointer-events:none}}

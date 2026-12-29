@@ -1,0 +1,74 @@
+/* Disko kugla: zrcalna kugla i stotine svjetlucavih odbljesaka u ritmu večernjeg beach kluba. */
+@import url(../fonts/unbounded-700.css);
+@import url(../fonts/inter-tight-500.css);
+:root:root{
+ --fd:"unbounded-700",sans-serif;
+ --ft:"inter-tight-500",system-ui,sans-serif;
+ --r1:24px;--r2:26px;--rc:24px;
+ --bg:#0a0616;--ink:#fdf4ff;--soft:#bfa9d6;--card:#160f2c;--line:#ffffff24;--price:#ff6ec7;
+ font-synthesis:none;
+}
+:is(h1,h2,h3,#brand){letter-spacing:-.02em;line-height:1.05}
+#brand{font-size:18px}
+:root #stage{
+ color:#fdf4ff;
+ background:
+  radial-gradient(circle at var(--mx) var(--my),#e82e8a45 0%,#57198a33 42%,#0000 70%),
+  radial-gradient(circle at 20% 15%,#00d4ff29 0%,#0000 48%),
+  linear-gradient(165deg,#130929 0%,#090514 60%,#1c0926 100%);
+ border:1px solid #ff6ec738;
+}
+/* Zrcalna disko kugla na vrhu */
+.a1{
+ left:22%;top:-14px;width:86px;height:100px;translate:-50% 0;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 100'%3E%3Cline x1='43' y1='0' x2='43' y2='20' stroke='%23ffffff88' stroke-width='2'/%3E%3Ccircle cx='43' cy='57' r='37' fill='%2329194d' stroke='%23ff9be2' stroke-width='1.5'/%3E%3Cg fill='%23ffffff' opacity='.85'%3E%3Crect x='24' y='32' width='8' height='6' rx='1'/%3E%3Crect x='35' y='32' width='9' height='6' rx='1' fill='%23ff85d8'/%3E%3Crect x='47' y='32' width='8' height='6' rx='1'/%3E%3Crect x='17' y='42' width='9' height='7' rx='1' fill='%237ce8ff'/%3E%3Crect x='29' y='42' width='10' height='7' rx='1'/%3E%3Crect x='42' y='42' width='10' height='7' rx='1'/%3E%3Crect x='55' y='42' width='9' height='7' rx='1' fill='%23ff85d8'/%3E%3Crect x='15' y='53' width='10' height='7' rx='1'/%3E%3Crect x='28' y='53' width='11' height='7' rx='1' fill='%23ffe680'/%3E%3Crect x='42' y='53' width='11' height='7' rx='1'/%3E%3Crect x='56' y='53' width='10' height='7' rx='1'/%3E%3Crect x='19' y='64' width='9' height='7' rx='1' fill='%23ff85d8'/%3E%3Crect x='31' y='64' width='10' height='7' rx='1'/%3E%3Crect x='44' y='64' width='10' height='7' rx='1' fill='%237ce8ff'/%3E%3Crect x='56' y='64' width='9' height='7' rx='1'/%3E%3Crect x='27' y='75' width='9' height='6' rx='1'/%3E%3Crect x='39' y='75' width='9' height='6' rx='1'/%3E%3Crect x='50' y='75' width='8' height='6' rx='1' fill='%23ffe680'/%3E%3C/g%3E%3C/svg%3E") 50% 0/100% 100% no-repeat;
+ filter:drop-shadow(0 0 18px #ff6ec788);
+}
+/* Dva sloja svjetlucavih zrcalnih rombova koji se vrte u suprotnim smjerovima */
+.a2,.a3{
+ left:var(--mx);top:var(--my);width:150vmax;aspect-ratio:1;translate:-50% -50%;
+ transition:transform 1.1s cubic-bezier(.2,.8,.2,1);
+ pointer-events:none;
+}
+.a2{
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23ffffff'%3E%3Cpolygon points='24,14 29,22 24,30 19,22' opacity='.55'/%3E%3Cpolygon points='118,34 124,42 118,50 112,42' fill='%23ff7ad9' opacity='.65'/%3E%3Cpolygon points='68,96 73,103 68,110 63,103' fill='%2370ecff' opacity='.55'/%3E%3Cpolygon points='140,126 144,132 140,138 136,132' opacity='.45'/%3E%3Ccircle cx='44' cy='138' r='2.5' fill='%23ffe27a' opacity='.7'/%3E%3C/g%3E%3C/svg%3E") 0 0/160px 160px;
+ transform:rotate(calc(var(--turn)*28deg));
+}
+.a3{
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='210'%3E%3Cg fill='%23ff9be8'%3E%3Cpolygon points='84,22 89,30 84,38 79,30' opacity='.45'/%3E%3Cpolygon points='176,88 182,96 176,104 170,96' fill='%23ffffff' opacity='.5'/%3E%3Cpolygon points='32,82 36,89 32,96 28,89' fill='%2370ecff' opacity='.45'/%3E%3C/g%3E%3C/svg%3E") 30px 20px/210px 210px;
+ transform:rotate(calc(var(--turn)*-20deg));
+}
+/* Svjetleći obruč iza čaše */
+.a4{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.04);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;
+ border:2px solid #ff7ad988;
+ box-shadow:0 0 32px #e82e8a66,inset 0 0 28px #00d4ff33;
+}
+.dish{filter:drop-shadow(0 16px 20px #000b)}
+#floats{display:none}
+.mijena .a2{animation:bljesakDisko .6s ease-out}
+@keyframes bljesakDisko{from{filter:brightness(1.8)}to{filter:none}}
+
+#copy h2{font-size:clamp(22px,6.8vw,38px);text-shadow:0 2px 18px #0b0718}
+#copy p{color:#e5d8f2}
+#stage .round{border-color:#ff7ad980;background:#160f2ccc;color:#fff}
+#cats [aria-current=true]{background:linear-gradient(135deg,#e82e8a,#8f2be8);color:#fff}
+
+#intro{
+ background:radial-gradient(circle at 50% 34%,#e82e8a55,#180b33 55%,#090514);
+}
+#iArt::before{
+ content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;border:2px solid #ff7ad988;box-shadow:0 0 42px #e82e8a77,inset 0 0 30px #00d4ff3b;
+}
+.hello{background:linear-gradient(#0000,#090514e6 42%)}
+.hello h1{font-size:clamp(32px,9.5vw,70px)}
+.hello p{color:#f5b8e6}
+
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ .a1{left:46%;width:106px;height:122px}
+}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){#copy{background:linear-gradient(#0b051800,#0b0518d9 26%)}}

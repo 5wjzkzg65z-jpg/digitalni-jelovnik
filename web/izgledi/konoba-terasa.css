@@ -1,0 +1,55 @@
+/* Pergola i cvijet: osunčani bijeli kameni zid pod drvenom pergolom s bugenvilijom. */
+@import url(../fonts/playball.css);
+@import url(../fonts/jost-500.css);
+:root:root{
+ --fd:"playball",Georgia,serif;
+ --ft:"jost-500",system-ui,sans-serif;
+ --r1:22px;--r2:24px;--rc:22px;
+ --bg:#fcf9f4;--ink:#241822;--soft:#695464;--card:#ffffff;--line:#2418221a;--price:#b8256e;
+ font-synthesis:none;
+}
+:is(h1,h2,h3,#brand){line-height:1.06;letter-spacing:0}
+#brand{font-size:27px}
+:root #stage{
+ color:#241822;
+ background:
+  repeating-linear-gradient(112deg,#0000 0 28px,#d9cdb82b 28px 44px),
+  linear-gradient(180deg,#e6f4f8 0%,#fdfaf5 38%,#f7f0e4 100%);
+ border:1px solid #b8256e26;
+}
+/* Drvene grede pergole na vrhu */
+.a1{
+ left:0;right:0;top:0;height:28px;
+ background:
+  repeating-linear-gradient(90deg,#7a4f2e 0 18px,#0000 18px 54px),
+  linear-gradient(180deg,#5c3a20,#8c5b36);
+ box-shadow:0 6px 14px #0000001a;
+}
+/* Grane jarke mediteranske bugenvilije u gornjim kutovima */
+.a2,.a3{
+ top:14px;width:min(48vw,220px);height:150px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 150'%3E%3Cpath d='M0 8c45 10 92 34 134 72' fill='none' stroke='%234a6b34' stroke-width='3'/%3E%3Cg fill='%23d42a7e'%3E%3Ccircle cx='28' cy='26' r='16'/%3E%3Ccircle cx='54' cy='22' r='18' fill='%23e84393'/%3E%3Ccircle cx='44' cy='46' r='15'/%3E%3Ccircle cx='82' cy='38' r='19'/%3E%3Ccircle cx='110' cy='54' r='16' fill='%23c21d6d'/%3E%3Ccircle cx='74' cy='62' r='14' fill='%23f062a6'/%3E%3Ccircle cx='134' cy='74' r='14'/%3E%3C/g%3E%3Cg fill='%234a7c38'%3E%3Cellipse cx='64' cy='14' rx='10' ry='5' transform='rotate(25 64 14)'/%3E%3Cellipse cx='98' cy='30' rx='11' ry='5' transform='rotate(32 98 30)'/%3E%3Cellipse cx='122' cy='70' rx='10' ry='5' transform='rotate(40 122 70)'/%3E%3C/g%3E%3C/svg%3E") 0 0/contain no-repeat;
+}
+.a2{left:-6px}.a3{right:-6px;scale:-1 1}
+/* Sunčani krug na kamenu iza tanjura */
+.a4{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.14);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;background:radial-gradient(circle,#ffffff 0 58%,#fbe4ef 72%,#0000 75%);
+ border:1.5px solid #b8256e2e;
+}
+.dish{filter:drop-shadow(0 14px 14px #38182926)}
+#floats{display:none}
+.mijena .a2,.mijena .a3{animation:povjetarac .8s ease-in-out}
+@keyframes povjetarac{50%{transform:rotate(2.2deg)}}
+
+#copy h2{font-size:clamp(30px,8.8vw,48px);color:#8a1750}
+#copy p{color:#523e4d}
+#stage .round{border-color:#b8256e4d;background:#ffffffcc;color:#8a1750}
+#cats [aria-current=true]{background:#b8256e;color:#fff}
+
+#intro{background:linear-gradient(180deg,#e6f4f8,#fdfaf5 55%,#fbe6f0);color:#241822}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#ffffffcc;border:2px solid #b8256e38}
+.hello{background:linear-gradient(#ffffff00,#fcf9f4f2 38%);color:#241822}
+.hello h1{color:#8a1750;font-size:clamp(42px,12.5vw,86px)}.hello p{color:#5e4758}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){:root #stage{--lift:28px;--pod:16px;--puni:.86}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#copy{background:#ffffffd9;padding:28px 32px 20px;border-radius:20px;border:1px solid #b8256e24}}

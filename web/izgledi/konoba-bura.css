@@ -1,0 +1,55 @@
+/* Velebitska bura: kosi zapusi bure i morske pjene preko modrog kamena uz klesana slova. */
+@import url(../fonts/aboreto.css);
+@import url(../fonts/inter-tight-500.css);
+:root{
+ --fd:"aboreto",Georgia,serif;
+ --ft:"inter-tight-500",system-ui,sans-serif;
+ --r1:6px;--r2:16px;--rc:8px;
+ --bg:#0b1520;--ink:#eef5fa;--soft:#9db5c9;--card:#132233;--line:#eef5fa24;--price:#7cc4f5;
+ --k1:#10253a;--k2:#0a1826;--crt:#ffffff22;
+}
+:root.day{
+ --bg:#eef3f7;--ink:#102336;--soft:#4a637a;--card:#ffffff;--line:#1023361c;--price:#184a78;
+ --k1:#d6e5f0;--k2:#bfd4e6;--crt:#ffffff99;
+}
+:is(h1,h2,h3,#brand){letter-spacing:.05em;line-height:1.08}
+#brand{font-size:19px}
+:root #stage{
+ color:var(--ink);
+ background:
+  repeating-linear-gradient(-16deg,#0000 0 22px,var(--crt) 22px 23px,#0000 23px 58px),
+  linear-gradient(155deg,var(--k1),var(--k2));
+ border:1.5px solid var(--line);
+}
+/* Oštri vjetroviti lukovi bure oko jela uz desni rub */
+.a1{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.18);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;
+ border:2px solid var(--crt);
+ box-shadow:-18px 8px 0 -8px var(--crt),-36px 14px 0 -16px var(--crt);
+ transition:transform .9s cubic-bezier(.2,.8,.2,1);
+ transform:rotate(calc(-12deg + var(--turn)*24deg));
+}
+/* Silueta oštrih vrhova Velebita u pozadini */
+.a2{
+ left:0;right:0;bottom:0;height:46%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 180' preserveAspectRatio='none'%3E%3Cpath fill='%231b3b5c' fill-opacity='.24' d='M0 180V98L64 42l52 38 74-58 66 48 82-44 68 52 94-34v136z'/%3E%3C/svg%3E") 0 100%/100% 100% no-repeat;
+}
+.dish{filter:drop-shadow(-12px 14px 16px #0006)}
+#floats{display:none}
+.mijena .a1{animation:zapus .55s ease-out}
+@keyframes zapus{from{translate:-36% -50%;opacity:.3}}
+
+#copy h2{font-size:clamp(22px,6.8vw,38px)}
+#copy p{color:var(--soft)}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+
+#intro{background:repeating-linear-gradient(-16deg,#0000 0 24px,#ffffff1a 24px 25px,#0000 25px 62px),linear-gradient(160deg,#163654,#091522)}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid #ffffff38;box-shadow:-18px 8px 0 -8px #ffffff24}
+.hello{background:linear-gradient(#0000,#091522eb 40%);color:#eef5fa}
+.hello h1{font-size:clamp(34px,10vw,74px)}.hello p{color:#b6d3ea}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+:root.day #copy p{color:#1f3c52}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){#stage{--max:92vw}}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){:root[data-lay=rub] #stage.flat{--s:min(92vw,calc((var(--H) - var(--ch,236px) - 8px)*.96))}}

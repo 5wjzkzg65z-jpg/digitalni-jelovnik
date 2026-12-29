@@ -1,4 +1,4 @@
-// Izgledi jelovnika (CONTRACT.md, točka 10). Deset za svaku vrstu lokala iz STYLES.
+// Izgledi jelovnika (CONTRACT.md, točka 10). Dvadeset za svaku vrstu lokala iz STYLES: prvih deset napravio je Claude, drugih deset Gemini.
 // Prvi u svakoj vrsti je osnovni i crta ga skins.css. Ostali su po jedna datoteka izgledi/<ključ>.css i sličica izgledi/<ključ>.webp.
 // boja: preporučena boja gumba · tema: izgled postoji samo danju ili samo noću · slika: ima obje, a na sličici je ljepša ova · lay: raspored iz rasporedi.css · slovo: font naslova, datoteka fonts/<slovo>.css
 // plus: dodatak koji crta scene.js (zastave, vijesti, zvijezde)
@@ -13,6 +13,16 @@ const LOOKS={
  'konoba-kreda':{za:'konoba',ime:'Ploča',opis:'Rukopis kredom, a uz jelo piše što je u njemu.',boja:'#e8c558',slovo:'caveat-brush',tema:'night',lay:'kolo'},
  'konoba-karta':{za:'konoba',ime:'Stara karta',opis:'Pomorska karta. Ruža vjetrova se okreće, a brod plovi kako gost lista.',boja:'#8a3b1c',slovo:'metamorphous',lay:'kolo'},
  'konoba-regata':{za:'konoba',ime:'Regata',opis:'Bijelo, plavo i signalne zastavice koje slovkaju ime jela.',boja:'#c8281e',slovo:'barlow-condensed-700',lay:'klizi',plus:'zastave'},
+ 'konoba-svjetionik':{za:'konoba',ime:'Svjetionik',opis:'Noćna jadranska lanterna na hridi čiji snop svjetla polako kruži i obasjava tanjur.',boja:'#c9382b',slovo:'cinzel-700',tema:'night',lay:'mirno'},
+ 'konoba-mreza':{za:'konoba',ime:'Ribarska mreža',opis:'Pletena mreža s plutanim plovcima koji se njišu i mornarskim konopom oko tanjura.',boja:'#1f5f7a',slovo:'pirata-one',lay:'kolo'},
+ 'konoba-amfora':{za:'konoba',ime:'Antička amfora',opis:'Pečena terakota i antički meandar koji se polako okreće oko jela s morskog dna.',boja:'#a84420',slovo:'metamorphous',lay:'rub'},
+ 'konoba-sol':{za:'konoba',ime:'Solana',opis:'Geometrijski bazeni stonske solane koji blistaju na podnevnom suncu i kristali soli.',boja:'#1c6e7d',slovo:'tenor-sans',tema:'day',lay:'pult'},
+ 'konoba-komin':{za:'konoba',ime:'Dalmatinski komin',opis:'Kameno ognjište, kovane komoštre i žeravica uz karticu jela na dimljenom pergamentu.',boja:'#c84b18',slovo:'fondamento',tema:'night',lay:'etiketa'},
+ 'konoba-lavanda':{za:'konoba',ime:'Škoj i lavanda',opis:'Kameni suhozidi i ljubičasta polja otočke lavande koja klize u slojevima.',boja:'#6a3d9a',slovo:'fraunces-600i',tema:'day',lay:'klizi'},
+ 'konoba-sidro':{za:'konoba',ime:'Kapetanov dnevnik',opis:'Kožni uvez brodskog dnevnika s mjedenim kutnicima, zlatnim sidrom i kompasom.',boja:'#9e6b24',slovo:'cinzel-decorative-700',tema:'night',lay:'etiketa'},
+ 'konoba-terasa':{za:'konoba',ime:'Pergola i cvijet',opis:'Osunčani kameni zid pod drvenom pergolom s jarkim cvjetovima mediteranske bugenvilije.',boja:'#b8256e',slovo:'playball',tema:'day',lay:'mirno'},
+ 'konoba-skoljka':{za:'konoba',ime:'Biser i sedef',opis:'Prelijevajući morski sedef u bisernim i tirkiznim tonovima uz lepezu školjke iza jela.',boja:'#1c6b75',slovo:'cormorant-garamond-600i',tema:'day',lay:'kolo'},
+ 'konoba-bura':{za:'konoba',ime:'Velebitska bura',opis:'Snažni bijeli zapusi bure i morske pjene preko modrog kamena uz klesana slova.',boja:'#1e4f7a',slovo:'aboreto',lay:'rub'},
 
  beach:{za:'beach',ime:'Zalazak',opis:'Sunce tone u more dok gost lista koktele.',boja:'#c92f5c',slika:'night'},
  'beach-laguna':{za:'beach',ime:'Laguna',opis:'Tirkizna voda odozgo, a piće pluta na kolutu.',boja:'#c23a2c',slovo:'baloo-2-800',lay:'klizi'},
@@ -24,6 +34,16 @@ const LOOKS={
  'beach-boho':{za:'beach',ime:'Boho',opis:'Topla žbuka, suhe trave i mirna slova.',boja:'#8d4a2c',slovo:'bellefair',tema:'day',lay:'mirno'},
  'beach-akvarel':{za:'beach',ime:'Akvarel',opis:'Boja pića razlije se po papiru.',boja:'#24476b',slovo:'kaushan-script',tema:'day',lay:'mirno'},
  'beach-surf':{za:'beach',ime:'Surf',opis:'Pruge iz sedamdesetih teku oko čaše.',boja:'#b5471b',slovo:'fraunces-900',lay:'dno'},
+ 'beach-paluba':{za:'beach',ime:'Tikovina i jahta',opis:'Paluba jahte od brušene tikovine, kromirani obrub brodskog okna i stupnjevi kompasa.',boja:'#0e4d78',slovo:'josefin-sans-700',lay:'kolo'},
+ 'beach-koralj':{za:'beach',ime:'Koraljni greben',opis:'Sunčeve zrake lome se pod morem uz crvene jadranske koralje i mjehuriće.',boja:'#c63b49',slovo:'dynapuff-700',lay:'skok'},
+ 'beach-cabana':{za:'beach',ime:'Bijela kabana',opis:'Prozračne bijele lanene zavjese razmaknu se na povjetarcu ispod sjenice od trstike.',boja:'#a15d2e',slovo:'cormorant-garamond-600i',tema:'day',lay:'mirno'},
+ 'beach-disko':{za:'beach',ime:'Disko kugla',opis:'Zrcalna kugla baca stotine svjetlucavih odbljesaka u ritmu večernjeg beach kluba.',boja:'#ca2878',slovo:'unbounded-700',tema:'night',lay:'rub'},
+ 'beach-havana':{za:'beach',ime:'Havana',opis:'Kolonijalna tirkizno-koraljna fasada s kapcima, sjenom palme i zlatnom etiketom ruma.',boja:'#c93b2b',slovo:'playball',lay:'etiketa'},
+ 'beach-polaroid':{za:'beach',ime:'Ljetna fotografija',opis:'Instant-fotografija s plaže koja se razvije pred gostom uz šarenu traku i rukopis.',boja:'#d93829',slovo:'caveat-700',tema:'day',lay:'naljepnica'},
+ 'beach-flamingo':{za:'beach',ime:'Miami bazen',opis:'Tirkizne pločice bazena, pastelno ružičasti Art Deco lukovi i sunčani odsjaj vode.',boja:'#c6346d',slovo:'poiret-one',tema:'day',lay:'pult'},
+ 'beach-hammock':{za:'beach',ime:'Uvala borova',opis:'Hladovina jadranskih borova iznad tirkizne uvale i ležaljka u mreži koja se njiše.',boja:'#246e5b',slovo:'courgette',tema:'day',lay:'klizi'},
+ 'beach-fullmoon':{za:'beach',ime:'Pun Mjesec',opis:'Veliki zlatno-srebrni Mjesec nisko nad tamnim morem i blistavi mjesečev put na vodi.',boja:'#d48c2e',slovo:'limelight',tema:'night',lay:'mirno'},
+ 'beach-citrus':{za:'beach',ime:'Mediteranski citrusi',opis:'Sočne kriške limuna, crvene naranče i limete okreću se na žuto-bijelim ljetnim prugama.',boja:'#b54f10',slovo:'grandstander-800',tema:'day',lay:'kolo'},
 
  grill:{za:'grill',ime:'Žar',opis:'Žar gori iza odreska, a iskre lete uvis.',boja:'#cf3f0e',slika:'night'},
  'grill-mesnica':{za:'grill',ime:'Mesnica',opis:'Bijele pločice, stari crtež goveda i cijena na kuki.',boja:'#b3202a',slovo:'league-gothic',tema:'day',lay:'rub'},
@@ -35,6 +55,16 @@ const LOOKS={
  'grill-strip':{za:'grill',ime:'Strip',opis:'Prasak, rasterske točke i oblačić s opisom.',boja:'#e5231b',slovo:'bangers',tema:'day',lay:'naljepnica'},
  'grill-novine':{za:'grill',ime:'Novine',opis:'Naslovnica današnjeg broja. Vijest dana je jelo.',boja:'#1c1a17',slovo:'old-standard-tt-700',tema:'day',lay:'mirno',plus:'vijesti'},
  'grill-zig':{za:'grill',ime:'Žig',opis:'Koža, šavovi i naziv jela utisnut vrućim željezom.',boja:'#b4561f',slovo:'bevan',tema:'night',lay:'kolo'},
+ 'grill-gaucho':{za:'grill',ime:'Argentinski asado',opis:'Južnoamerički tkani guarda-pampa vez u okeru i kobaltu uz kožnu karticu s ražnja.',boja:'#9e2a1c',slovo:'bevan',lay:'etiketa'},
+ 'grill-pivnica':{za:'grill',ime:'Craft pivnica',opis:'Bakreni kotao sa zakovicama, manometar čija kazaljka prati ponudu i hrastov šank.',boja:'#ab5916',slovo:'sancreek',tema:'night',lay:'pult'},
+ 'grill-lijevano':{za:'grill',ime:'Lijevano željezo',opis:'Teška gusana tava čija se rebra užare kad odrezak padne na podlogu.',boja:'#c04512',slovo:'anton',tema:'night',lay:'pad'},
+ 'grill-kauboj':{za:'grill',ime:'Saloon i rodeo',opis:'Plakat Divljeg zapada na starom pergamentu sa šerifovom zvijezdom i drvoreznim slovima.',boja:'#8f2412',slovo:'ribeye-marrow',tema:'day',lay:'plakat'},
+ 'grill-industrija':{za:'grill',ime:'Loft i žarulje',opis:'Čelični profili stare tvornice i viseće Edisonove žarulje koje se zanjihaju i zasvijetle.',boja:'#e07a16',slovo:'big-shoulders-stencil-800',tema:'night',lay:'klizi'},
+ 'grill-drvosjeca':{za:'grill',ime:'Planinska koliba',opis:'Godovi rezanog hrastovog debla koji se okreću ispod tanjura i karirani planinski rub.',boja:'#b0231c',slovo:'bricolage-grotesque-800',lay:'kolo'},
+ 'grill-biker':{za:'grill',ime:'Moto garaža',opis:'Rebrasti čelični lim, trkaće narančaste pruge i kromirani okretomjer iza burgera.',boja:'#c1460f',slovo:'saira-stencil-one',tema:'night',lay:'rub'},
+ 'grill-lovacki':{za:'grill',ime:'Lovačka kuća',opis:'Šumsko zelenilo i tamna hrastovina uz zlatni vijenac hrastova lišća i mjedenu karticu.',boja:'#8a561e',slovo:'cinzel-700',tema:'night',lay:'etiketa'},
+ 'grill-teksas':{za:'grill',ime:'Teksaški BBQ',opis:'Crveno-bijeli karirani papir za posluživanje na drvenom pultu uz teksašku zvijezdu.',boja:'#b8281c',slovo:'archivo-black',tema:'day',lay:'pult'},
+ 'grill-noz':{za:'grill',ime:'Damask čelik',opis:'Valovite linije kovanog Damask čelika na tamnom škriljevcu za vrhunski steakhouse.',boja:'#a65b26',slovo:'tenor-sans',tema:'night',lay:'galerija'},
 
  cafe:{za:'cafe',ime:'Tenda',opis:'Prugasta tenda, čipka i šećer u prahu.',boja:'#a92350'},
  'cafe-pariz':{za:'cafe',ime:'Pariški salon',opis:'Kolač na mramornom stoliću ispred zida sa zlatnim letvicama.',boja:'#8a6426',slovo:'oranienbaum',tema:'day',lay:'pult'},
@@ -46,6 +76,16 @@ const LOOKS={
  'cafe-bombon':{za:'cafe',ime:'Bombon',opis:'Sjajni bomboni, mrvice u boji i gumbi poput želea.',boja:'#c21f73',slovo:'dynapuff-700',tema:'day',lay:'skok'},
  'cafe-bakina':{za:'cafe',ime:'Bakina bilježnica',opis:'Recept pisan rukom, kolač zalijepljen trakom.',boja:'#a3324a',slovo:'caveat-700',tema:'day',lay:'naljepnica'},
  'cafe-terrazzo':{za:'cafe',ime:'Vitrina',opis:'Kolači stoje u nizu na polici ispred terrazza.',boja:'#2f6d5b',slovo:'bricolage-grotesque-800',lay:'polica'},
+ 'cafe-matcha':{za:'cafe',ime:'Kyoto čajana',opis:'Klizna shoji vrata od rižinog papira otvore se za svaki kolač uz pečat i cvijet trešnje.',boja:'#4a7c3a',slovo:'tenor-sans',tema:'day',lay:'mirno'},
+ 'cafe-vrtuljak':{za:'cafe',ime:'Slatki vrtuljak',opis:'Sajamski karusel s krovom u boji mente i breskve te zlatnim stupićima koji klize u krug.',boja:'#a63553',slovo:'berkshire-swash',tema:'day',lay:'kolo'},
+ 'cafe-espresso':{za:'cafe',ime:'Espresso bar',opis:'Tamna krema talijanskog espressa, otisci šalice kave na papiru i kromirani detalji.',boja:'#8c3b16',slovo:'fraunces-900',lay:'rub'},
+ 'cafe-akril':{za:'cafe',ime:'Pop-art slastice',opis:'Valovita šahovnica jagode i pistacije, debeli crni obrubi i zvjezdice koje poskakuju.',boja:'#e01e79',slovo:'titan-one',tema:'day',lay:'skok'},
+ 'cafe-staklenik':{za:'cafe',ime:'Staklenik',opis:'Bijeli kovani lukovi viktorijanskog staklenika, paprati i torte na mramornoj polici.',boja:'#2d6e53',slovo:'aboreto',tema:'day',lay:'polica'},
+ 'cafe-barok':{za:'cafe',ime:'Kraljevski salon',opis:'Svileni damast i pozlaćeni rokoko medaljon u kojem se svaka slastica lista kao portret.',boja:'#b53b63',slovo:'cinzel-decorative-700',lay:'galerija'},
+ 'cafe-med':{za:'cafe',ime:'Medena košnica',opis:'Zlatno pčelinje saće, topli preljev jantarnog meda s vrha i prirodni tonovi doručka.',boja:'#9f610d',slovo:'fraunces-600i',tema:'day',lay:'dno'},
+ 'cafe-lavanda':{za:'cafe',ime:'Provansa',opis:'Francuska slastičarnica s vijencem lavande, nježnom čipkom i romantičnom karticom.',boja:'#75489e',slovo:'kaushan-script',tema:'day',lay:'etiketa'},
+ 'cafe-kino':{za:'cafe',ime:'Zlatni teatar',opis:'Crveni baršunasti zastori i vijenac toplih kazališnih žaruljica oko svake slastice.',boja:'#c92838',slovo:'limelight',tema:'night',lay:'mirno'},
+ 'cafe-oblak':{za:'cafe',ime:'Mliječni oblak',opis:'Mekani bijeli oblaci i nježni pastelni lukovi koji klize nebesko-plavom pozornicom.',boja:'#2e6fb8',slovo:'baloo-2-800',tema:'day',lay:'klizi'},
 
  hotel:{za:'hotel',ime:'Srebrno zvono',opis:'Srebrni poklopac, čempresi i mirna zelena.',boja:'#8a6a2f',slika:'night'},
  'hotel-deco':{za:'hotel',ime:'Art deco',opis:'Zlatne zrake koje se rašire iza svakog jela.',boja:'#c9a24b',slovo:'limelight',slika:'night',lay:'mirno'},
@@ -57,6 +97,16 @@ const LOOKS={
  'hotel-retro':{za:'hotel',ime:'Šezdesete',opis:'Orahovina, tirkiz i sat u obliku zvijezde.',boja:'#c4551f',slovo:'josefin-sans-700',lay:'pult'},
  'hotel-butik':{za:'hotel',ime:'Butik',opis:'Velika slova, veliki brojevi i puno praznog prostora.',boja:'#d93513',slovo:'inter-tight-800',lay:'dno'},
  'hotel-nokturno':{za:'hotel',ime:'Nokturno',opis:'Zvijezde se spoje oko tanjura, za krovni bar.',boja:'#e7c98a',slovo:'poiret-one',tema:'night',lay:'mirno',plus:'zvijezde'},
+ 'hotel-orient':{za:'hotel',ime:'Noćni vlak',opis:'Vagon-restoran od mahagonija i mjedi uz jantarnu stolnu lampu i noćni krajolik u pokretu.',boja:'#c48a3a',slovo:'oranienbaum',tema:'night',lay:'pult'},
+ 'hotel-rivijera':{za:'hotel',ime:'Mediteranska vila',opis:'Kamena balustrada i lukovi osunčane terase s pogledom na mirnu jadransku pučinu.',boja:'#ad4e31',slovo:'bellefair',tema:'day',lay:'etiketa'},
+ 'hotel-alpe':{za:'hotel',ime:'Planinski chalet',opis:'Toplo drvo ariša, žar kamina i snježni planinski vrhovi u sumrak kroz veliki prozor.',boja:'#ad5622',slovo:'gloock',tema:'night',lay:'mirno'},
+ 'hotel-knjiznica':{za:'hotel',ime:'Klub i knjižnica',opis:'Tamnozelena koža, zlatotisak starih knjiga i mjedena pločica s brojem i cijenom.',boja:'#a87d38',slovo:'old-standard-tt-700',tema:'night',lay:'galerija'},
+ 'hotel-pijesak':{za:'hotel',ime:'Pustinjska oaza',opis:'Maurski potkovasti luk u toplom pješčenjaku, zvjezdasta rozeta i odsjaj tirkiznog bazena.',boja:'#b85432',slovo:'poiret-one',lay:'mirno'},
+ 'hotel-monako':{za:'hotel',ime:'Kasino',opis:'Smaragdni baršun i precizni zlatni prsten ruleta koji se zakrene za svako jelo.',boja:'#d4a84b',slovo:'bodoni-moda-500',tema:'night',lay:'kolo'},
+ 'hotel-jahta':{za:'hotel',ime:'Marina i regata',opis:'Mornarsko plavi lak, mahagonij i mjedena ruža kompasa za hotele uz marinu.',boja:'#184a78',slovo:'josefin-sans-700',lay:'kolo'},
+ 'hotel-vinograd':{za:'hotel',ime:'Dvorac u vinogradu',opis:'Kameni luk s pogledom na osunčane redove vinograda i bordo-zlatna vinska kartica.',boja:'#752038',slovo:'cormorant-garamond-600i',tema:'day',lay:'etiketa'},
+ 'hotel-opera':{za:'hotel',ime:'Carska opera',opis:'Grimizni baršun carske lože, pozlaćene štukature i topli sjaj kristalnog lustera.',boja:'#a61c2e',slovo:'cinzel-decorative-700',tema:'night',lay:'mirno'},
+ 'hotel-skandi':{za:'hotel',ime:'Nordijski dizajn',opis:'Arhitektonske letvice svijetlog jasena, kameni pult i čista skandinavska mirnoća.',boja:'#3b5446',slovo:'inter-tight-800',tema:'day',lay:'pult'},
 
  classic:{za:'classic',ime:'Daska',opis:'Drvena daska i vatra iz peći.',boja:'#8c5a1e',slika:'night'},
  'classic-pec':{za:'classic',ime:'Krušna peć',opis:'Pizza izlazi iz peći prema gostu.',boja:'#c4430f',slovo:'chonburi',tema:'night',lay:'pec'},
@@ -67,7 +117,17 @@ const LOOKS={
  'classic-kotac':{za:'classic',ime:'Velika pizza',opis:'Pizza preko cijelog zaslona koja se kotrlja.',boja:'#1d1a17',slovo:'archivo-black',tema:'day',lay:'dno'},
  'classic-newyork':{za:'classic',ime:'New York',opis:'Pločice iz podzemne. Svaka stanica na liniji je jedno jelo.',boja:'#c22a22',slovo:'bebas-neue',lay:'klizi'},
  'classic-limun':{za:'classic',ime:'Amalfi',opis:'Grane limuna, bijelo i plavo.',boja:'#1d57a6',slovo:'gloock',tema:'day',lay:'kolo'},
- 'classic-memphis':{za:'classic',ime:'Memphis',opis:'Osamdesete: vijuge, točke i jake boje.',boja:'#2b2ad0',slovo:'dela-gothic-one',lay:'skok'}
+ 'classic-memphis':{za:'classic',ime:'Memphis',opis:'Osamdesete: vijuge, točke i jake boje.',boja:'#2b2ad0',slovo:'dela-gothic-one',lay:'skok'},
+ 'classic-vespa':{za:'classic',ime:'Rimski đir',opis:'Pastelna menta talijanskog skutera, kromirani brzinomjer i trobojnica.',boja:'#c92d22',slovo:'grand-hotel',tema:'day',lay:'rub'},
+ 'classic-vezuv':{za:'classic',ime:'Napulj i Vezuv',opis:'Silueta Vezuva nad zaljevom u sumrak, žar kratera, bazalt i ulične lampice na žici.',boja:'#c13e1a',slovo:'chonburi',tema:'night',lay:'kolo'},
+ 'classic-mozaik':{za:'classic',ime:'Rimski mozaik',opis:'Podni mozaik od sitnih kamenih kockica s antičkom kružnom bordurom koja prati okretanje.',boja:'#9e281b',slovo:'cinzel-700',lay:'kolo'},
+ 'classic-freska':{za:'classic',ime:'Toskanska vila',opis:'Osunčana žbuka u boji okre, luk od cigle, siluete čempresa i ručni papir jelovnika.',boja:'#a63d22',slovo:'courgette',tema:'day',lay:'etiketa'},
+ 'classic-neonpizza':{za:'classic',ime:'Ponoćni slice',opis:'Noćni gradski pizza-bar s neonskim obrubom i znakom kriške koji zatreperi pri listanju.',boja:'#ff2e7e',slovo:'tilt-neon',tema:'night',lay:'dno'},
+ 'classic-plakat':{za:'classic',ime:'Kino-plakat',opis:'Talijanski filmski plakat s dijagonalnim plohama boje, filmskom vrpcom i snopom reflektora.',boja:'#c82b1d',slovo:'bebas-neue',lay:'plakat'},
+ 'classic-bosiljak':{za:'classic',ime:'Vrt bosiljka',opis:'Botanički crteži svježeg bosiljka i masline na krem papiru sa smaragdnim okvirom.',boja:'#266e3a',slovo:'fraunces-900',tema:'day',lay:'etiketa'},
+ 'classic-strip':{za:'classic',ime:'Pop-art strip',opis:'Žuto-crveni stripovski raster, zrake akcije i pizza koja poskoči pred gosta.',boja:'#d91e2a',slovo:'bangers',tema:'day',lay:'skok'},
+ 'classic-mramor':{za:'classic',ime:'Carrara pult',opis:'Bijela Carrara mramorna ploča sa zlatnim žilama i bakrena kupola napuljske peći.',boja:'#b5431c',slovo:'gloock',lay:'pult'},
+ 'classic-karton':{za:'classic',ime:'Zanatski mlin',opis:'Topli kraft papir, drvorezni pečat klasa pšenice koji se okreće i zanatska tipografija.',boja:'#9e3318',slovo:'bevan',tema:'day',lay:'kolo'}
 }
 const looksFor=style=>Object.keys(LOOKS).filter(k=>LOOKS[k].za===style)
 // Kratko ime za adresu (?izgled=kamen) ili puni ključ; nepoznato vraća prazno.

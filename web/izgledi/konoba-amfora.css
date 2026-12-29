@@ -1,0 +1,338 @@
+@import url(../fonts/metamorphous.css);
+@import url(../fonts/cormorant-garamond-500.css);
+
+/* ==========================================================================
+   KONOBA AMFORA (Konoba Amfora) · dual night/day · lay: rub
+   Pečena terakota, atička keramika, kružni meandar i muzejska pločica.
+   ========================================================================== */
+
+:root {
+  --fd:"metamorphous", Georgia, serif;
+  --ft: "cormorant-garamond-500", Georgia, serif;
+  --r1: 6px;
+  --r2: 18px;
+  --rc: 6px;
+  --bg: #120b08;
+  --ink: #f5e9d9;
+  --soft: #cbb199;
+  --card: #1d120d;
+  --line: #df855336;
+  --price: #ee9b60;
+  --terakota: #d46535;
+  --oker: #e7b579;
+  --ploca: #1a0f0be0;
+  --ploca-rub: #d97a4854;
+  color-scheme: dark;
+  font-synthesis: none;
+}
+
+:root.day{
+  --bg: #f3e7d8;
+  --ink: #22120b;
+  --soft: #684939;
+  --card: #fbf5ed;
+  --line: #8f3d1e29;
+  --price: #9c3815;
+  --terakota: #b5471f;
+  --oker: #8a3618;
+  --ploca: #fbf4eae6;
+  --ploca-rub: #a8442045;
+  color-scheme: light;
+}
+
+body {
+  font-size: 17px;
+}
+
+/* ---------- Zaglavlje i kategorije ---------- */
+#brand {
+  letter-spacing: 0.04em;
+  font-size: clamp(18px, 4.8vw, 22px);
+}
+
+#cats {
+  gap: 6px;
+  padding-bottom: 12px;
+}
+
+#cats button {
+  font-family: var(--fd);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+#cats [aria-current=true] {
+  background: var(--terakota);
+  color: #fff8f0;
+  border-color: var(--oker);
+}
+
+/* ---------- Pozornica (#stage) ---------- */
+:root #stage {
+  color: var(--ink);
+  border: 1px solid #e0885636;
+  box-shadow: 0 24px 52px #000b, inset 0 0 64px #0008;
+  background:
+    /* Fini odsjaj glazure pečene keramike */
+    linear-gradient(128deg, #ffffff0d 0%, transparent 32%, #e8834a14 54%, transparent 76%),
+    radial-gradient(circle calc(var(--s) * .88) at var(--mx) var(--my), #782d146b 0%, #3a170c78 48%, #140b08 92%);
+}
+
+:root.day #stage {
+  color: var(--ink);
+  border-color: #a8442033;
+  box-shadow: 0 18px 42px #421d0d1c, inset 0 0 48px #c9885c1f;
+  background:
+    linear-gradient(128deg, #ffffff75 0%, transparent 36%, #d97c4c17 58%, transparent 82%),
+    radial-gradient(circle calc(var(--s) * .88) at var(--mx) var(--my), #e5ab8273 0%, #edd9c3 55%, #e3cab0 100%);
+}
+
+/* Diskretni urezani natpis kategorije poput muzejskog inventara */
+#scene .rijec {
+  display: block;
+  position: absolute;
+  left: 20px;
+  top: 16px;
+  font: 400 11.5px/1 var(--fd);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--oker) 62%, transparent);
+}
+
+/* a1: Kružni antički meandar (Greek-key) centriran u var(--mx), var(--my) koji se okreće za 36deg po koraku */
+#scene .a1 {
+  left: var(--mx);
+  top: var(--my);
+  width: calc(var(--s) * 1.28);
+  height: calc(var(--s) * 1.28);
+  translate: -50% -50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cdefs%3E%3Cg id='m'%3E%3Cpath d='M113 11h14v11h-9v-6h4v2' fill='none' stroke='%23e2945c' stroke-width='2' stroke-linecap='square'/%3E%3C/g%3E%3C/defs%3E%3Ccircle cx='120' cy='120' r='115' fill='none' stroke='%23d46535' stroke-width='1.6' opacity='.75'/%3E%3Ccircle cx='120' cy='120' r='111.5' fill='none' stroke='%23e8b77b' stroke-width='.9' opacity='.55'/%3E%3Ccircle cx='120' cy='120' r='94.5' fill='none' stroke='%23e8b77b' stroke-width='.9' opacity='.55'/%3E%3Ccircle cx='120' cy='120' r='91' fill='none' stroke='%23d46535' stroke-width='1.6' opacity='.75'/%3E%3Cg opacity='.86'%3E%3Cuse href='%23m'/%3E%3Cuse href='%23m' transform='rotate(15 120 120)'/%3E%3Cuse href='%23m' transform='rotate(30 120 120)'/%3E%3Cuse href='%23m' transform='rotate(45 120 120)'/%3E%3Cuse href='%23m' transform='rotate(60 120 120)'/%3E%3Cuse href='%23m' transform='rotate(75 120 120)'/%3E%3Cuse href='%23m' transform='rotate(90 120 120)'/%3E%3Cuse href='%23m' transform='rotate(105 120 120)'/%3E%3Cuse href='%23m' transform='rotate(120 120 120)'/%3E%3Cuse href='%23m' transform='rotate(135 120 120)'/%3E%3Cuse href='%23m' transform='rotate(150 120 120)'/%3E%3Cuse href='%23m' transform='rotate(165 120 120)'/%3E%3Cuse href='%23m' transform='rotate(180 120 120)'/%3E%3Cuse href='%23m' transform='rotate(195 120 120)'/%3E%3Cuse href='%23m' transform='rotate(210 120 120)'/%3E%3Cuse href='%23m' transform='rotate(225 120 120)'/%3E%3Cuse href='%23m' transform='rotate(240 120 120)'/%3E%3Cuse href='%23m' transform='rotate(255 120 120)'/%3E%3Cuse href='%23m' transform='rotate(270 120 120)'/%3E%3Cuse href='%23m' transform='rotate(285 120 120)'/%3E%3Cuse href='%23m' transform='rotate(300 120 120)'/%3E%3Cuse href='%23m' transform='rotate(315 120 120)'/%3E%3Cuse href='%23m' transform='rotate(330 120 120)'/%3E%3Cuse href='%23m' transform='rotate(345 120 120)'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  rotate: calc(var(--turn, 0) * 36deg);
+  transition: rotate .95s cubic-bezier(.3, .7, .15, 1);
+}
+
+:root.day #scene .a1 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cdefs%3E%3Cg id='m'%3E%3Cpath d='M113 11h14v11h-9v-6h4v2' fill='none' stroke='%239c3916' stroke-width='2' stroke-linecap='square'/%3E%3C/g%3E%3C/defs%3E%3Ccircle cx='120' cy='120' r='115' fill='none' stroke='%2329150d' stroke-width='1.5' opacity='.55'/%3E%3Ccircle cx='120' cy='120' r='111.5' fill='none' stroke='%23b5471f' stroke-width='.9' opacity='.55'/%3E%3Ccircle cx='120' cy='120' r='94.5' fill='none' stroke='%23b5471f' stroke-width='.9' opacity='.55'/%3E%3Ccircle cx='120' cy='120' r='91' fill='none' stroke='%2329150d' stroke-width='1.5' opacity='.55'/%3E%3Cg opacity='.82'%3E%3Cuse href='%23m'/%3E%3Cuse href='%23m' transform='rotate(15 120 120)'/%3E%3Cuse href='%23m' transform='rotate(30 120 120)'/%3E%3Cuse href='%23m' transform='rotate(45 120 120)'/%3E%3Cuse href='%23m' transform='rotate(60 120 120)'/%3E%3Cuse href='%23m' transform='rotate(75 120 120)'/%3E%3Cuse href='%23m' transform='rotate(90 120 120)'/%3E%3Cuse href='%23m' transform='rotate(105 120 120)'/%3E%3Cuse href='%23m' transform='rotate(120 120 120)'/%3E%3Cuse href='%23m' transform='rotate(135 120 120)'/%3E%3Cuse href='%23m' transform='rotate(150 120 120)'/%3E%3Cuse href='%23m' transform='rotate(165 120 120)'/%3E%3Cuse href='%23m' transform='rotate(180 120 120)'/%3E%3Cuse href='%23m' transform='rotate(195 120 120)'/%3E%3Cuse href='%23m' transform='rotate(210 120 120)'/%3E%3Cuse href='%23m' transform='rotate(225 120 120)'/%3E%3Cuse href='%23m' transform='rotate(240 120 120)'/%3E%3Cuse href='%23m' transform='rotate(255 120 120)'/%3E%3Cuse href='%23m' transform='rotate(270 120 120)'/%3E%3Cuse href='%23m' transform='rotate(285 120 120)'/%3E%3Cuse href='%23m' transform='rotate(300 120 120)'/%3E%3Cuse href='%23m' transform='rotate(315 120 120)'/%3E%3Cuse href='%23m' transform='rotate(330 120 120)'/%3E%3Cuse href='%23m' transform='rotate(345 120 120)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* a2: Unutarnji atički terakota tondo s lovorovim točkama i tragovima lončarskog kola */
+#scene .a2 {
+  left: var(--mx);
+  top: var(--my);
+  width: calc(var(--s) * 1.07);
+  height: calc(var(--s) * 1.07);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #c854282b 0 58%, #150c084d 59% 64%, #d9784529 65% 69%, transparent 70%);
+  border: 1.5px dotted color-mix(in srgb, var(--oker) 52%, transparent);
+  rotate: calc(var(--turn, 0) * -18deg);
+  transition: rotate .95s cubic-bezier(.3, .7, .15, 1);
+}
+
+/* a3: Silueta antičke amfore u lijevom gornjem kutu (kao reljef u glini) */
+#scene .a3 {
+  left: 16px;
+  top: 38px;
+  width: 68px;
+  height: 112px;
+  opacity: .22;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 140'%3E%3Cpath fill='none' stroke='%23d97d48' stroke-width='2' d='M28 10h24M32 10v14c-13 9-20 24-18 42 2 22 15 44 23 58h6c8-14 21-36 23-58 2-18-5-33-18-42V10M37 124l3 11 3-11'/%3E%3Cpath fill='none' stroke='%23d97d48' stroke-width='1.8' d='M31 15c-11 0-17 7-15 17 1 7 6 11 11 13M49 15c11 0 17 7 15 17-1 7-6 11-11 13'/%3E%3Cpath stroke='%23e8b77b' stroke-width='1.2' stroke-dasharray='3 3' d='M16 56h48M18 70h44'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* a4: Fini odbljesak keramičke glazure koji preleti pri promjeni jela */
+#scene .a4 {
+  inset: 0;
+  background: linear-gradient(115deg, transparent 36%, #ffd8b017 48%, #fff1df26 51%, transparent 62%);
+  pointer-events: none;
+}
+
+#stage.mijena #scene .a4 {
+  animation: glazuraSjaj .95s cubic-bezier(.25, .8, .25, 1);
+}
+
+@keyframes glazuraSjaj {
+  from { transform: translateX(-28%); opacity: .35; }
+  50% { opacity: 1; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* b1: Fini antički dvostruki obrub duž ruba pozornice */
+#front .b1 {
+  inset: 8px;
+  border: 1px solid color-mix(in srgb, var(--oker) 26%, transparent);
+  border-radius: calc(var(--r2) - 6px);
+}
+
+/* ---------- Muzejska pločica (#copy u lay: rub) ---------- */
+#copy {
+  padding: 16px 22px 18px;
+}
+
+#copy::before {
+  content: "";
+  position: absolute;
+  inset: 2px 12px 10px;
+  z-index: -1;
+  border-radius: 10px;
+  background:
+    /* Četiri diskretna brončana zakivca u kutovima muzejske pločice */
+    radial-gradient(circle at 10px 10px, var(--oker) 0 2px, transparent 2.6px),
+    radial-gradient(circle at calc(100% - 10px) 10px, var(--oker) 0 2px, transparent 2.6px),
+    radial-gradient(circle at 10px calc(100% - 10px), var(--oker) 0 2px, transparent 2.6px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), var(--oker) 0 2px, transparent 2.6px),
+    var(--ploca);
+  border: 1px solid var(--ploca-rub);
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--oker) 10%, transparent), 0 12px 28px #0004;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#copy h2 {
+  letter-spacing: 0.015em;
+  line-height: 1.12;
+  font-size: clamp(23px, 7vw, 38px);
+}
+
+#copy p {
+  font-size: 17.5px;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--ink) 88%, var(--soft));
+}
+
+.badge {
+  background: color-mix(in srgb, var(--terakota) 22%, var(--card));
+  color: var(--ink);
+  border: 1px solid var(--ploca-rub);
+  font-family: var(--fd);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+
+.badge.deal {
+  background: var(--terakota);
+  color: #fff6ec;
+}
+
+.main {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--red) 90%, #f09c67), var(--red));
+  color: var(--on);
+  border: 1px solid color-mix(in srgb, var(--oker) 45%, transparent);
+  box-shadow: 0 6px 18px #0004;
+}
+
+#stage .round {
+  border-color: var(--ploca-rub);
+  background: color-mix(in srgb, var(--card) 75%, transparent);
+}
+
+.mini button {
+  color: var(--price);
+  font-size: 16px;
+}
+
+/* ---------- Popis (#list, #rows) ---------- */
+#rows h3 {
+  font-size: 24px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--price);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+
+.row strong {
+  font-size: 18px;
+}
+
+.row small {
+  font-size: 15.5px;
+}
+
+/* ---------- Uvodni zaslon (#intro, #iArt, .hello) ---------- */
+:root #intro {
+  background:
+    radial-gradient(circle at 50% 36%, #7d2f14 0%, #2f1209 50%, #110906 100%);
+  color: #f6eadb;
+}
+
+:root.day #intro {
+  background:
+    radial-gradient(circle at 50% 36%, #f9efe2 0%, #e7cbb0 52%, #cfa27e 100%);
+  color: #22120b;
+}
+
+#iArt::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: min(90vw, 56svh);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cdefs%3E%3Cg id='m'%3E%3Cpath d='M113 11h14v11h-9v-6h4v2' fill='none' stroke='%23e59a63' stroke-width='2' stroke-linecap='square'/%3E%3C/g%3E%3C/defs%3E%3Ccircle cx='120' cy='120' r='115' fill='none' stroke='%23c85628' stroke-width='1.8' opacity='.7'/%3E%3Ccircle cx='120' cy='120' r='91' fill='none' stroke='%23c85628' stroke-width='1.8' opacity='.7'/%3E%3Cg opacity='.85'%3E%3Cuse href='%23m'/%3E%3Cuse href='%23m' transform='rotate(20 120 120)'/%3E%3Cuse href='%23m' transform='rotate(40 120 120)'/%3E%3Cuse href='%23m' transform='rotate(60 120 120)'/%3E%3Cuse href='%23m' transform='rotate(80 120 120)'/%3E%3Cuse href='%23m' transform='rotate(100 120 120)'/%3E%3Cuse href='%23m' transform='rotate(120 120 120)'/%3E%3Cuse href='%23m' transform='rotate(140 120 120)'/%3E%3Cuse href='%23m' transform='rotate(160 120 120)'/%3E%3Cuse href='%23m' transform='rotate(180 120 120)'/%3E%3Cuse href='%23m' transform='rotate(200 120 120)'/%3E%3Cuse href='%23m' transform='rotate(220 120 120)'/%3E%3Cuse href='%23m' transform='rotate(240 120 120)'/%3E%3Cuse href='%23m' transform='rotate(260 120 120)'/%3E%3Cuse href='%23m' transform='rotate(280 120 120)'/%3E%3Cuse href='%23m' transform='rotate(300 120 120)'/%3E%3Cuse href='%23m' transform='rotate(320 120 120)'/%3E%3Cuse href='%23m' transform='rotate(340 120 120)'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  animation: spin 80s linear infinite;
+  pointer-events: none;
+}
+
+.hello {
+  background: linear-gradient(180deg, transparent 0%, #120906eb 44%);
+}
+
+:root.day .hello {
+  background: linear-gradient(180deg, transparent 0%, #ead3bceb 42%, #e1c3a5fa 100%);
+}
+
+:root.day .hello p {
+  color: #5c3c2c;
+}
+
+.hello h1 {
+  font-size: clamp(36px, 10vw, 72px);
+  letter-spacing: 0.03em;
+}
+
+.hello p {
+  font-size: 21px;
+}
+
+/* ---------- Računalo (desktop >= 900px) ---------- */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  #scene .rijec {
+    left: 5%;
+    top: 26px;
+  }
+
+  #scene .a3 {
+    left: auto;
+    right: 22px;
+    top: auto;
+    bottom: 20px;
+    opacity: .16;
+  }
+
+  #copy {
+    padding: 26px 28px 24px;
+  }
+
+  #copy::before {
+    inset: 0;
+  }
+
+  #copy h2 {
+    font-size: clamp(38px, 4.3vw, 66px);
+  }
+
+  #copy p {
+    font-size: 21px;
+  }
+}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+:root:not(.day) #cats [aria-current=true]{background:#96391a}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){#stage{--max:98vw}}

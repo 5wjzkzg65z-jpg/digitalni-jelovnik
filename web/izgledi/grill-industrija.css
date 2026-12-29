@@ -1,0 +1,262 @@
+@import url(../fonts/big-shoulders-stencil-800.css);
+@import url(../fonts/barlow-condensed-700.css);
+
+/* Loft i žarulje (Tvornica Žara) — tema:'night', lay:'klizi' */
+:root:root{
+ --fd:"big-shoulders-stencil-800",Impact,sans-serif;
+ --ft:"barlow-condensed-700",system-ui,sans-serif;
+ --r1:6px;
+ --r2:14px;
+ --rc:4px;
+ --bg:#0c0e12;
+ --ink:#f5efe4;
+ --soft:#b3bac4;
+ --card:#161a21;
+ --line:#ffffff22;
+ --price:#ffb649;
+ color-scheme:dark;
+ font-synthesis:none;
+ --girder:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Crect width='64' height='32' fill='%231b2028'/%3E%3Crect width='64' height='6' fill='%232b323d'/%3E%3Crect y='26' width='64' height='6' fill='%23252b35'/%3E%3Crect y='6' width='64' height='1.5' fill='%23434d5c'/%3E%3Crect y='24.5' width='64' height='1.5' fill='%230d1014'/%3E%3Cg fill='%234b5668' stroke='%230c0e12' stroke-width='1'%3E%3Ccircle cx='16' cy='12' r='2.4'/%3E%3Ccircle cx='48' cy='12' r='2.4'/%3E%3Ccircle cx='16' cy='20' r='2.4'/%3E%3Ccircle cx='48' cy='20' r='2.4'/%3E%3C/g%3E%3C/svg%3E");
+ --truss:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='420' viewBox='0 0 280 420'%3E%3Cg stroke='%23272e38' stroke-width='3' fill='none' opacity='.62'%3E%3Cline x1='16' y1='0' x2='264' y2='420'/%3E%3Cline x1='264' y1='0' x2='16' y2='420'/%3E%3C/g%3E%3Crect x='0' y='0' width='18' height='420' fill='%23181c23' stroke='%232d3542' stroke-width='1.5'/%3E%3Cpolygon points='18,0 50,0 18,46' fill='%23222832' stroke='%2337404f' stroke-width='1'/%3E%3Cpolygon points='18,420 50,420 18,374' fill='%23222832' stroke='%2337404f' stroke-width='1'/%3E%3Cg fill='%23454f60'%3E%3Ccircle cx='9' cy='28' r='2.2'/%3E%3Ccircle cx='9' cy='84' r='2.2'/%3E%3Ccircle cx='9' cy='140' r='2.2'/%3E%3Ccircle cx='9' cy='196' r='2.2'/%3E%3Ccircle cx='9' cy='252' r='2.2'/%3E%3Ccircle cx='9' cy='308' r='2.2'/%3E%3Ccircle cx='9' cy='364' r='2.2'/%3E%3Ccircle cx='27' cy='13' r='2'/%3E%3C/g%3E%3C/svg%3E");
+ --bulb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 150'%3E%3Cdefs%3E%3CradialGradient id='gl' cx='.5' cy='.72' r='.46'%3E%3Cstop offset='0' stop-color='%23ffe699' stop-opacity='.95'/%3E%3Cstop offset='.45' stop-color='%23ff9e2c' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23ff7b00' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='sc' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23594015'/%3E%3Cstop offset='.45' stop-color='%23d8a348'/%3E%3Cstop offset='1' stop-color='%234a3410'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='30' cy='112' r='29' fill='url(%23gl)'/%3E%3Cline x1='30' y1='0' x2='30' y2='58' stroke='%23121418' stroke-width='3.2'/%3E%3Crect x='23' y='56' width='14' height='19' rx='2' fill='url(%23sc)' stroke='%23231807'/%3E%3Crect x='36' y='62' width='6' height='3.5' rx='1' fill='%23c48f36'/%3E%3Cpath d='M24 75c0 8-9 15-9 29a15 17 0 0 0 30 0c0-14-9-21-9-29z' fill='%23ffb94d26' stroke='%23ffd584aa' stroke-width='1.4'/%3E%3Cpath d='M27 76v24l-3 9l3-3v8M33 76v24l3 9l-3-3v8M27 100h6' fill='none' stroke='%23fff0b3' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+header{border-bottom:1px solid var(--line)}
+#brand{text-transform:uppercase;letter-spacing:.06em;color:#ffd28a}
+#cats{background:#0c0e12;border-bottom:1px solid var(--line)}
+#cats button{text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+#cats [aria-current=true]{
+ background:#e07a16;
+ color:#130c04;
+ box-shadow:0 3px 14px #e07a164d;
+}
+
+/* Pozornica: tamni tvornički loft s toplim snopom Edisonovih žarulja */
+#stage,.day #stage{
+ --lift:48px;
+ color:#f5efe4;
+ border:1px solid #ffffff24;
+ box-shadow:0 20px 46px #000d;
+ background:
+  radial-gradient(ellipse at var(--mx) calc(var(--my) - var(--s)*.15),#ff98243d 0%,#9e48081f 42%,#0000 70%),
+  linear-gradient(180deg,#0f1217 0%,#141820 52%,#0b0d11 100%);
+}
+
+/* Čelična X-konstrukcija i stupovi koji klize s --turn (a2) + gornji I-profil sa zakovicama (a1) */
+#scene .a2{
+ inset:30px 0 0;
+ background:var(--truss) calc(var(--turn,0)*-64px) 0/250px 100% repeat-x;
+ transition:background-position .75s cubic-bezier(.2,.8,.2,1);
+ opacity:.78;
+}
+#scene .a1{
+ inset:0 0 auto;
+ height:30px;
+ background:var(--girder) calc(var(--turn,0)*-40px) 0/64px 30px repeat-x;
+ transition:background-position .75s cubic-bezier(.2,.8,.2,1);
+ box-shadow:0 6px 16px #000b;
+}
+
+/* Donja industrijska čelična greda s diskretnom oznakom (a3) */
+#scene .a3{
+ inset:auto 0 0;
+ height:8px;
+ background:repeating-linear-gradient(-45deg,#e07a1666 0 10px,#161a21 10px 20px);
+ border-top:1px solid #ffffff22;
+}
+
+/* Stencil natpis pogona na zidu */
+.rijec{
+ display:block;
+ position:absolute;
+ left:50%;
+ top:40px;
+ translate:-50% 0;
+ font:400 calc(116cqw/var(--len,7))/1 var(--fd);
+ text-transform:uppercase;
+ letter-spacing:.08em;
+ white-space:nowrap;
+ color:#ffb74d14;
+}
+
+/* 3 viseće Edisonove žarulje sa žarnom niti (b1, b2, b3) */
+#front .b1,#front .b2,#front .b3{
+ top:26px;
+ width:50px;
+ height:124px;
+ background:var(--bulb) 50% 100%/contain no-repeat;
+ transform-origin:50% 0;
+ filter:drop-shadow(0 0 14px #ff9d2e66);
+}
+#front .b1{
+ left:10%;
+ height:118px;
+ animation:loftSway1 5.4s ease-in-out infinite alternate;
+}
+#front .b2{
+ left:calc(var(--mx) - 24px);
+ height:82px;
+ animation:loftSway2 6.2s ease-in-out infinite alternate;
+}
+#front .b3{
+ right:10%;
+ height:132px;
+ animation:loftSway1 4.8s -1.6s ease-in-out infinite alternate;
+}
+
+@keyframes loftSway1{from{rotate:-2.2deg}to{rotate:2.4deg}}
+@keyframes loftSway2{from{rotate:1.8deg}to{rotate:-2deg}}
+
+.mijena #front :is(.b1,.b2,.b3){
+ animation:bulbSwing 1.35s cubic-bezier(.22,.8,.32,1),bulbPulse 1.15s ease-out;
+}
+@keyframes bulbSwing{
+ 0%{rotate:0deg}
+ 22%{rotate:7.5deg}
+ 52%{rotate:-4.8deg}
+ 78%{rotate:2.2deg}
+ 100%{rotate:0deg}
+}
+@keyframes bulbPulse{
+ 0%{filter:drop-shadow(0 0 12px #ff9d2e55) brightness(1)}
+ 30%{filter:drop-shadow(0 0 28px #ffb443cc) brightness(1.32)}
+ 100%{filter:drop-shadow(0 0 14px #ff9d2e66) brightness(1)}
+}
+
+/* Stencil oznaka broja jela */
+.rbr{
+ display:block;
+ position:absolute;
+ top:38px;
+ left:14px;
+ padding:3px 9px;
+ background:#151920d9;
+ border:1px solid #ffb64955;
+ font:400 18px/1 var(--fd);
+ letter-spacing:.08em;
+ color:#ffc56d;
+}
+.rbr i{font-style:normal;opacity:.6;font-size:.82em}
+
+/* Tipografija i kontrole */
+#copy h2{
+ text-transform:uppercase;
+ letter-spacing:.04em;
+ color:#fff8ec;
+ text-shadow:0 3px 16px #000d;
+}
+#copy p{
+ color:#dadfe6;
+ font-size:17px;
+ letter-spacing:.01em;
+}
+.badge{
+ background:#1e242e;
+ color:#ffc770;
+ border:1px solid #ffb64966;
+ text-transform:uppercase;
+ letter-spacing:.05em;
+}
+.badge.deal{
+ background:#ffb649;
+ color:#160f05;
+}
+.acts .main{
+ background:linear-gradient(180deg,#ee861c,#b85c08);
+ color:#140c03;
+ border:1px solid #ffd08580;
+ box-shadow:0 5px 18px #e07a1645;
+ text-transform:uppercase;
+ letter-spacing:.04em;
+}
+#stage .round{
+ border-color:#ffffff3b;
+ background:#141820cc;
+ color:#fff5e4;
+}
+.mini button{
+ color:#ffc266;
+ text-transform:uppercase;
+ letter-spacing:.04em;
+}
+
+/* Popis i donja navigacija */
+#rows h3{
+ text-transform:uppercase;
+ letter-spacing:.05em;
+ color:#ffd28a;
+ border-left:4px solid #e07a16;
+ padding-left:10px;
+}
+#dock{background:#12161cf2;border-top:1px solid #ffffff22}
+#dock .cart{background:#e07a16;color:#140c03}
+
+/* Uvodni zaslon (#intro) */
+#intro{
+ background:
+  radial-gradient(circle at 50% 34%,#e07a1666 0%,#3a200844 46%,#0a0c10 82%),
+  #0a0c10;
+ color:#fff8ec;
+}
+#intro::before{
+ content:"";
+ position:absolute;
+ inset:0 0 auto;
+ height:32px;
+ background:var(--girder) 0 0/64px 32px repeat-x;
+ z-index:2;
+ box-shadow:0 6px 18px #000c;
+}
+#iArt::before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:14%;
+ width:72px;
+ height:160px;
+ translate:-50% 0;
+ background:var(--bulb) 50% 0/contain no-repeat;
+ filter:drop-shadow(0 0 28px #ffa733aa);
+ z-index:1;
+}
+.hello{
+ background:linear-gradient(#0000,#0a0c10f2 42%);
+}
+.hello h1{
+ text-transform:uppercase;
+ letter-spacing:.05em;
+ color:#fff6e6;
+ text-shadow:0 4px 22px #000e;
+}
+.hello p{color:#d5dce4;letter-spacing:.02em}
+.hello .main{
+ background:linear-gradient(180deg,#ee861c,#b85c08);
+ color:#140c03;
+ border:1px solid #ffd08588;
+ box-shadow:0 8px 24px #e07a1655;
+ text-transform:uppercase;
+ letter-spacing:.05em;
+}
+
+/* Računalo: čelična pločica s opisom lijevo, Edisonove žarulje iznad desnog polja */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #stage{--mx:70%;--my:54%}
+ [data-lay=klizi] .dish[data-p="-1"]{opacity:.22;filter:brightness(.55)}
+ #copy{
+  left:4.5%;
+  width:38%;
+  max-width:460px;
+  padding:26px 28px 22px;
+  background:linear-gradient(170deg,#161a22f0,#0e1117f5);
+  border:1px solid #ffffff24;
+  border-left:4px solid #e07a16;
+  border-radius:10px;
+  box-shadow:0 18px 40px #000c;
+ }
+ #copy h2{font-size:clamp(40px,4.6vw,70px)}
+ #copy p{font-size:18.5px;margin:12px 0 20px}
+ #front .b1{left:50%;height:126px}
+ #front .b2{left:calc(var(--mx) - 26px);height:88px}
+ #front .b3{right:7%;height:138px}
+ .rbr{left:auto;right:20px;top:40px}
+}

@@ -1,0 +1,54 @@
+/* Nordijski dizajn: arhitektonske letvice svijetlog jasena, kameni pult i skandinavska mirnoća. */
+@import url(../fonts/inter-tight-800.css);
+@import url(../fonts/inter-tight-500.css);
+:root:root{
+ --fd:"inter-tight-800",system-ui,sans-serif;
+ --ft:"inter-tight-500",system-ui,sans-serif;
+ --r1:14px;--r2:20px;--rc:14px;
+ --bg:#f4f3ef;--ink:#1b211d;--soft:#5b665f;--card:#ffffff;--line:#1b211d17;--price:#2f4a3b;
+ font-synthesis:none;
+}
+:is(h1,h2,h3,#brand){letter-spacing:-.025em;line-height:1.05}
+#brand{font-size:20px}
+:root #stage{
+ color:#1b211d;
+ background:
+  repeating-linear-gradient(90deg,#e8dfd0 0 12px,#d6c8b2 12px 15px,#f2ece1 15px 24px);
+ border:1px solid #1b211d1a;
+}
+/* Arhitektonski kružni otvor od mat žbuke u drvenim letvicama iza jela */
+.a1{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.24);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;
+ background:radial-gradient(circle,#faf9f6 0 68%,#eceae3 100%);
+ box-shadow:inset 0 6px 18px #00000012,0 0 0 1px #d1c4ae;
+}
+/* Kameni pult od brušenog vapnenca na liniji pulta */
+.a2{
+ left:0;right:0;top:var(--pult);height:22px;
+ background:linear-gradient(180deg,#e3e2dc,#c9c8c0);
+ border-top:1.5px solid #ffffff;
+ box-shadow:0 4px 12px #00000012;
+}
+.a3{
+ left:0;right:0;top:calc(var(--pult) + 22px);bottom:0;
+ background:#f6f5f1;
+}
+.dish{filter:drop-shadow(0 12px 14px #1a211d24)}
+#floats{display:none}
+
+#copy{color:#1b211d;padding-bottom:8px}
+#copy h2{font-size:clamp(24px,7.4vw,40px)}
+#copy p{color:#525c55;margin:5px auto 10px}
+#stage .round{border-color:#1b211d2e;background:#ffffff;color:#1b211d}
+#cats [aria-current=true]{background:#3b5446;color:#fff}
+
+#intro{background:repeating-linear-gradient(90deg,#e8dfd0 0 14px,#d6c8b2 14px 17px,#f2ece1 17px 28px);color:#1b211d}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#faf9f6;box-shadow:inset 0 8px 22px #00000014}
+.hello{background:linear-gradient(#f4f3ef00,#f4f3eff5 36%,#f4f3ef);color:#1b211d}
+.hello h1{font-size:clamp(36px,11vw,80px)}.hello p{color:#525c55}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){:root #stage{--C:calc(var(--ch) + 32px)}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#copy{background:#faf9f6eb;padding:30px 34px 22px;border-radius:18px;border:1px solid #1b211d17}}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+.hello p{color:#38413b}

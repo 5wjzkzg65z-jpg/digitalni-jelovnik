@@ -1,0 +1,403 @@
+@import url(../fonts/bellefair.css);
+@import url(../fonts/jost-500.css);
+
+/* Mediteranska vila · Villa Adriana (hotel-rivijera)
+   Sun-drenched grand Adriatic villa loggia: terracotta-cream classical archway,
+   calm azure sea horizon, carved Istrian stone balustrade & travertine-ivory menu card (etiketa). */
+
+:root:root {
+  --fd:"bellefair", Georgia, serif;
+  --ft: "jost-500", system-ui, sans-serif;
+  --bg: #f5eee3;
+  --ink: #231b16;
+  --soft: #66574b;
+  --card: #fdf9f2;
+  --line: #8c674929;
+  --price: #a84325;
+  --r1: 6px;
+  --r2: 20px;
+  --rc: 99px;
+  font-synthesis: none;
+  color-scheme: light;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%, #fffdf8, transparent 70%),
+    linear-gradient(180deg, #f7f1e7, #efe5d6);
+}
+
+:is(h1, h2, h3, #brand) {
+  letter-spacing: .01em;
+}
+
+/* ---------- Header & Categories ---------- */
+header {
+  border-bottom: 1px solid #b5523322;
+}
+
+#brand {
+  color: #261b15;
+}
+
+#tableTag {
+  color: #9c4328;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  font-size: 12.5px;
+}
+
+#lang {
+  background: #fffcf6;
+  border-color: #b5523336;
+  color: #231b16;
+}
+
+#cats {
+  background: #f5eee3eb;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #8c67491f;
+}
+
+#cats button {
+  font-family: var(--fd);
+  font-size: 17px;
+  letter-spacing: .03em;
+  color: #66574b;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+}
+
+#cats [aria-current=true] {
+  background: #fffdf9;
+  color: #9e3d20;
+  border-color: #b552334d;
+  box-shadow: inset 0 0 0 2px #c89d5429, 0 4px 12px #54331d14;
+}
+
+/* ---------- Intro Splash ---------- */
+#intro {
+  background:
+    radial-gradient(circle at 50% 26%, #fffdf7 0%, #f3e2ce 46%, #dfbe9f 100%);
+  color: #231b16;
+}
+
+#intro::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid #b5523345;
+  outline: 1px solid #c59a4d55;
+  outline-offset: -6px;
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#iArt::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: min(76vw, 44svh);
+  height: min(86vw, 50svh);
+  translate: -50% -50%;
+  border-radius: 50% 50% 10px 10px / 36% 36% 10px 10px;
+  background:
+    radial-gradient(circle at 66% 24%, #fffef7 0 18px, #fff7db80 34px, transparent 70px),
+    linear-gradient(180deg, #8bc4e5 0%, #cde6f3 54%, #378eb5 54.5%, #1f6d96 82%, #efe4d2 82.5%);
+  border: 8px solid #f8f1e5;
+  outline: 1px solid #b5523359;
+  box-shadow:
+    0 20px 50px #5c37202e,
+    inset 0 0 0 2px #c89d5466;
+  pointer-events: none;
+}
+
+#iArt > .cloche:not(.logo) {
+  animation: reveal 1.6s cubic-bezier(.2, .7, .2, 1) both;
+  transition: transform .9s cubic-bezier(.45, -.15, .3, 1), opacity .4s .4s;
+  transform-origin: 70% 30%;
+}
+
+#intro.gone {
+  transition: opacity .5s .75s, scale .5s .75s;
+}
+
+#intro.gone .cloche {
+  transform: translate(46%, -70%) scale(1.25) rotate(34deg);
+  opacity: 0;
+}
+
+.hello {
+  background: linear-gradient(transparent, #f5ece0eb 42%, #efe2d0 100%);
+}
+
+.hello h1 {
+  color: #241913;
+}
+
+.hello p {
+  color: #6b5243;
+}
+
+.hello .main {
+  background: linear-gradient(180deg, #c25b3b, #9e3f22);
+  color: #fffaf3;
+  border: 1px solid #df9b6d;
+  box-shadow: 0 10px 24px #7a311936;
+}
+
+/* ---------- Stage: Villa Adriana Loggia ---------- */
+:root #stage {
+  --more: 38%;
+  color: #231b16;
+  border: 1px solid #b5523333;
+  box-shadow: 0 16px 40px #4f331e1c;
+  /* Sun-drenched Mediterranean sky & calm azure Adriatic horizon */
+  background:
+    radial-gradient(circle at 66% 16%, #fffef8 0%, #fff7dfaa 18%, transparent 48%),
+    linear-gradient(180deg,
+      #84bfe2 0%,
+      #b7def2 24%,
+      #e9f4f6 37.8%,
+      #3b93ba 38.2%,
+      #2578a1 50%,
+      #1c6187 62%,
+      #e9ddcc 62.4%,
+      #dfd0bc 100%);
+}
+
+/* a1: Distant Adriatic islands & shimmering sunlit sea reflection */
+#scene .a1 {
+  left: 0;
+  right: 0;
+  top: calc(var(--more) - 26px);
+  height: 110px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 44' preserveAspectRatio='none'%3E%3Cpath fill='%237aaec9' opacity='.65' d='M0 28h600v-2c-45 0-72-12-118-11-36 1-62 9-98 10-38 1-68-15-114-13-42 2-66 12-108 13-52 1-84-9-162 3z'/%3E%3Cpath fill='%23598fab' opacity='.72' d='M42 28c32-9 64-11 98-3 22 5 48 3 74 3H42zM358 28c28-10 68-13 108-4 24 5 54 4 82 4H358z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 60'%3E%3Cg fill='%23fff8e6' opacity='.42'%3E%3Crect x='90' y='6' width='58' height='1.6' rx='.8'/%3E%3Crect x='76' y='13' width='86' height='1.8' rx='.9'/%3E%3Crect x='98' y='21' width='44' height='1.5' rx='.7'/%3E%3Crect x='68' y='30' width='96' height='1.6' rx='.8'/%3E%3Crect x='88' y='40' width='60' height='1.4' rx='.7'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat, repeat-x;
+  background-size: 100% 28px, 260px 66px;
+  background-position: 0 0, calc(50% + var(--turn, 0) * -18px) 28px;
+  transition: background-position .9s cubic-bezier(.22, .75, .2, 1);
+}
+
+/* a2: Carved Istrian limestone balustrade & sunlit loggia terrace */
+#scene .a2 {
+  left: 0;
+  right: 0;
+  top: calc(var(--more) + 13%);
+  bottom: 0;
+  background-image:
+    linear-gradient(180deg,
+      #fbf6ec 0 5px,
+      #dfd0bb 5px 9px,
+      #c5b197 9px 11px,
+      transparent 11px 58px,
+      #f6eee1 58px 63px,
+      #d6c4ac 63px 68px,
+      transparent 68px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='68' viewBox='0 0 34 68'%3E%3Cdefs%3E%3ClinearGradient id='st' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23cbb89e'/%3E%3Cstop offset='.38' stop-color='%23fbf5ea'/%3E%3Cstop offset='.78' stop-color='%23e5d6c1'/%3E%3Cstop offset='1' stop-color='%23b8a388'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23st)' d='M11 11h12v4c-2 2-3 5-2.5 8 .8 5 4.5 9 4.5 15 0 6-3.2 10-4 14h2v6H11v-6h2c-.8-4-4-8-4-14 0-6 3.7-10 4.5-15 .5-3-.5-6-2.5-8z'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, transparent 0 68px, #ece0ce 68px, #dfd0ba 100%);
+  background-repeat: no-repeat, repeat-x, no-repeat;
+  background-size: 100% 100%, 34px 68px, 100% 100%;
+  background-position: 0 0, center 0, 0 0;
+  filter: drop-shadow(0 -3px 8px #1749661f);
+}
+
+/* a3: Classical terracotta-cream villa archway & stone pilasters */
+#scene .a3 {
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='tc' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d48c68'/%3E%3Cstop offset='1' stop-color='%23e4ad8c'/%3E%3C/linearGradient%3E%3ClinearGradient id='tr' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23efe4d2'/%3E%3Cstop offset='.5' stop-color='%23fbf6ed'/%3E%3Cstop offset='1' stop-color='%23dfd0ba'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23tc)' d='M0 0h400v500h-22V148C378 62 302 18 200 18S22 62 22 148v352H0z'/%3E%3Cpath fill='none' stroke='url(%23tr)' stroke-width='15' d='M16 500V148C16 58 95 14 200 14s184 44 184 134v352'/%3E%3Cpath fill='none' stroke='%23b55233' stroke-opacity='.35' stroke-width='1.4' d='M24 500V148C24 64 100 22 200 22s176 42 176 126v352'/%3E%3Cpath fill='%23fbf6ed' stroke='%23c4ae92' stroke-width='1.2' d='M188 2h24l-4 25h-16zM6 142h24v12H6zM370 142h24v12h-24z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+
+/* a4: Warm Mediterranean sunbeam & subtle olive/cypress shadow */
+#scene .a4 {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 65% 45% at var(--mx) var(--my), #fffdf64d, transparent 70%),
+    radial-gradient(ellipse 36% 18% at 14% 6%, #4a241218, transparent 72%);
+}
+
+#stage.mijena #scene .a4 {
+  animation: sunWash .7s ease-out;
+}
+
+@keyframes sunWash {
+  0% { opacity: .7; }
+  45% { opacity: 1; filter: brightness(1.12); }
+  100% { opacity: 1; }
+}
+
+/* ---------- Note Indicators ---------- */
+#note .tocke {
+  display: flex;
+  gap: 6px;
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: #fffdf8cc;
+  border: 1px solid #b5523333;
+}
+
+#note .tocke i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b5523345;
+  transition: transform .3s, background .3s;
+}
+
+#note .tocke i.on {
+  background: #b55233;
+  transform: scale(1.3);
+}
+
+/* ---------- Copy: Travertine-Ivory Menu Card (etiketa) ---------- */
+#copy {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath fill='none' stroke='%23c69a4b' stroke-width='.9' opacity='.55' d='M1 12V1h11M5 1v4H1'/%3E%3C/svg%3E") 8px 8px / 20px 20px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath fill='none' stroke='%23c69a4b' stroke-width='.9' opacity='.55' d='M25 12V1H14M21 1v4h4'/%3E%3C/svg%3E") calc(100% - 8px) 8px / 20px 20px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath fill='none' stroke='%23c69a4b' stroke-width='.9' opacity='.55' d='M1 14v11h11M5 25v-4H1'/%3E%3C/svg%3E") 8px calc(100% - 8px) / 20px 20px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath fill='none' stroke='%23c69a4b' stroke-width='.9' opacity='.55' d='M25 14v11H14M21 25v-4h4'/%3E%3C/svg%3E") calc(100% - 8px) calc(100% - 8px) / 20px 20px no-repeat,
+    linear-gradient(180deg, #fffdf9 0%, #f8f0e2 100%);
+  color: #231b16;
+  border: 1px solid #b5523347;
+  border-radius: 14px;
+  box-shadow:
+    0 16px 36px #3b22111f,
+    inset 0 0 0 5px #fffdf9,
+    inset 0 0 0 6px #c69a4b6b,
+    inset 0 0 0 9px #fffdf9,
+    inset 0 0 0 9.8px #b5523330;
+}
+
+#copy h2 {
+  color: #201611;
+}
+
+#copy p {
+  color: #5c4c40;
+}
+
+.badge {
+  background: #f5e8d6;
+  color: #8c371d;
+  border: 1px solid #b5523340;
+  font-weight: 600;
+}
+
+.badge.deal {
+  background: #f8e2a6;
+  color: #5c3309;
+  border-color: #c89a4266;
+}
+
+#stage .round {
+  color: #3a261b;
+  border-color: #b552334d;
+  background: #fffdf9cc;
+}
+
+.acts .main {
+  background: linear-gradient(180deg, #c25b3b, #9d3f22);
+  color: #fffaf4;
+  border: 1px solid #d98864;
+  box-shadow: 0 6px 16px #8f371c2b;
+}
+
+.mini button {
+  color: #7c3821;
+  text-decoration-color: #b5523366;
+}
+
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1) {
+  [data-lay=etiketa] #copy {
+    padding: 46px 16px 12px;
+  }
+}
+
+/* Desktop: Twin-bay Adriatic villa loggia framing menu card left & azure sea right */
+@media (min-width:900px) and (min-aspect-ratio:1/1) {
+  :root #stage {
+    --more: 54%;
+  }
+  #scene .a2 {
+    top: calc(var(--more) + 18%);
+  }
+  #scene .a3 {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 520' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='tc' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d48c68'/%3E%3Cstop offset='1' stop-color='%23e5b191'/%3E%3C/linearGradient%3E%3ClinearGradient id='tr' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23efe4d2'/%3E%3Cstop offset='.5' stop-color='%23fbf6ed'/%3E%3Cstop offset='1' stop-color='%23dfd0ba'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23tc)' d='M0 0h900v520h-26V165c0-84-98-136-232-136s-226 52-226 136v355h-32V165c0-84-86-136-184-136S24 81 24 165v355H0z'/%3E%3Cpath fill='none' stroke='url(%23tr)' stroke-width='16' d='M20 520V165C20 78 100 26 200 26s188 52 188 139v355M412 520V165c0-87 96-139 230-139s234 52 234 139v355'/%3E%3Crect x='384' y='158' width='32' height='362' fill='url(%23tr)' stroke='%23c4ae92' stroke-width='1'/%3E%3Cpath fill='%23fbf6ed' stroke='%23c4ae92' d='M630 10h24l-4 26h-16zM188 10h24l-4 26h-16zM376 152h48v14h-48z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  }
+  #note .tocke {
+    left: var(--mx);
+    top: 20px;
+  }
+  #copy h2 {
+    font-size: clamp(36px, 4.1vw, 62px);
+  }
+  #copy p {
+    font-size: 17.5px;
+    margin: 12px 0 20px;
+  }
+}
+
+/* ---------- Below-Stage List, Dock & Sheets ---------- */
+#q {
+  background: #fffdf9;
+  border-color: #b5523338;
+  color: #231b16;
+}
+
+.chip {
+  background: #fffdf9;
+  border-color: #8c67492e;
+  color: #4a3c32;
+}
+
+.chip[aria-pressed=true] {
+  background: #b55233;
+  color: #fffaf4;
+  border-color: #963c20;
+}
+
+#rows h3 {
+  color: #8f371d;
+  border-bottom: 1px solid #b5523329;
+  padding-bottom: 6px;
+}
+
+.row strong {
+  font-family: var(--fd);
+  font-weight: 400;
+  font-size: 20px;
+  color: #231b16;
+}
+
+#dock {
+  background: #fdf9f2f2;
+  backdrop-filter: blur(10px);
+  border-top: 1px solid #b5523329;
+}
+
+#dock .cart {
+  background: linear-gradient(180deg, #c25b3b, #9d3f22);
+  color: #fffaf4;
+}
+
+dialog {
+  background: #fdf9f2;
+  border: 1px solid #b5523336;
+}
+
+.top,
+.bar {
+  background: #fdf9f2;
+}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+.hello p{color:#4a3529}
+#dock .cart{background:linear-gradient(180deg,#ad4b2d,#9d3f22)}

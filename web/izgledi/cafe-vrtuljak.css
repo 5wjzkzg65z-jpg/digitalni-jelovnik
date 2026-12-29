@@ -1,0 +1,268 @@
+@import url(../fonts/berkshire-swash.css);
+@import url(../fonts/jost-500.css);
+
+/* Slatki vrtuljak (Vrtuljak Slastica) — tema: day, lay: kolo */
+:root:root{
+ --fd:"berkshire-swash",Georgia,serif;
+ --ft:"jost-500",system-ui,sans-serif;
+ --bg:#fff8f1;
+ --ink:#361826;
+ --soft:#73495b;
+ --card:#ffffff;
+ --line:#3618261f;
+ --price:#b82852;
+ --r1:24px;
+ --r2:30px;
+ --rc:24px;
+ --lift:60px;
+ --canopy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='62' viewBox='0 0 144 62'%3E%3Cpath fill='%2399dbc6' d='M0 0h36v38a18 18 0 0 1-36 0z'/%3E%3Cpath fill='%23fffaf0' d='M36 0h36v38a18 18 0 0 1-36 0z'/%3E%3Cpath fill='%23fab6a0' d='M72 0h36v38a18 18 0 0 1-36 0z'/%3E%3Cpath fill='%23fffaf0' d='M108 0h36v38a18 18 0 0 1-36 0z'/%3E%3Cpath fill='%23000' fill-opacity='.06' d='M34 0h4v38h-4zM70 0h4v38h-4zM106 0h4v38h-4zM142 0h2v38h-2zM0 0h2v38H0z'/%3E%3Cpath fill='none' stroke='%23d49b35' stroke-width='3.2' d='M0 38a18 18 0 0 0 36 0 18 18 0 0 0 36 0 18 18 0 0 0 36 0 18 18 0 0 0 36 0'/%3E%3Cpath fill='none' stroke='%23fff2bd' stroke-width='1.1' d='M0 38a18 18 0 0 0 36 0 18 18 0 0 0 36 0 18 18 0 0 0 36 0 18 18 0 0 0 36 0'/%3E%3Cg fill='%23d49b35'%3E%3Ccircle cx='36' cy='43' r='2.6'/%3E%3Ccircle cx='72' cy='43' r='2.6'/%3E%3Ccircle cx='108' cy='43' r='2.6'/%3E%3Ccircle cx='0' cy='43' r='2.6'/%3E%3Ccircle cx='144' cy='43' r='2.6'/%3E%3Ccircle cx='18' cy='58' r='2'/%3E%3Ccircle cx='54' cy='58' r='2'/%3E%3Ccircle cx='90' cy='58' r='2'/%3E%3Ccircle cx='126' cy='58' r='2'/%3E%3C/g%3E%3C/svg%3E");
+ color-scheme:light;
+ font-synthesis:none;
+}
+
+:root :is(h1,h2,h3,#brand){
+ font-family:var(--fd);
+ font-weight:400;
+ letter-spacing:0;
+ line-height:1.12;
+}
+#brand{font-size:23px;color:#8c2344}
+
+/* Kategorije kao sajamski bomboni */
+#cats{background:var(--bg)}
+#cats button{
+ border:1px solid #d49b3533;
+ background:#fffdf9;
+}
+#cats [aria-current=true]{
+ background:linear-gradient(135deg,var(--red),color-mix(in srgb,var(--red) 78%,#ff9a8b));
+ color:var(--on);
+ border-color:#d49b3580;
+ box-shadow:0 4px 12px color-mix(in srgb,var(--red) 28%,transparent);
+}
+
+/* Pozornica: pastelni sajamski paviljon s toplim zrakama */
+:root:root #stage{
+ --pod:12px;
+ color:var(--ink);
+ background:
+  radial-gradient(circle at var(--mx) var(--my),#fffefa 0%,#fff4ea 42%,#fce7dc 72%,#e6f5ee 100%);
+ border:1.5px solid #d9a74a59;
+ box-shadow:inset 0 0 0 4px #ffffffb3,0 14px 32px #8c345214;
+}
+
+/* a5: Nježno sunčano zračenje šatora vrtuljka */
+#scene .a5{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*2.8);
+ height:calc(var(--s)*2.8);
+ translate:-50% -50%;
+ background:repeating-conic-gradient(from 0deg,#ffffff70 0 9deg,#0000 9deg 18deg);
+ rotate:calc(var(--turn,0)*-12deg);
+ transition:rotate .9s cubic-bezier(.2,.8,.2,1);
+ opacity:.75;
+}
+
+/* a2, a3: Spiralni mjedeni stupići vrtuljka koji klize vodoravno s calc(var(--turn)*-48px) */
+#scene .a2,#scene .a3{
+ inset:38px 0 0;
+ background-repeat:repeat-x;
+ transition:background-position .82s cubic-bezier(.2,.8,.2,1);
+ -webkit-mask:linear-gradient(#000 0 56%,#0000 80%);
+ mask:linear-gradient(#000 0 56%,#0000 80%);
+}
+#scene .a2{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='360' viewBox='0 0 280 360'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%239c6d1e'/%3E%3Cstop offset='.28' stop-color='%23f3d37c'/%3E%3Cstop offset='.52' stop-color='%23fff9df'/%3E%3Cstop offset='.78' stop-color='%23d49d38'/%3E%3Cstop offset='1' stop-color='%238c5e14'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='26' y='18' width='14' height='342' fill='url(%23g)' rx='3'/%3E%3Cg fill='%23fff8dc' fill-opacity='.65'%3E%3Cpolygon points='26,36 40,22 40,34 26,48'/%3E%3Cpolygon points='26,72 40,58 40,70 26,84'/%3E%3Cpolygon points='26,108 40,94 40,106 26,120'/%3E%3Cpolygon points='26,144 40,130 40,142 26,156'/%3E%3Cpolygon points='26,180 40,166 40,178 26,192'/%3E%3Cpolygon points='26,216 40,202 40,214 26,228'/%3E%3Cpolygon points='26,252 40,238 40,250 26,264'/%3E%3Cpolygon points='26,288 40,274 40,286 26,300'/%3E%3Cpolygon points='26,324 40,310 40,322 26,336'/%3E%3C/g%3E%3Cg fill='%238a5a10' fill-opacity='.28'%3E%3Cpolygon points='26,54 40,40 40,47 26,61'/%3E%3Cpolygon points='26,90 40,76 40,83 26,97'/%3E%3Cpolygon points='26,126 40,112 40,119 26,133'/%3E%3Cpolygon points='26,162 40,148 40,155 26,169'/%3E%3Cpolygon points='26,198 40,184 40,191 26,205'/%3E%3Cpolygon points='26,234 40,220 40,227 26,241'/%3E%3Cpolygon points='26,270 40,256 40,263 26,277'/%3E%3Cpolygon points='26,306 40,292 40,299 26,313'/%3E%3C/g%3E%3Cellipse cx='33' cy='22' rx='11' ry='5' fill='url(%23g)' stroke='%238c5e14' stroke-width='.8'/%3E%3Ccircle cx='33' cy='11' r='6' fill='url(%23g)'/%3E%3C/svg%3E");
+ background-size:280px 360px;
+ background-position:calc(12% + var(--turn,0)*-48px) 0;
+ opacity:.86;
+}
+#scene .a3{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='360' viewBox='0 0 280 360'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23b5842f'/%3E%3Cstop offset='.5' stop-color='%23fff4c9'/%3E%3Cstop offset='1' stop-color='%239b6c1d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='224' y='20' width='10' height='340' fill='url(%23g2)' rx='2.5'/%3E%3Cg fill='%23fff9e6' fill-opacity='.6'%3E%3Cpolygon points='224,42 234,32 234,42 224,52'/%3E%3Cpolygon points='224,74 234,64 234,74 224,84'/%3E%3Cpolygon points='224,106 234,96 234,106 224,116'/%3E%3Cpolygon points='224,138 234,128 234,138 224,148'/%3E%3Cpolygon points='224,170 234,160 234,170 224,180'/%3E%3Cpolygon points='224,202 234,192 234,202 224,212'/%3E%3Cpolygon points='224,234 234,224 234,234 224,244'/%3E%3Cpolygon points='224,266 234,256 234,266 224,276'/%3E%3C/g%3E%3Cellipse cx='229' cy='24' rx='8.5' ry='4' fill='url(%23g2)'/%3E%3C/svg%3E");
+ background-size:280px 360px;
+ background-position:calc(62% + var(--turn,0)*-48px) 0;
+ opacity:.54;
+}
+
+/* a1: Kremasto-zlatna rozeta iza slastice */
+#scene .a1{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.24);
+ height:calc(var(--s)*1.24);
+ translate:-50% -50%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Ccircle cx='110' cy='110' r='102' fill='%23fffaf2' stroke='%23dfb056' stroke-width='2.2'/%3E%3Ccircle cx='110' cy='110' r='95' fill='none' stroke='%2399dbc6' stroke-width='4' stroke-dasharray='11 7.65' stroke-linecap='round'/%3E%3Ccircle cx='110' cy='110' r='87' fill='%23fff5ea' stroke='%23e2b65f' stroke-width='1.4'/%3E%3Cg stroke='%23e5be6e' stroke-opacity='.55' stroke-width='1.1'%3E%3Cline x1='110' y1='24' x2='110' y2='196'/%3E%3Cline x1='24' y1='110' x2='196' y2='110'/%3E%3Cline x1='49' y1='49' x2='171' y2='171'/%3E%3Cline x1='171' y1='49' x2='49' y2='171'/%3E%3C/g%3E%3Ccircle cx='110' cy='110' r='70' fill='%23fffdf9' stroke='%23d49b35' stroke-width='1.8' stroke-dasharray='3 5'/%3E%3Ccircle cx='110' cy='110' r='56' fill='%23fab6a029'/%3E%3C/svg%3E") center/contain no-repeat;
+ rotate:calc(var(--turn,0)*-30deg);
+ transition:rotate .85s cubic-bezier(.2,.8,.2,1);
+ filter:drop-shadow(0 8px 20px #b86c521f);
+}
+
+/* a4: Zaobljena platforma podija vrtuljka ispod opisa */
+#scene .a4{
+ inset:auto -8% 0;
+ height:42%;
+ border-radius:50% 50% 0 0/32px 32px 0 0;
+ background:linear-gradient(#fffaf3e0,#fff6eceb 36%,#fdeee2);
+ border-top:2px solid #e3b65d66;
+}
+
+/* b1: Prugasti krović u boji mente, breskve i vrhnja sa zlatnim obrubom */
+#front .b1{
+ inset:0 0 auto;
+ height:60px;
+ background:var(--canopy) 50% 0/144px 60px repeat-x;
+ filter:drop-shadow(0 5px 8px #5c2a381f);
+}
+/* b2: Zlatna krunska lajsna s biserima pri samom vrhu */
+#front .b2{
+ inset:0 0 auto;
+ height:10px;
+ background:
+  radial-gradient(circle,#fffef7 0 2.2px,#0000 3px) 0 50%/24px 10px repeat-x,
+  linear-gradient(180deg,#f5d787,#c9912c);
+ border-bottom:1px solid #9c6b16;
+}
+
+/* rbr: Zlatna sajamska ulaznica */
+.rbr{
+ display:inline-flex;
+ align-items:baseline;
+ gap:2px;
+ position:absolute;
+ right:14px;
+ top:64px;
+ padding:4px 11px;
+ border-radius:99px;
+ background:#fffdf8;
+ color:#8c2344;
+ border:1.5px solid #d9a441;
+ box-shadow:0 3px 8px #5c2a3814;
+ font:700 13.5px/1 var(--ft);
+}
+.rbr i{font-style:normal;opacity:.7;font-size:12px}
+
+/* tocke: Biseri vrtuljka */
+.tocke{
+ display:flex;
+ gap:6px;
+ position:absolute;
+ left:16px;
+ top:68px;
+}
+.tocke i{
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:#d9a44155;
+ border:1px solid #c9912c66;
+ transition:transform .3s,background .3s;
+}
+.tocke i.on{
+ background:#d4446a;
+ border-color:#d4446a;
+ transform:scale(1.3);
+}
+
+/* Tekst i gumbi */
+#copy h2{
+ color:var(--ink);
+ font-size:clamp(26px,7.5vw,42px);
+ text-shadow:0 1px 0 #fff;
+}
+#copy p{
+ color:var(--soft);
+ font-size:15.5px;
+}
+.badge{
+ background:#e7f7f1;
+ color:#1e634d;
+ border:1px solid #86cfb6;
+}
+.badge.deal{
+ background:#ffe7df;
+ color:#9e2a45;
+ border-color:#f4a694;
+}
+.main{
+ background:linear-gradient(180deg,color-mix(in srgb,var(--red) 88%,#fff),var(--red));
+ color:var(--on);
+ border:1.5px solid #d9a44180;
+ box-shadow:0 5px 14px color-mix(in srgb,var(--red) 30%,transparent);
+}
+#stage .round{
+ background:#fffdf9e6;
+ border:1.5px solid #d9a44199;
+ color:#7a213d;
+}
+.mini button{color:#8c2344;text-decoration-color:#d4446a66}
+
+/* Popis i donja traka */
+#q,.chip,#lang{border-color:#d9a4414d;background:var(--card)}
+.chip[aria-pressed=true]{background:var(--red);color:var(--on);border-color:var(--red)}
+#rows h3{color:#7a1f3d}
+.row{border-bottom-color:#36182617}
+#dock{
+ background:color-mix(in srgb,var(--card) 95%,transparent);
+ border-top:1.5px solid #d9a44145;
+}
+
+/* Intro zaslon dobrodošlice */
+:root:root #intro{
+ color:var(--ink);
+ background:
+  radial-gradient(circle at 50% 38%,#fffefa 0%,#fff0e4 48%,#e3f5ed 100%);
+}
+:root:root #intro::before{
+ content:"";
+ position:absolute;
+ inset:0 0 auto;
+ height:64px;
+ background:var(--canopy) 50% 0/144px 64px repeat-x;
+ filter:drop-shadow(0 5px 10px #5c2a3822);
+ z-index:3;
+}
+#iArt::before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:37%;
+ width:min(82vw,48svh);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ border-radius:50%;
+ background:
+  radial-gradient(circle,#fffdf8 0 54%,#fab6a040 55% 64%,#99dbc645 65% 74%,#0000 75%);
+ border:2px dashed #d49b3588;
+ pointer-events:none;
+}
+:root:root #intro .embers{
+ display:block;
+ background:
+  radial-gradient(circle,#f0b94a 0 2px,#0000 3.5px) 0 0/96px 120px,
+  radial-gradient(circle,#f594ac 0 2px,#0000 3.5px) 44px 58px/128px 150px;
+ opacity:.55;
+}
+:root:root .hello{
+ z-index:3;
+ background:linear-gradient(#fff8f100,#fff8f1eb 38%,#fff8f1);
+}
+:root:root .hello h1{color:#7a1f3d}
+:root:root .hello p{color:var(--soft)}
+
+/* Računalo (široki zaslon) */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ :root:root #stage{--my:54%}
+ #front .b1{height:66px;background-size:156px 66px}
+ #scene .a4{
+  inset:54px 56% 0 0;
+  height:auto;
+  border-radius:0;
+  border-top:0;
+  background:linear-gradient(90deg,#fffaf3f0 68%,#fffaf300);
+ }
+ #copy{top:54%}
+ #copy h2{font-size:clamp(42px,4.8vw,74px)}
+ .rbr{top:76px;right:22px}
+ .tocke{top:80px;left:5%}
+}

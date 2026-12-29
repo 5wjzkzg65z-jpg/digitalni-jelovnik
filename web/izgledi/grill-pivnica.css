@@ -1,0 +1,251 @@
+@import url(../fonts/sancreek.css);
+@import url(../fonts/barlow-500.css);
+
+/* Craft pivnica (Pivnica Bakreni Kotao) — tema:'night', lay:'pult' */
+:root:root{
+ --fd:"sancreek",Georgia,serif;
+ --ft:"barlow-500",system-ui,sans-serif;
+ --r1:10px;
+ --r2:20px;
+ --rc:8px;
+ --bg:#0d0906;
+ --ink:#f8eedb;
+ --soft:#cbb596;
+ --card:#1a120c;
+ --line:#e6a85630;
+ --price:#ffbc57;
+ color-scheme:dark;
+ font-synthesis:none;
+ --kettle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 210'%3E%3Cdefs%3E%3ClinearGradient id='cu' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%233d1606'/%3E%3Cstop offset='.22' stop-color='%239b4314'/%3E%3Cstop offset='.44' stop-color='%23f4ad6c'/%3E%3Cstop offset='.58' stop-color='%23d46a24'/%3E%3Cstop offset='.82' stop-color='%237c2f0c'/%3E%3Cstop offset='1' stop-color='%232e1004'/%3E%3C/linearGradient%3E%3CradialGradient id='porthole' cx='.5' cy='.45' r='.55'%3E%3Cstop offset='0' stop-color='%23ffe082'/%3E%3Cstop offset='.55' stop-color='%23e07b18'/%3E%3Cstop offset='1' stop-color='%23592006'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x='88' y='2' width='44' height='36' rx='3' fill='url(%23cu)' stroke='%23290e03' stroke-width='1.5'/%3E%3Crect x='80' y='32' width='60' height='10' rx='4' fill='url(%23cu)' stroke='%23290e03' stroke-width='1.5'/%3E%3Cpath d='M24 206V118A86 80 0 0 1 196 118v88z' fill='url(%23cu)' stroke='%23260d03' stroke-width='2'/%3E%3Crect x='20' y='112' width='180' height='16' rx='4' fill='url(%23cu)' stroke='%23290e03' stroke-width='1.5'/%3E%3Cg fill='%23ffd29d' stroke='%234a1a06' stroke-width='1'%3E%3Ccircle cx='32' cy='120' r='3.2'/%3E%3Ccircle cx='49' cy='120' r='3.2'/%3E%3Ccircle cx='66' cy='120' r='3.2'/%3E%3Ccircle cx='83' cy='120' r='3.2'/%3E%3Ccircle cx='100' cy='120' r='3.2'/%3E%3Ccircle cx='117' cy='120' r='3.2'/%3E%3Ccircle cx='134' cy='120' r='3.2'/%3E%3Ccircle cx='151' cy='120' r='3.2'/%3E%3Ccircle cx='168' cy='120' r='3.2'/%3E%3Ccircle cx='185' cy='120' r='3.2'/%3E%3Ccircle cx='96' cy='37' r='2.4'/%3E%3Ccircle cx='110' cy='37' r='2.4'/%3E%3Ccircle cx='124' cy='37' r='2.4'/%3E%3C/g%3E%3Ccircle cx='110' cy='78' r='21' fill='%232d1104' stroke='%23e7a95c' stroke-width='4'/%3E%3Ccircle cx='110' cy='78' r='15' fill='url(%23porthole)'/%3E%3Cpath d='M102 70a11 11 0 0 1 14-2' fill='none' stroke='%23fff8e1' stroke-opacity='.55' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+ --dial:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='br' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe394'/%3E%3Cstop offset='.45' stop-color='%23c98d2e'/%3E%3Cstop offset='1' stop-color='%2359380b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='51' y='106' width='18' height='14' rx='2' fill='url(%23br)' stroke='%232b1904'/%3E%3Ccircle cx='60' cy='58' r='53' fill='url(%23br)' stroke='%232b1904' stroke-width='2'/%3E%3Ccircle cx='60' cy='58' r='45' fill='%23f6ebd2' stroke='%235e3b0e' stroke-width='2'/%3E%3Cpath d='M27 80A40 40 0 1 1 93 80' fill='none' stroke='%232d1c0a' stroke-width='2'/%3E%3Cpath d='M78 23A40 40 0 0 1 93 80' fill='none' stroke='%23b32614' stroke-width='4' stroke-opacity='.75'/%3E%3Cg stroke='%23261708' stroke-width='2' stroke-linecap='round'%3E%3Cline x1='24' y1='71' x2='31' y2='68'/%3E%3Cline x1='23' y1='49' x2='30' y2='51'/%3E%3Cline x1='35' y1='28' x2='40' y2='34'/%3E%3Cline x1='60' y1='19' x2='60' y2='27'/%3E%3Cline x1='85' y1='28' x2='80' y2='34'/%3E%3Cline x1='97' y1='49' x2='90' y2='51'/%3E%3Cline x1='96' y1='71' x2='89' y2='68'/%3E%3C/g%3E%3Ctext x='60' y='83' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='11' fill='%23331e09' letter-spacing='1.2'%3EBAR%3C/text%3E%3C/svg%3E");
+ --needle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg transform='translate(0 -2)'%3E%3Cpolygon points='60,21 63.2,60 60,72 56.8,60' fill='%239e1f12'/%3E%3Cpolygon points='60,21 61.8,44 58.2,44' fill='%23d9321e'/%3E%3Ccircle cx='60' cy='60' r='7' fill='%23c98d2e' stroke='%23231405' stroke-width='2'/%3E%3Ccircle cx='60' cy='60' r='2.5' fill='%23ffe49c'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+header{border-bottom:1px solid var(--line)}
+#brand{letter-spacing:.03em;color:#ffdca3;text-transform:uppercase}
+#cats{background:#0d0906;border-bottom:1px solid var(--line)}
+#cats button{text-transform:uppercase;letter-spacing:.05em;font-size:14.5px}
+#cats [aria-current=true]{
+ background:linear-gradient(180deg,#d87624,#9a470e);
+ color:#fff8eb;
+ box-shadow:0 3px 12px #0008,inset 0 1px 0 #ffc98b66;
+}
+
+/* Pozornica: tamna cigla pivnice, bakreni odsjaj i hrastov šank */
+#stage,.day #stage{
+ color:#f8eedb;
+ border:1px solid #d98d3c3d;
+ box-shadow:0 20px 44px #000b;
+ background:
+  radial-gradient(ellipse at var(--mx) calc(var(--pult) - var(--s)*.4),#d8722042 0%,#6c2c0b26 42%,#0000 70%),
+  repeating-linear-gradient(0deg,#ffffff05 0 1px,#0000 1px 26px),
+  repeating-linear-gradient(90deg,#ffffff04 0 1px,#0000 1px 56px),
+  linear-gradient(180deg,#120b07 0%,#1d120b 55%,#0e0805 100%);
+}
+
+/* Bakreni kotao sa zakovicama iza jela (a1) */
+#scene .a1{
+ left:var(--mx);
+ top:calc(var(--pult) + 8px);
+ width:calc(var(--s)*1.44);
+ height:calc(var(--s)*1.38);
+ translate:-50% -100%;
+ background:var(--kettle) 50% 100%/contain no-repeat;
+ filter:drop-shadow(0 12px 26px #000c);
+ opacity:.9;
+}
+
+/* Bakrena cijev od kotla do manometra (a4) */
+#scene .a4{
+ right:52px;
+ top:52px;
+ width:calc(100% - var(--mx) - 24px);
+ min-width:70px;
+ height:12px;
+ border-top:6px solid #b8581c;
+ border-right:6px solid #b8581c;
+ border-top-right-radius:12px;
+ box-shadow:inset 0 2px 0 #f4b27280,0 4px 10px #0008;
+ opacity:.72;
+}
+
+/* Mjedeni manometar (a2) i kazaljka koja prati --at (a3) */
+#scene .a2,#scene .a3{
+ right:14px;
+ top:12px;
+ width:clamp(74px,19vw,98px);
+ aspect-ratio:1;
+}
+#scene .a2{
+ background:var(--dial) 50% 50%/contain no-repeat;
+ filter:drop-shadow(0 8px 16px #000b);
+}
+#scene .a3{
+ background:var(--needle) 50% 50%/contain no-repeat;
+ transform-origin:50% 48.3%;
+ rotate:calc(-110deg + var(--at,0)*220deg);
+ transition:rotate .8s cubic-bezier(.22,1.32,.36,1);
+}
+.mijena #scene .a1{animation:kettleWarm .85s ease-out}
+@keyframes kettleWarm{
+ 0%{filter:drop-shadow(0 12px 26px #000c) brightness(1)}
+ 40%{filter:drop-shadow(0 12px 30px #ff8a2444) brightness(1.14)}
+ 100%{filter:drop-shadow(0 12px 26px #000c) brightness(1)}
+}
+
+/* Masivni tamni hrastov šank duž top:var(--pult) (a5) */
+#scene .a5{
+ left:0;
+ right:0;
+ top:var(--pult);
+ bottom:0;
+ background:
+  linear-gradient(180deg,#593418 0%,#7a4923 4px,#472811 15px,#1e1007 20px,#24150b 28px,#170d06 100%);
+ box-shadow:0 -4px 20px #0009,inset 0 2px 0 #b67a4566;
+}
+#scene .a5::after{
+ content:"";
+ position:absolute;
+ inset:28px 14px 10px;
+ background:
+  repeating-linear-gradient(90deg,#0000 0 64px,#0b060366 64px 68px,#43281433 68px 70px);
+ border-top:1px solid #57351b55;
+ pointer-events:none;
+}
+
+/* Mjedena šipka (rukohvat) šanka ispred podloge (b1) */
+#front .b1{
+ left:14px;
+ right:14px;
+ top:calc(var(--pult) + 12px);
+ height:11px;
+ border-radius:8px;
+ background:
+  radial-gradient(circle at 22px 50%,#5c3a0b 0 5px,#ffe59e 6px,#0000 7px),
+  radial-gradient(circle at calc(100% - 22px) 50%,#5c3a0b 0 5px,#ffe59e 6px,#0000 7px),
+  linear-gradient(180deg,#ffe7a3 0%,#d49635 42%,#75490f 82%,#b37922 100%);
+ box-shadow:0 5px 10px #000b,0 1px 0 #261504;
+}
+
+/* Redni broj točionika u lijevom gornjem kutu */
+.rbr{
+ display:block;
+ position:absolute;
+ top:16px;
+ left:18px;
+ padding:4px 10px;
+ border-radius:6px;
+ background:#1b110acc;
+ border:1px solid #d99b4366;
+ font:400 17px/1 var(--fd);
+ color:#ffd285;
+ letter-spacing:.05em;
+}
+.rbr i{font-style:normal;opacity:.65;font-size:.8em}
+
+/* Tekst na šanku */
+#copy h2{
+ color:#fff3df;
+ letter-spacing:.02em;
+ text-shadow:0 2px 12px #000c;
+}
+#copy p{
+ color:#e4cfb2;
+ text-shadow:0 1px 6px #000b;
+}
+.badge{
+ background:#2d1b0e;
+ color:#ffd896;
+ border:1px solid #d99b4377;
+}
+.badge.deal{
+ background:#ffb947;
+ color:#1d1006;
+ border-color:#fff6;
+}
+.acts .main{
+ background:linear-gradient(180deg,#d87320,#9f4a0c);
+ color:#fff9ee;
+ border:1px solid #ffc97e6e;
+ box-shadow:0 5px 16px #0009;
+ letter-spacing:.02em;
+}
+#stage .round{
+ border-color:#e0a44f88;
+ background:#150c0699;
+ color:#ffe4b5;
+}
+.mini button{color:#ffc773}
+
+/* Popis i donja navigacija */
+#rows h3{color:#ffd89a;letter-spacing:.03em;border-bottom:1px solid #e6a85633;padding-bottom:4px}
+#dock{background:#150e09f2;border-top:1px solid #d99b4345}
+
+/* Uvodni zaslon (#intro) */
+#intro{
+ background:
+  radial-gradient(circle at 50% 36%,#c7671a88 0%,#52220966 48%,#0b0705 84%),
+  #0b0705;
+ color:#fff3df;
+}
+#iArt::before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:37%;
+ width:min(84vw,50svh);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ background:var(--kettle) 50% 50%/contain no-repeat;
+ opacity:.46;
+ filter:drop-shadow(0 20px 40px #000d);
+}
+.hello{
+ background:linear-gradient(#0000,#0d0805f2 42%);
+}
+.hello h1{
+ color:#ffe6ba;
+ letter-spacing:.02em;
+ text-shadow:0 4px 20px #000d;
+}
+.hello p{color:#e2c8a6}
+.hello .main{
+ background:linear-gradient(180deg,#d87320,#9f4a0c);
+ color:#fff9ee;
+ border:1.5px solid #ffc97e88;
+ box-shadow:0 8px 24px #000b;
+}
+
+/* Mobitel: opis čisto leži na prednjoj plohi hrastovog šanka ispod mjedene šipke */
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ [data-lay=pult] #copy{
+  padding:26px 18px 14px;
+ }
+ [data-lay=pult] #copy h2{
+  font-size:clamp(23px,7.2vw,38px);
+ }
+}
+
+/* Računalo: opis lijevo iznad mjedene šipke šanka, bakreni kotao i manometar desno */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ [data-lay=pult] #stage{--mx:70%}
+ #copy{
+  top:40%;
+  translate:0 -50%;
+  width:39%;
+  max-width:470px;
+  padding:22px 26px;
+  background:linear-gradient(165deg,#1d120be6,#120b06eb);
+  border:1px solid #e0a44f4d;
+  border-left:4px solid #d87320;
+  border-radius:14px;
+  box-shadow:0 16px 36px #000a;
+ }
+ #copy h2{font-size:clamp(34px,3.9vw,58px)}
+ #copy p{font-size:17.5px;margin:10px 0 18px}
+ #scene .a2,#scene .a3{right:24px;top:18px;width:106px}
+ #scene .a4{right:76px;top:64px;width:calc(100% - var(--mx) - 44px)}
+}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+.acts .main,.hello .main,#cats [aria-current=true]{background:linear-gradient(180deg,#ab5514,#8f420b)}

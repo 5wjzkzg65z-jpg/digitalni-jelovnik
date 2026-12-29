@@ -1,0 +1,52 @@
+/* Lovačka kuća: šumsko zelenilo i tamna hrastovina uz zlatni vijenac hrastova lišća i mjedenu karticu. */
+@import url(../fonts/cinzel-700.css);
+@import url(../fonts/spectral-500.css);
+:root:root{
+ --fd:"cinzel-700",Georgia,serif;
+ --ft:"spectral-500",Georgia,serif;
+ --r1:6px;--r2:14px;--rc:6px;
+ --bg:#0d140e;--ink:#f2ead9;--soft:#b5b09c;--card:#162218;--line:#c9a15a30;--price:#dfa957;
+ font-synthesis:none;
+}
+#brand{font-size:20px;letter-spacing:.03em}
+:root #stage{
+ color:#24190c;
+ background:
+  repeating-linear-gradient(90deg,#142417 0 28px,#101d13 28px 31px),
+  radial-gradient(circle at var(--mx) var(--my),#1e3623,#0c170f 72%);
+ border:3px solid #6e481e;
+}
+/* Zlatni vijenac i obruč iza jela */
+.a1{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.22);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;
+ background:radial-gradient(circle,#192e1e 0 60%,#0000 62%);
+ border:2px solid #c99b49;
+ box-shadow:0 0 0 6px #112015,0 0 0 8px #c99b4966,0 16px 32px #000b;
+}
+/* Silueta borove šume u dnu iza kartice */
+.a2{
+ left:0;right:0;top:40%;height:120px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath fill='%2309120b' opacity='.55' d='M0 100V65l16-28 14 24 18-36 16 32 18-26 15 26 20-40 18 36 16-24 16 28 22-38 18 34 18-26 16 28 20-36 18 32 20-30 17 28 22-38 18 34 22-28 22 34v35z'/%3E%3C/svg%3E") 0 100%/100% 100% no-repeat;
+}
+.dish{filter:drop-shadow(0 18px 16px #000c)}
+#floats{display:none}
+
+/* Kartica s mjedenim okvirom (etiketa) */
+#copy{
+ background:linear-gradient(180deg,#f7eedb,#ead8b7);
+ border:2px solid #8a561e;border-radius:8px;
+ outline:1px solid #c99b49;outline-offset:-6px;
+ box-shadow:0 14px 32px #000b;
+ color:#24190c;
+}
+#copy h2{color:#1b3320;font-size:clamp(22px,6.8vw,36px)}
+#copy p{color:#453622;margin:5px auto 10px}
+#stage .round{border-color:#8a561e;color:#1b3320;background:#ffffff66}
+#cats [aria-current=true]{background:#8a561e;color:#fff}
+
+#intro{background:radial-gradient(circle at 50% 36%,#1f3824,#0a120c 72%);border:8px solid #2b1b0c}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid #c99b49;background:#142618cc}
+.hello{margin:0 16px 20px;width:auto;padding:28px 20px 24px;border-radius:10px;background:linear-gradient(180deg,#f7eedb,#ead8b7);color:#24190c;border:2px solid #8a561e}
+.hello h1{color:#1b3320;font-size:clamp(32px,9.8vw,72px)}.hello p{color:#453622}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#copy{padding:36px 36px 24px}}

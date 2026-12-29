@@ -1,0 +1,55 @@
+/* Miami bazen: tirkizne pločice bazena, pastelno ružičasti Art Deco lukovi i sunčani odsjaj vode. */
+@import url(../fonts/poiret-one.css);
+@import url(../fonts/jost-500.css);
+:root:root{
+ --fd:"poiret-one",sans-serif;
+ --ft:"jost-500",system-ui,sans-serif;
+ --r1:20px;--r2:24px;--rc:20px;
+ --bg:#fff5f8;--ink:#172b36;--soft:#57707d;--card:#ffffff;--line:#172b361a;--price:#d42669;
+ font-synthesis:none;
+}
+:is(h1,h2,h3,#brand){letter-spacing:.03em;line-height:1.08;-webkit-text-stroke:.4px currentColor}
+#brand{font-size:23px}
+:root #stage{
+ color:#172b36;
+ background:linear-gradient(180deg,#ffd6e5 0%,#ffeef4 54%,#b5eef2 100%);
+ border:2px solid #f7a8c4;
+}
+/* Stepenasti pastelni Miami Art Deco luk iza čaše */
+.a1{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.18);height:calc(var(--s)*1.28);translate:-50% -48%;
+ border-radius:999px 999px 14px 14px;
+ background:linear-gradient(180deg,#8be6ed,#fff7fa 85%);
+ border:4px solid #ffffff;
+ box-shadow:0 0 0 6px #ff85b3,0 0 0 10px #ffffff,0 14px 28px #e03b7b24;
+}
+/* Tirkizni rub bazena s pločicama na liniji pulta */
+.a2{
+ left:0;right:0;top:var(--pult);height:30px;
+ background:
+  linear-gradient(90deg,#ffffff80 1.5px,#0000 1.5px) 0 0/24px 100%,
+  linear-gradient(180deg,#ffffff 0 5px,#29c2cf 5px 18px,#17a2b0 18px 30px);
+ box-shadow:0 -3px 12px #17a2b029;
+}
+.a3{
+ left:0;right:0;top:calc(var(--pult) + 30px);bottom:0;
+ background:linear-gradient(180deg,#eafbfc,#fff5f8);
+}
+.dish{filter:drop-shadow(0 12px 12px #1449542b)}
+#floats{display:none}
+
+#copy{color:#172b36;padding-bottom:8px}
+#copy h2{font-size:clamp(26px,7.8vw,42px);color:#b51d58}
+#copy p{color:#46606e;margin:5px auto 10px}
+#stage .round{border-color:#e03b7b55;background:#ffffffd9;color:#b51d58}
+#cats [aria-current=true]{background:#e03b7b;color:#fff}
+
+#intro{background:linear-gradient(180deg,#ffc9de,#fff2f7 55%,#7ee0e8);color:#172b36}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(82vw,48svh);height:min(94vw,54svh);translate:-50% -50%;border-radius:999px 999px 16px 16px;background:#ffffffcc;border:4px solid #ff85b3}
+.hello{background:linear-gradient(#ffffff00,#fff5f8f2 38%);color:#172b36}
+.hello h1{color:#b51d58;font-size:clamp(38px,11.5vw,82px)}.hello p{color:#46606e}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){:root #stage{--C:calc(var(--ch) + 34px)}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#copy{background:#ffffffe0;padding:28px 32px 20px;border-radius:20px;border:2px solid #f7a8c4}}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+#cats [aria-current=true]{background:var(--red)}

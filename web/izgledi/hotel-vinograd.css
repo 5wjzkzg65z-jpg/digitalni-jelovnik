@@ -1,0 +1,48 @@
+/* Dvorac u vinogradu: kameni luk s pogledom na osunčane redove vinograda i bordo-zlatnu vinsku karticu. */
+@import url(../fonts/cormorant-garamond-600i.css);
+@import url(../fonts/spectral-500.css);
+:root:root{
+ --fd:"cormorant-garamond-600i",Georgia,serif;
+ --ft:"spectral-500",Georgia,serif;
+ --r1:8px;--r2:18px;--rc:8px;
+ --bg:#f8f4ec;--ink:#26161b;--soft:#695259;--card:#ffffff;--line:#26161b1c;--price:#752038;
+ font-synthesis:none;
+}
+body{font-size:17.5px}
+#brand{font-size:24px}
+:root #stage{
+ color:#26161b;
+ background:linear-gradient(180deg,#fcecd2 0%,#f5e4c8 42%,#c5d99e 68%,#86a85b 100%);
+ border:2px solid #cbbba0;
+}
+/* Osunčani brežuljci s redovima vinograda u pozadini */
+.a1{
+ left:0;right:0;top:32%;height:42%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 140' preserveAspectRatio='none'%3E%3Cpath fill='%239ab86c' d='M0 140V52c68-22 142-10 214 14s124 18 186-6v80z'/%3E%3Cpath fill='%23749646' d='M0 140V84c74 16 146 6 220-16s126-14 180 6v66z'/%3E%3Cg stroke='%2353702b' stroke-width='1.5' opacity='.45' fill='none'%3E%3Cpath d='M20 140L110 74M60 140L140 76M100 140L170 78M150 140L210 76M200 140L250 70M250 140L290 66M300 140L330 66M350 140L370 70'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+}
+/* Kameni svod lođe na vrhu */
+.b1{
+ left:0;right:0;top:0;height:40px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath fill='%23e5d7be' d='M0 0h400v40C330 14 265 8 200 8S70 14 0 40z'/%3E%3Cpath fill='none' stroke='%23b59f7e' stroke-width='2' d='M0 39C70 13 135 7 200 7s130 6 200 32'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+}
+.dish{filter:drop-shadow(0 14px 14px #29180b30)}
+#floats{display:none}
+
+/* Bordo-zlatna vinska kartica dvorca (etiketa) */
+#copy{
+ background:linear-gradient(180deg,#fffdf8,#f7efe0);
+ border:1.5px solid #752038;border-radius:10px;
+ outline:1px solid #c49b4e;outline-offset:-6px;
+ box-shadow:0 14px 30px #2b121924;
+ color:#26161b;
+}
+#copy h2{color:#752038;font-size:clamp(26px,8vw,44px)}
+#copy p{color:#4f3940;margin:4px auto 10px}
+#stage .round{border-color:#75203866;background:#fff;color:#752038}
+#cats [aria-current=true]{background:#752038;color:#fff}
+
+#intro{background:linear-gradient(180deg,#fcecd2,#d4e3b3 62%,#86a85b);color:#26161b}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(86vw,50svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#ffffffbf;border:1.5px solid #c49b4e}
+.hello{margin:0 16px 20px;width:auto;padding:28px 20px 24px;border-radius:12px;background:#fffdf8;border:1.5px solid #752038;outline:1px solid #c49b4e;outline-offset:-6px;color:#26161b}
+.hello h1{color:#752038;font-size:clamp(38px,11.5vw,82px)}.hello p{color:#4f3940}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#copy{padding:36px 36px 24px}}

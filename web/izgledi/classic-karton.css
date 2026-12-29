@@ -1,0 +1,42 @@
+/* Zanatski mlin: topli kraft papir, drvorezni pečat klasa pšenice koji se okreće i zanatska tipografija. */
+@import url(../fonts/bevan.css);
+@import url(../fonts/old-standard-tt-400.css);
+:root:root{
+ --fd:"bevan",Georgia,serif;
+ --ft:"old-standard-tt-400",Georgia,serif;
+ --r1:8px;--r2:16px;--rc:8px;
+ --bg:#efe3cc;--ink:#24170c;--soft:#634a33;--card:#f8efde;--line:#24170c24;--price:#9e3318;
+ font-synthesis:none;
+}
+body{font-size:17px}
+#brand{font-size:21px}
+:root #stage{
+ color:#24170c;
+ background:
+  radial-gradient(circle,#6b4c2a14 1px,#0000 1.2px) 0 0/16px 16px,
+  radial-gradient(ellipse at 50% 45%,#f7edd9,#dfc9a3 80%);
+ border:2px solid #5c3d22;
+ box-shadow:inset 0 0 0 5px #efe3cc,inset 0 0 0 6.5px #9e331866;
+}
+/* Kružni pečat mlina i klasa pšenice koji se okreće s pizzom */
+.a1{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.24);aspect-ratio:1;translate:-50% -50%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='92' fill='none' stroke='%235c3d22' stroke-width='2.2' stroke-dasharray='8 4'/%3E%3Ccircle cx='100' cy='100' r='82' fill='none' stroke='%239e3318' stroke-width='1.4'/%3E%3Cg fill='%238c5e2a' opacity='.55'%3E%3Cellipse cx='100' cy='12' rx='6' ry='3'/%3E%3Cellipse cx='130' cy='17' rx='6' ry='3' transform='rotate(20 130 17)'/%3E%3Cellipse cx='157' cy='31' rx='6' ry='3' transform='rotate(40 157 31)'/%3E%3Cellipse cx='177' cy='54' rx='6' ry='3' transform='rotate(60 177 54)'/%3E%3Cellipse cx='188' cy='82' rx='6' ry='3' transform='rotate(80 188 82)'/%3E%3Cellipse cx='70' cy='17' rx='6' ry='3' transform='rotate(-20 70 17)'/%3E%3Cellipse cx='43' cy='31' rx='6' ry='3' transform='rotate(-40 43 31)'/%3E%3Cellipse cx='23' cy='54' rx='6' ry='3' transform='rotate(-60 23 54)'/%3E%3Cellipse cx='12' cy='82' rx='6' ry='3' transform='rotate(-80 12 82)'/%3E%3C/g%3E%3C/svg%3E") 50% 50%/100% 100% no-repeat;
+ transition:transform 1s cubic-bezier(.2,.8,.2,1);
+ transform:rotate(calc(var(--turn)*-36deg));
+}
+.prsten{display:block;fill:#5c3d22;opacity:.55;font:700 8.5px/1 var(--ft);letter-spacing:2.4px}
+.dish{filter:drop-shadow(0 14px 12px #331e0c36)}
+#floats{display:none}
+
+#copy h2{font-size:clamp(24px,7.4vw,40px);color:#3b200c}
+#copy p{color:#4f3824}
+#stage .round{border-color:#5c3d2288;background:#f8efdecc;color:#24170c}
+#cats [aria-current=true]{background:#9e3318;color:#fff}
+
+#intro{background:radial-gradient(circle at 50% 36%,#f7edd9,#d8be92 74%);color:#24170c;border:6px solid #efe3cc;outline:2px solid #5c3d22;outline-offset:-12px}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2.5px dashed #5c3d22}
+.hello{background:linear-gradient(#efe3cc00,#efe3ccf2 38%,#efe3cc);color:#24170c}
+.hello h1{color:#9e3318;font-size:clamp(34px,10.5vw,76px)}.hello p{color:#4f3824}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){:root #stage{--lift:18px;--pod:18px;--puni:.84}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#copy{background:#f8efdeeb;padding:28px 32px 20px;border-radius:12px;border:1.5px solid #5c3d2266}}

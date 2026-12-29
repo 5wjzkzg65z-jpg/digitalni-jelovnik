@@ -1,0 +1,49 @@
+/* Uvala borova: hladovina jadranskih pinija iznad tirkizne uvale i mreža koja se njiše. */
+@import url(../fonts/courgette.css);
+@import url(../fonts/jost-500.css);
+:root:root{
+ --fd:"courgette",cursive;
+ --ft:"jost-500",system-ui,sans-serif;
+ --r1:22px;--r2:24px;--rc:22px;
+ --bg:#f3f9f7;--ink:#122e28;--soft:#496b63;--card:#ffffff;--line:#122e281a;--price:#1c6351;
+ font-synthesis:none;
+}
+#brand{font-size:24px}
+:root #stage{
+ color:#122e28;
+ background:linear-gradient(180deg,#b8ece6 0%,#dff7f2 46%,#f6efe0 100%);
+ border:1px solid #246e5b29;
+}
+/* Grane jadranskih borova (pinija) na vrhu koje se lagano pomiču */
+.a1{
+ left:0;right:0;top:0;height:110px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 110' preserveAspectRatio='none'%3E%3Cg fill='%231e5c49' opacity='.86'%3E%3Cpath d='M0 0h420v18C370 46 330 22 280 38S200 16 140 36 55 22 0 48z'/%3E%3C/g%3E%3Cg stroke='%2329755d' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M24 22l-14 34M34 20l2 38M44 20l18 32M132 18l-16 34M142 18l4 36M152 18l18 30M274 20l-14 34M284 20l3 38M294 20l18 32M382 16l-16 32M394 16l6 34'/%3E%3C/g%3E%3C/svg%3E") calc(var(--turn)*-28px) 0/420px 100% repeat-x;
+ transition:background-position 1s cubic-bezier(.25,.8,.25,1);
+}
+/* Tirkizni valovi uvale u sredini */
+.a2{
+ left:0;right:0;top:calc(var(--my) + var(--s)*.05);height:90px;
+ background:linear-gradient(180deg,#4bc4ba55,#249c9522,#0000);
+}
+/* Pleteni luk viseće ležaljke (hammock) ispod pića */
+.a3{
+ left:var(--mx);top:calc(var(--my) + var(--s)*.12);width:calc(var(--s)*1.45);height:calc(var(--s)*.72);
+ translate:-50% -20%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 120'%3E%3Cpath d='M8 14C68 98 192 98 252 14' fill='none' stroke='%23c49a6c' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M24 28C78 92 182 92 236 28' fill='none' stroke='%23d4b087' stroke-width='2' stroke-dasharray='6 6'/%3E%3C/svg%3E") 50% 50%/100% 100% no-repeat;
+ animation:njihanje 4.2s ease-in-out infinite alternate;
+}
+@keyframes njihanje{from{rotate:-2.5deg}to{rotate:2.5deg}}
+.dish{filter:drop-shadow(0 14px 12px #123d332b)}
+#floats{display:none}
+
+#copy{margin:0 12px 12px;padding:12px 16px;background:#ffffffd9;backdrop-filter:blur(6px);border-radius:20px;border:1px solid #246e5b24}
+#copy h2{font-size:clamp(26px,7.8vw,42px);color:#143d32}
+#copy p{color:#45665d;margin:4px auto 10px}
+#cats [aria-current=true]{background:#246e5b;color:#fff}
+
+#intro{background:linear-gradient(180deg,#1e5c49 0%,#8fe0d6 45%,#f6efe0 100%);color:#122e28}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(86vw,50svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#ffffffbf}
+.hello{background:linear-gradient(#ffffff00,#f3f9f7f2 38%);color:#122e28}
+.hello h1{color:#143d32;font-size:clamp(38px,11.5vw,80px)}.hello p{color:#45665d}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){:root #stage{--lift:26px;--pod:20px;--puni:.84}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#copy{margin:0;padding:28px 32px 20px;width:37%}}

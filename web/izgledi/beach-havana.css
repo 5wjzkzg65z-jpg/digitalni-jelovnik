@@ -1,0 +1,75 @@
+/* Havana Club: kolonijalna tirkizno-koraljna fasada s kapcima, sjenom palme i etiketom ruma. */
+@import url(../fonts/playball.css);
+@import url(../fonts/barlow-500.css);
+:root{
+ --fd:"playball",Georgia,serif;
+ --ft:"barlow-500",system-ui,sans-serif;
+ --r1:10px;--r2:18px;--rc:14px;
+ --bg:#0b2226;--ink:#f9efe0;--soft:#a8c7c4;--card:#123137;--line:#f9efe026;--price:#f2a855;
+ --zid:#13424a;--rebra:#0d2f36;--luk:#c9583e;
+}
+:root.day{
+ --bg:#f7efe1;--ink:#1d2b2e;--soft:#576c6e;--card:#ffffff;--line:#1d2b2e1f;--price:#b53121;
+ --zid:#7ecdc3;--rebra:#60b3a8;--luk:#e57b5c;
+}
+:is(h1,h2,h3,#brand){letter-spacing:0;line-height:1.08}
+#brand{font-size:27px}
+:root #stage{
+ color:#2b1710;
+ background:
+  repeating-linear-gradient(180deg,var(--zid) 0 14px,var(--rebra) 14px 18px);
+ border:3px solid var(--luk);
+}
+/* Kolonijalni polukružni vitraj/luk iznad pića */
+.a1{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.18);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;
+ background:
+  repeating-conic-gradient(from 0deg,#f7d38833 0 15deg,#0000 15deg 30deg),
+  radial-gradient(circle,#ffe8bd 0 58%,var(--luk) 59% 68%,#c7963b 69% 72%,#0000 73%);
+ box-shadow:0 12px 30px #0004;
+}
+/* Sjena palminog lista preko kapaka */
+.a2{
+ right:-6%;top:-4%;width:68%;height:62%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 240'%3E%3Cpath fill='%2305161a' opacity='.22' d='M300 0C210 24 126 74 52 152c32-16 68-24 102-22-42 26-76 58-98 92 38-20 76-30 114-28-28 20-50 36-64 46 46-14 88-18 124-12-18 10-30 12-30 12h100z'/%3E%3C/svg%3E") 100% 0/100% 100% no-repeat;
+ pointer-events:none;
+}
+.dish{filter:drop-shadow(0 14px 14px #0007)}
+#floats{display:none}
+
+/* Zlatno-krem etiketa kubanskog ruma (etiketa raspored) */
+#copy{
+ background:linear-gradient(180deg,#fdf6e4,#f4e4c1);
+ border:2px solid #b88732;
+ border-radius:14px;
+ outline:1px solid #c93b2b80;
+ outline-offset:-7px;
+ box-shadow:0 14px 32px #0007;
+ color:#2b1710;
+}
+#copy h2{color:#8c2116;font-size:clamp(28px,8.2vw,44px)}
+#copy p{color:#473124;margin:4px auto 10px}
+#stage .round{border-color:#b88732;color:#8c2116;background:#ffffff80}
+#cats button{font-size:16px}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+
+#intro{
+ background:repeating-linear-gradient(180deg,#13424a 0 16px,#0d2f36 16px 21px);
+ border:8px solid #c9583e;
+}
+#iArt::before{
+ content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;background:radial-gradient(circle,#ffe8bd 0 58%,#c9583e 59% 68%,#c7963b 69% 72%,#0000 73%);
+}
+.hello{
+ margin:0 16px 20px;width:auto;padding:30px 20px 24px;border-radius:16px;
+ background:linear-gradient(180deg,#fdf6e4,#f4e4c1);color:#2b1710;
+ border:2px solid #b88732;outline:1px solid #c93b2b80;outline-offset:-7px;
+}
+.hello h1{color:#8c2116;font-size:clamp(42px,12.5vw,86px)}
+.hello p{color:#473124}
+
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy{padding:36px 36px 24px}
+}

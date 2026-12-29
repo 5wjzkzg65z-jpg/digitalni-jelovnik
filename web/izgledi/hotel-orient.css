@@ -1,0 +1,514 @@
+@import url(../fonts/oranienbaum.css);
+@import url(../fonts/cormorant-garamond-500.css);
+
+/* Orient Express · Grand Orient Palace (hotel-orient)
+   1920s Wagon-Lits luxury dining carriage: Cuban mahogany marquetry, inlaid brass,
+   gliding moonlit Alpine window (var(--turn)), pleated amber table lamp & crisp white damask at var(--pult). */
+
+:root:root {
+  --fd:"oranienbaum", Georgia, serif;
+  --ft: "cormorant-garamond-500", Georgia, serif;
+  --bg: #120805;
+  --ink: #f6ecdc;
+  --soft: #cbb596;
+  --card: #1d0f0a;
+  --line: #d8a75638;
+  --price: #ecc273;
+  --r1: 4px;
+  --r2: 12px;
+  --rc: 4px;
+  font-synthesis: none;
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 0%, #2c140b88, transparent 70%),
+    repeating-linear-gradient(90deg, #160a06 0 42px, #120805 42px 84px);
+}
+
+:is(h1, h2, h3, #brand) {
+  letter-spacing: .015em;
+}
+
+/* ---------- Header & Categories ---------- */
+header {
+  border-bottom: 1px solid #d8a7562e;
+}
+
+#brand {
+  color: #f7e6c4;
+  text-shadow: 0 1px 10px #0009;
+}
+
+#tableTag {
+  color: #d9b679;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: 12.5px;
+}
+
+#lang {
+  background: linear-gradient(180deg, #27130c, #180b07);
+  border-color: #d8a75659;
+  color: #f6ecdc;
+  border-radius: 4px;
+}
+
+#cats {
+  background: linear-gradient(180deg, #140906f2, #120805e6);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #d8a75626;
+  padding-top: 6px;
+}
+
+#cats button {
+  font-family: var(--fd);
+  font-size: 16px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #cbb596;
+  border: 1px solid transparent;
+  padding: 8px 14px;
+}
+
+#cats [aria-current=true] {
+  background: linear-gradient(180deg, #33180e, #1f0d07);
+  color: #f7dfad;
+  border-color: #d6a35488;
+  box-shadow: inset 0 0 0 1px #ffd8911f, 0 4px 12px #0007;
+}
+
+/* ---------- Intro Splash ---------- */
+#intro {
+  background:
+    radial-gradient(circle at 50% 34%, #3d1c10 0%, #200d07 48%, #0c0503 100%);
+  color: #f6ecdc;
+}
+
+#intro::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid #d6a3547a;
+  outline: 1px solid #d6a35438;
+  outline-offset: -6px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#iArt::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: min(76vw, 44svh);
+  height: min(86vw, 50svh);
+  translate: -50% -50%;
+  border-radius: 48% 48% 8px 8px / 34% 34% 8px 8px;
+  background:
+    radial-gradient(circle at 70% 24%, #fff6dc 0 8px, #ffe6a838 9px 26px, transparent 46px),
+    radial-gradient(circle at 28% 22%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 48% 16%, #fff9 0 1.2px, transparent 2px),
+    linear-gradient(180deg, #071022 0%, #132747 56%, #243b5c 82%, #110806 82.5%);
+  border: 2px solid #d6a354b0;
+  box-shadow:
+    inset 0 0 0 5px #220e08,
+    inset 0 0 0 6px #d6a35459,
+    0 24px 60px #000c,
+    0 0 70px #ffaa3b26;
+  pointer-events: none;
+}
+
+#iArt > .cloche:not(.logo) {
+  animation: reveal 1.6s cubic-bezier(.2, .7, .2, 1) both;
+  transition: transform .9s cubic-bezier(.45, -.15, .3, 1), opacity .4s .4s;
+  transform-origin: 70% 30%;
+}
+
+#intro.gone {
+  transition: opacity .5s .75s, scale .5s .75s;
+}
+
+#intro.gone .cloche {
+  transform: translate(46%, -70%) scale(1.25) rotate(34deg);
+  opacity: 0;
+}
+
+.hello {
+  background: linear-gradient(transparent, #0e0604eb 40%, #0a0403 100%);
+}
+
+.hello h1 {
+  color: #f9e8c8;
+  text-shadow: 0 4px 24px #000c;
+}
+
+.hello p {
+  color: #dec7a4;
+  font-size: 20px;
+}
+
+.hello .main {
+  background: linear-gradient(180deg, #d8a652, #a67428);
+  color: #180b05;
+  border: 1px solid #f5d693;
+  box-shadow: 0 10px 28px #000a;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+/* ---------- Stage: 1920s Wagon-Lits Dining Carriage ---------- */
+:root #stage {
+  border: 1px solid #d6a35466;
+  box-shadow: 0 22px 52px #000b, inset 0 0 60px #090302b0;
+  color: #f6ecdc;
+  /* Rich Cuban mahogany woodgrain wall paneling */
+  background:
+    radial-gradient(ellipse 65% 48% at var(--mx) calc(var(--pult, 62%) * .55), #ffae4224, transparent 72%),
+    repeating-linear-gradient(90deg,
+      transparent 0 58px,
+      #0c040255 58px 60px,
+      #59291624 60px 61px,
+      transparent 61px 120px),
+    repeating-linear-gradient(92deg,
+      #2b1209 0 9px,
+      #220e07 9px 19px,
+      #35170c 19px 26px,
+      #1b0a05 26px 38px),
+    linear-gradient(180deg, #1a0a05, #2e140a 50%, #160904);
+}
+
+/* a1: Inlaid brass marquetry wall lines & Art Deco corner fans */
+#scene .a1 {
+  inset: 9px 9px calc(100% - var(--pult, 62%) + 6px) 9px;
+  border: 1px solid #d9a85766;
+  outline: 1px solid #d9a8572e;
+  outline-offset: -5px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='none' stroke='%23dfb060' stroke-width='1.1' opacity='.75' d='M1 26V1h25M1 17h10V1M1 9l16 16M9 1l16 16'/%3E%3C/svg%3E") 0 0 / 28px 28px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='none' stroke='%23dfb060' stroke-width='1.1' opacity='.75' d='M35 26V1H10M35 17H25V1M35 9L19 25M27 1L11 17'/%3E%3C/svg%3E") 100% 0 / 28px 28px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='none' stroke='%23dfb060' stroke-width='1.1' opacity='.65' d='M1 10v25h25M1 19h10v16'/%3E%3C/svg%3E") 0 100% / 26px 26px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='none' stroke='%23dfb060' stroke-width='1.1' opacity='.65' d='M35 10v25H10M35 19H25v16'/%3E%3C/svg%3E") 100% 100% / 26px 26px no-repeat;
+}
+
+/* a2: Arched Pullman carriage window with moonlit mountains & trees gliding past via var(--turn) */
+#scene .a2 {
+  left: var(--mx);
+  top: 16px;
+  width: min(82%, calc(var(--s) * 1.48));
+  height: calc(var(--pult, 62%) - 24px);
+  translate: -50% 0;
+  border-radius: 46% 46% 5px 5px / 28% 28% 5px 5px;
+  overflow: hidden;
+  background-image:
+    linear-gradient(125deg, #ffffff14 0%, transparent 26%, #ffb64d14 66%, transparent 94%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 120' preserveAspectRatio='none'%3E%3Cpath fill='%23060d18' d='M0 120V88l12-22 9 18 14-34 11 28 8-14 11 22 16-40 13 35 10-18 11 24 18-32 12 27 15-42 14 38 9-15 12 23 17-30 11 25 14-36 13 33 11-19 12 25 16-38 14 35 11-20 12 24 15-28 13 26 16-18v33z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 160' preserveAspectRatio='none'%3E%3Cpath fill='%2311223d' d='M0 160V98l48-42 38 26 62-56 54 48 44-32 58 46 66-58 58 48 46-30 46 50v62z'/%3E%3Cpath fill='%23cadbf0' opacity='.32' d='M148 26l16 14-18 8-14-4zM370 30l22 18-24 6-14-9zM48 56l14 10-16 5z'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 74% 24%, #fff8e2 0 9px, #ffe6aa3b 10px 26px, transparent 48px),
+    radial-gradient(circle at 22% 24%, #fffd 0 1.1px, transparent 2px),
+    radial-gradient(circle at 38% 15%, #fff9 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 55% 28%, #fffb 0 1px, transparent 2px),
+    radial-gradient(circle at 84% 38%, #fff8 0 1.1px, transparent 2px),
+    linear-gradient(180deg, #050b17 0%, #0d1d38 48%, #1b3254 78%, #284266 100%);
+  background-repeat: no-repeat, repeat-x, repeat-x, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 100% 100%, 330px 54%, 500px 76%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-position:
+    0 0,
+    calc(var(--turn, 0) * -55px) 100%,
+    calc(var(--turn, 0) * -24px) 100%,
+    0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  transition: background-position .95s cubic-bezier(.22, .75, .2, 1);
+}
+
+/* a3: Brass window frame, leaded Art Deco transom & burgundy velvet carriage drapes */
+#scene .a3 {
+  left: var(--mx);
+  top: 16px;
+  width: min(82%, calc(var(--s) * 1.48));
+  height: calc(var(--pult, 62%) - 24px);
+  translate: -50% 0;
+  border-radius: 46% 46% 5px 5px / 28% 28% 5px 5px;
+  border: 2px solid #d5a353;
+  box-shadow:
+    inset 0 0 0 4px #210d07,
+    inset 0 0 0 5px #dfb06285,
+    inset 0 12px 24px #0009,
+    0 10px 28px #000b;
+  background:
+    linear-gradient(180deg, transparent 25%, #240e07 25.4% 26.6%, #d8a75899 26.6% 27.3%, transparent 27.7%),
+    linear-gradient(90deg,
+      #340910f0 0%,
+      #59121cd9 5%,
+      #2b070ce6 8.5%,
+      transparent 13%,
+      transparent 87%,
+      #2b070ce6 91.5%,
+      #59121cd9 95%,
+      #340910f0 100%);
+}
+
+/* a4: Warm amber table-lamp glow bathing mahogany & window rim */
+#scene .a4 {
+  left: max(42px, calc(var(--mx) - var(--s) * .58));
+  top: calc(var(--pult, 62%) - var(--s) * .36);
+  width: calc(var(--s) * 1.25);
+  height: calc(var(--s) * 1.25);
+  translate: -50% -50%;
+  background: radial-gradient(circle, #ffb6494f 0%, #e07f1c24 44%, transparent 72%);
+  animation: lampGlow 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes lampGlow {
+  from { opacity: .82; scale: .97; }
+  to { opacity: 1; scale: 1.04; }
+}
+
+#stage.mijena #scene .a4 {
+  animation: lampPulse .65s ease-out;
+}
+
+@keyframes lampPulse {
+  0% { opacity: .65; }
+  40% { opacity: 1; filter: brightness(1.25); }
+  100% { opacity: .9; }
+}
+
+/* a5: Crisp white damask tablecloth surface at top: var(--pult) */
+#scene .a5 {
+  left: 0;
+  right: 0;
+  top: var(--pult, 62%);
+  bottom: 0;
+  background-color: #efe7d8;
+  background-image:
+    radial-gradient(ellipse 44% 18px at var(--mx) 12px, #24120636, transparent 78%),
+    radial-gradient(ellipse 55% 75% at max(48px, calc(var(--mx) - var(--s) * .52)) 8%, #ffe5b466, transparent 68%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23cbbba2' stroke-width='.7' opacity='.42'%3E%3Cpath d='M22 3l19 19-19 19L3 22z'/%3E%3Cpath d='M22 10l12 12-12 12-12-12z'/%3E%3Ccircle cx='22' cy='22' r='3.5'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='44' cy='0' r='4'/%3E%3Ccircle cx='0' cy='44' r='4'/%3E%3Ccircle cx='44' cy='44' r='4'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #faf6ee 0%, #f2eadc 22%, #e7dcc9 100%);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 100% 100%;
+  box-shadow:
+    0 -2px 0 #c9974699,
+    0 -10px 26px #000b,
+    inset 0 2px 0 #fff,
+    inset 0 7px 0 #f5efe3,
+    inset 0 8.5px 0 #c89a4c75,
+    inset 0 11.5px 0 #f5efe3,
+    inset 0 12.5px 0 #c89a4c45;
+}
+
+/* b1: Pleated warm-amber brass table lamp resting on the white damask cloth */
+#front .b1 {
+  left: max(30px, calc(var(--mx) - var(--s) * .64));
+  top: calc(var(--pult, 62%) + 9px);
+  width: clamp(44px, 11.5vw, 68px);
+  aspect-ratio: 10 / 16;
+  translate: -50% -100%;
+  filter: drop-shadow(0 6px 10px #1a0c0455) drop-shadow(0 -4px 18px #ffad3b59);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 128'%3E%3Cdefs%3E%3ClinearGradient id='sh' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe39e'/%3E%3Cstop offset='.55' stop-color='%23f3a944'/%3E%3Cstop offset='1' stop-color='%23c96e18'/%3E%3C/linearGradient%3E%3ClinearGradient id='br' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%237a5219'/%3E%3Cstop offset='.45' stop-color='%23f2cf83'/%3E%3Cstop offset='1' stop-color='%236e4814'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='40' cy='121' rx='22' ry='4.5' fill='%231c0e05' opacity='.28'/%3E%3Cpath fill='url(%23br)' d='M37 8h6l1 6h-8zM36 56h8v46h-8zM28 102h24l4 8H24zM20 110h40l3 9H17z'/%3E%3Cellipse cx='40' cy='73' rx='7.5' ry='6' fill='url(%23br)'/%3E%3Cpath fill='url(%23sh)' stroke='%23995212' stroke-width='1' d='M23 14h34l15 40H8z'/%3E%3Cg stroke='%23b56115' stroke-width='.9' opacity='.58'%3E%3Cpath d='M27 14L16 54M32 14L24 54M36 14L32 54M40 14v40M44 14l4 40M48 14l8 40M53 14l11 40'/%3E%3C/g%3E%3Cpath fill='%23d99b3c' d='M7 53h66v3.5H7z'/%3E%3Cpath fill='%23ffe9b3' opacity='.65' d='M10 56.5h60v2.5H10z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- Engraved Wagon-Lit Compartment Number Plaque ---------- */
+#note .rbr {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 3px 11px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #2b140b, #170a05);
+  border: 1px solid #d9a85799;
+  box-shadow: 0 4px 12px #0008, inset 0 0 0 1px #ffdca01f;
+  font: 400 13px/1.2 var(--fd);
+  letter-spacing: .08em;
+  color: #f3d69b;
+}
+
+#note .rbr i {
+  font-style: normal;
+  opacity: .72;
+  font-size: 11.5px;
+}
+
+/* ---------- Copy & Controls ---------- */
+#copy h2 {
+  letter-spacing: .01em;
+}
+
+#copy p {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.badge {
+  background: #2b140c;
+  color: #f5dba4;
+  border: 1px solid #d6a35480;
+  border-radius: 3px;
+  letter-spacing: .04em;
+  font-size: 12.5px;
+}
+
+.badge.deal {
+  background: linear-gradient(135deg, #e5b764, #b8842d);
+  color: #1a0b04;
+  border-color: #fae0a8;
+}
+
+/* Mobile: #copy sits directly upon the crisp white damask tablecloth (top: var(--pult) to bottom: 0) */
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1) {
+  #copy {
+    color: #1e0f08;
+    padding: 8px 18px 14px;
+  }
+  #copy h2 {
+    color: #1a0b05;
+    text-shadow: 0 1px 0 #ffffffb3;
+  }
+  #copy p {
+    color: #4a2f1d;
+    margin: 5px auto 10px;
+  }
+  #stage .round {
+    color: #241108;
+    border-color: #8c623080;
+    background: #ffffff99;
+    box-shadow: 0 2px 6px #24110814;
+  }
+  .acts .main {
+    background: linear-gradient(180deg, #2d130a, #1a0904);
+    color: #f6ddb0;
+    border: 1px solid #c99646;
+    box-shadow: 0 6px 16px #210d0538;
+  }
+  .mini button {
+    color: #4d2f1a;
+    text-decoration-color: #9e713980;
+  }
+}
+
+/* Desktop: #copy sits on the left in an inlaid mahogany & brass Wagon-Lits menu folio */
+@media (min-width:900px) and (min-aspect-ratio:1/1) {
+  #scene .a2,
+  #scene .a3 {
+    width: min(44%, calc(var(--s) * 1.38));
+    top: 20px;
+    height: calc(var(--pult, 78%) - 28px);
+  }
+  #front .b1 {
+    left: calc(var(--mx) - var(--s) * .62);
+    width: clamp(54px, 4.6vw, 76px);
+  }
+  #note .rbr {
+    left: auto;
+    right: 24px;
+    top: 20px;
+    font-size: 14px;
+    padding: 4px 14px;
+  }
+  #copy {
+    background:
+      linear-gradient(160deg, #23100af2 0%, #140805f7 100%);
+    border: 1px solid #d8a75685;
+    outline: 1px solid #d8a75636;
+    outline-offset: -6px;
+    border-radius: 8px;
+    padding: 26px 30px 22px;
+    box-shadow: 0 24px 54px #000c;
+    color: #f6ecdc;
+  }
+  #copy h2 {
+    color: #f9ead0;
+    font-size: clamp(38px, 4.3vw, 66px);
+  }
+  #copy p {
+    color: #d9c3a3;
+    font-size: 19px;
+    margin: 12px 0 20px;
+  }
+  #stage .round {
+    color: #f3d79e;
+    border-color: #d8a75675;
+    background: #2b140c99;
+  }
+  .acts .main {
+    background: linear-gradient(180deg, #daa855, #a67427);
+    color: #1a0b05;
+    border: 1px solid #f5d896;
+    box-shadow: 0 8px 22px #0008;
+  }
+  .mini button {
+    color: #dec49c;
+  }
+}
+
+/* ---------- Below-Stage List, Dock & Sheets ---------- */
+#q {
+  background: #1b0e09;
+  border-color: #d8a75645;
+  color: #f6ecdc;
+  border-radius: 6px;
+}
+
+.chip {
+  background: #1b0e09;
+  border-color: #d8a7563b;
+  color: #decab0;
+}
+
+.chip[aria-pressed=true] {
+  background: linear-gradient(180deg, #d8a652, #a8762a);
+  color: #190a04;
+  border-color: #f3d48e;
+}
+
+#rows h3 {
+  color: #f3d79e;
+  border-bottom: 1px solid #d8a75633;
+  padding-bottom: 6px;
+  letter-spacing: .03em;
+}
+
+.row {
+  border-bottom-color: #d8a75624;
+}
+
+.row strong {
+  font-family: var(--fd);
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: .015em;
+  color: #f8eedf;
+}
+
+#dock {
+  background: linear-gradient(180deg, #1b0d08f5, #110704fa);
+  border-top: 1px solid #d8a7564d;
+}
+
+#dock .cart {
+  background: linear-gradient(180deg, #daa855, #a67427);
+  color: #1a0b05;
+  border: 1px solid #f4d692;
+}
+
+dialog {
+  background: #1a0d09;
+  border: 1px solid #d8a75655;
+}
+
+.top,
+.bar {
+  background: #1a0d09;
+}
+
+.bar .main,
+dialog .main {
+  background: linear-gradient(180deg, #daa855, #a67427);
+  color: #1a0b05;
+}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){#copy{padding-top:24px}}

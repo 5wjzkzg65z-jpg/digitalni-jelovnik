@@ -1,0 +1,51 @@
+/* Pun Mjesec: veliki zlatno-srebrni Mjesec nisko nad tamnim morem i blistavi mjesečev put na vodi. */
+@import url(../fonts/limelight.css);
+@import url(../fonts/inter-tight-500.css);
+:root:root{
+ --fd:"limelight",Georgia,serif;
+ --ft:"inter-tight-500",system-ui,sans-serif;
+ --r1:20px;--r2:24px;--rc:20px;
+ --bg:#060b17;--ink:#f7f2e6;--soft:#a7b4cc;--card:#0e172b;--line:#f7f2e622;--price:#f2be66;
+ font-synthesis:none;
+}
+#brand{font-size:21px}
+:root #stage{
+ color:#f7f2e6;
+ background:linear-gradient(180deg,#050914 0%,#0d1b38 54%,#071124 54.5%,#040812 100%);
+ border:1px solid #f2be6633;
+}
+/* Ogromni pun Mjesec iza jela/čaše */
+.a1{
+ left:var(--mx);top:calc(var(--my) - var(--s)*.06);width:calc(var(--s)*1.16);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;
+ background:
+  radial-gradient(circle at 36% 32%,#fffdf5 0 36%,#fae2a8 68%,#e0ac53 100%);
+ box-shadow:0 0 60px #f2be6666,0 0 120px #f2be6629;
+}
+/* Blistavi srebrno-zlatni trag mjesečine na morskim valovima */
+.a2{
+ left:var(--mx);top:55%;width:calc(var(--s)*1.25);bottom:0;translate:-50% 0;
+ background:repeating-linear-gradient(180deg,#fae2a899 0 3px,#0000 3px 12px);
+ clip-path:polygon(34% 0,66% 0,96% 100%,4% 100%);
+ opacity:.55;
+}
+.dish{filter:drop-shadow(0 16px 18px #000d)}
+#floats{display:none}
+.mijena .a1{animation:mjesecSjaj .8s ease-out}
+@keyframes mjesecSjaj{from{box-shadow:0 0 90px #ffe6a3aa,0 0 150px #f2be6655}}
+
+#copy h2{font-size:clamp(25px,7.5vw,42px);color:#fff6df}
+#copy p{color:#c4cee0}
+#stage .main{color:#171005}
+#stage .round{border-color:#f2be6666;background:#060b1799}
+#cats [aria-current=true]{background:#d48c2e;color:#171005}
+
+#intro{background:linear-gradient(180deg,#050914 0%,#0f2042 56%,#050b18 100%)}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fffdf5,#f5d284 72%);box-shadow:0 0 70px #f2be6677}
+.hello{background:linear-gradient(#0000,#050914eb 42%)}
+.hello h1{color:#fff6df;font-size:clamp(36px,11vw,80px)}.hello p{color:#f2be66}.hello .main{color:#171005}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){:root #stage{--lift:18px;--pod:18px;--puni:.84}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#copy{background:#081021d9;padding:28px 32px 20px;border-radius:20px;border:1px solid #f2be663b}}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){#copy{background:linear-gradient(#060b1700,#060b17e6 20%)}}

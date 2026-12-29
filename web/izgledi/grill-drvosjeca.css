@@ -1,0 +1,282 @@
+@import url(../fonts/bricolage-grotesque-800.css);
+@import url(../fonts/inter-tight-500.css);
+
+/* Planinska koliba (Koliba Hrast) — dual night/day, lay:'kolo' */
+:root{
+ --fd:"bricolage-grotesque-800",Georgia,serif;
+ --ft:"inter-tight-500",system-ui,sans-serif;
+ --r1:12px;
+ --r2:22px;
+ --rc:10px;
+ --bg:#110d0a;
+ --ink:#f6eee2;
+ --soft:#cbbba7;
+ --card:#1d1611;
+ --line:#f5dec024;
+ --price:#ffa057;
+ color-scheme:dark;
+ font-synthesis:none;
+ --oak:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cdefs%3E%3CradialGradient id='wd' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='0' stop-color='%23c88848'/%3E%3Cstop offset='.38' stop-color='%23b57438'/%3E%3Cstop offset='.72' stop-color='%239c5f28'/%3E%3Cstop offset='.88' stop-color='%23d8a366'/%3E%3Cstop offset='.93' stop-color='%234a2b15'/%3E%3Cstop offset='1' stop-color='%232e190b'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='110' cy='110' r='104' fill='url(%23wd)' stroke='%23231207' stroke-width='3' stroke-dasharray='14 3 9 3'/%3E%3Cg fill='none' stroke='%236e3d19' stroke-opacity='.55'%3E%3Ccircle cx='110' cy='110' r='92' stroke-width='2.2'/%3E%3Ccircle cx='110' cy='110' r='81' stroke-width='1.5' stroke-dasharray='26 5'/%3E%3Ccircle cx='110' cy='110' r='70' stroke-width='2'/%3E%3Ccircle cx='110' cy='110' r='58' stroke-width='1.4'/%3E%3Ccircle cx='110' cy='110' r='46' stroke-width='1.8' stroke-dasharray='18 4'/%3E%3Ccircle cx='110' cy='110' r='34' stroke-width='1.5'/%3E%3Ccircle cx='110' cy='110' r='22' stroke-width='1.8'/%3E%3Ccircle cx='110' cy='110' r='10' stroke-width='2'/%3E%3C/g%3E%3Cg fill='%23331b0b' opacity='.65'%3E%3Cpolygon points='110,14 113,56 110,72 107,56'/%3E%3Cpolygon points='194,142 156,125 144,121 159,131'/%3E%3Cpolygon points='32,148 68,128 80,122 64,134'/%3E%3C/g%3E%3C/svg%3E");
+ --pinesNight:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 180' preserveAspectRatio='none'%3E%3Cpath fill='%2315241d' d='M0 180V98l38-34 34 28 48-48 44 40 52-52 46 44 58-50 48 45 54-46 46 39 52-44 42 38 38-26v148z'/%3E%3Cpath fill='%230b1410' d='M0 180v-58l14-26 13 24 16-34 15 30 18-40 16 34 14-24 15 28 19-42 17 36 16-30 15 29 20-44 18 38 15-26 14 26 19-38 17 34 16-28 15 27 21-44 18 37 15-27 15 28 19-40 17 35 16-30 15 28 20-42 18 36 16-29 15 27 18-35 15 31 15-24v85z'/%3E%3C/svg%3E");
+ --pinesDay:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 180' preserveAspectRatio='none'%3E%3Cpath fill='%239ab0a1' d='M0 180V98l38-34 34 28 48-48 44 40 52-52 46 44 58-50 48 45 54-46 46 39 52-44 42 38 38-26v148z'/%3E%3Cpath fill='%235d7a68' d='M0 180v-58l14-26 13 24 16-34 15 30 18-40 16 34 14-24 15 28 19-42 17 36 16-30 15 29 20-44 18 38 15-26 14 26 19-38 17 34 16-28 15 27 21-44 18 37 15-27 15 28 19-40 17 35 16-30 15 28 20-42 18 36 16-29 15 27 18-35 15 31 15-24v85z'/%3E%3C/svg%3E");
+ --plaid:
+  repeating-linear-gradient(90deg,#b0231c99 0 14px,#120d0b99 14px 28px),
+  repeating-linear-gradient(0deg,#b0231c99 0 14px,#120d0b99 14px 28px),
+  #7a1712;
+}
+:root.day{
+ --bg:#f2e7d5;
+ --ink:#1f150e;
+ --soft:#5d4837;
+ --card:#fff9ef;
+ --line:#2c1b0e24;
+ --price:#9e1e17;
+ color-scheme:light;
+}
+
+header{border-bottom:1px solid var(--line)}
+#brand{letter-spacing:-.01em;color:var(--ink)}
+#cats{border-bottom:1px solid var(--line)}
+#cats button{font-weight:700;font-size:15px}
+#cats [aria-current=true]{
+ background:#b0231c;
+ color:#fff8f0;
+ box-shadow:0 3px 10px #b0231c44;
+}
+
+/* Pozornica: planinska noć uz ognjište kolibe ili svježe planinsko jutro */
+#stage{
+ --lift:22px;
+ border:1px solid #d89b5e36;
+ box-shadow:0 18px 42px #000a;
+ color:#f6eee2;
+ background:
+  radial-gradient(circle at var(--mx) var(--my),#d9722436 0%,#52230a22 44%,#0000 70%),
+  linear-gradient(180deg,#101916 0%,#1a221d 42%,#17110c 72%,#100b08 100%);
+}
+.day #stage{
+ border-color:#7a4e2838;
+ box-shadow:0 14px 32px #36200d21;
+ color:#1f150e;
+ background:
+  radial-gradient(circle at var(--mx) var(--my),#fffaf0 0%,#f2dfc2 46%,#0000 72%),
+  linear-gradient(180deg,#d8e4dc 0%,#e7e3d4 44%,#e5d2b5 100%);
+}
+
+/* Silueta planinskog grebena i borove šume u pozadini (a1) */
+#scene .a1{
+ left:0;
+ right:0;
+ top:14px;
+ height:56%;
+ background:var(--pinesNight) 50% 100%/100% 100% no-repeat;
+ -webkit-mask:linear-gradient(#000 76%,#0000);
+ mask:linear-gradient(#000 76%,#0000);
+ opacity:.9;
+}
+.day #scene .a1{
+ background-image:var(--pinesDay);
+ opacity:.72;
+}
+
+/* Godovi rezanog hrastovog debla koji se okreću ispod tanjura (a2) */
+#scene .a2{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.36);
+ height:calc(var(--s)*1.36);
+ translate:-50% -50%;
+ background:var(--oak) 50% 50%/contain no-repeat;
+ rotate:calc(var(--turn,0)*-40deg);
+ transition:rotate .78s cubic-bezier(.2,.8,.2,1);
+ filter:drop-shadow(0 18px 26px #000b);
+}
+.day #scene .a2{
+ filter:drop-shadow(0 14px 20px #3d210b3d);
+}
+
+/* Karirani crveno-crni drvosječa rub (buffalo plaid: a3 gore, a4 dolje) */
+#scene .a3,#scene .a4{
+ left:0;
+ right:0;
+ height:14px;
+ background:var(--plaid);
+}
+#scene .a3{
+ top:0;
+ border-bottom:2px solid #cfa06b88;
+ box-shadow:0 3px 10px #0007;
+}
+#scene .a4{
+ bottom:0;
+ height:10px;
+ border-top:1.5px solid #cfa06b66;
+}
+.day #scene .a3{border-bottom-color:#5e391980;box-shadow:0 2px 6px #361c0824}
+.day #scene .a4{border-top-color:#5e391966}
+
+/* Pirografski kružni natpis lokala uz koru hrasta */
+.prsten{
+ display:block;
+ width:calc(var(--s)*1.48);
+ height:calc(var(--s)*1.48);
+ fill:#e8be86;
+ opacity:.58;
+ font:500 8.6px/1 var(--ft);
+ letter-spacing:2.4px;
+ rotate:calc(var(--turn,0)*-40deg);
+ transition:rotate .78s cubic-bezier(.2,.8,.2,1);
+}
+.day .prsten{fill:#4e2c12;opacity:.62}
+
+/* Drvena oznaka rednog broja */
+.rbr{
+ display:block;
+ position:absolute;
+ top:24px;
+ left:16px;
+ padding:4px 10px;
+ border-radius:8px;
+ background:#23170fd9;
+ border:1px solid #d89b5e55;
+ font:400 16px/1 var(--fd);
+ color:#f4cfa0;
+}
+.rbr i{font-style:normal;opacity:.65;font-size:.82em;margin-left:2px}
+.day .rbr{
+ background:#fff9efe6;
+ border-color:#6e431f44;
+ color:#7c2419;
+}
+
+/* Tipografija i kontrole */
+#copy h2{
+ letter-spacing:-.015em;
+ color:#fbf3e6;
+ text-shadow:0 2px 14px #000c;
+}
+.day #copy h2{
+ color:#1f150e;
+ text-shadow:0 1px 0 #fff9;
+}
+#copy p{
+ color:#e4d5c1;
+}
+.day #copy p{color:#493627}
+
+.badge{
+ background:#2c1d14;
+ color:#ffd7a3;
+ border:1px solid #d89b5e66;
+}
+.day .badge{
+ background:#efe0c8;
+ color:#4a2610;
+ border-color:#8a562955;
+}
+.badge.deal{
+ background:#e59a3c;
+ color:#1c1006;
+}
+.acts .main{
+ background:linear-gradient(180deg,#c42a22,#921a14);
+ color:#fff8f2;
+ border:1px solid #ff9e8a4d;
+ box-shadow:0 5px 16px #0007;
+}
+.day .acts .main{box-shadow:0 5px 14px #921a1438}
+#stage .round{
+ border-color:#e8c49677;
+ background:#1a120caa;
+ color:#f6eee2;
+}
+.day #stage .round{
+ border-color:#5e3c1e55;
+ background:#fff9efcc;
+ color:#1f150e;
+}
+.mini button{color:#f5bd7a}
+.day .mini button{color:#9e1e17}
+
+/* Popis i donja navigacija */
+#rows h3{
+ color:var(--ink);
+ border-left:4px solid #b0231c;
+ padding-left:10px;
+}
+#dock{border-top:2px solid #b0231c44}
+
+/* Uvodni zaslon (#intro) */
+#intro{
+ background:
+  radial-gradient(circle at 50% 36%,#8f3a1466 0%,#18241d66 48%,#0d0a08 84%),
+  #0d0a08;
+ color:#fbf3e6;
+}
+#intro::before{
+ content:"";
+ position:absolute;
+ inset:0 0 auto;
+ height:18px;
+ background:var(--plaid);
+ border-bottom:2px solid #cfa06b88;
+ z-index:2;
+}
+#iArt::before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:36%;
+ width:min(88vw,52svh);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ background:var(--oak) 50% 50%/contain no-repeat;
+ animation:spin 105s linear infinite;
+ filter:drop-shadow(0 24px 38px #000d);
+}
+.hello{
+ background:linear-gradient(#0000,#0d0a08f2 42%);
+}
+.hello h1{
+ color:#fff6e9;
+ letter-spacing:-.015em;
+ text-shadow:0 4px 20px #000d;
+}
+.hello p{color:#e5d0b5}
+.hello .main{
+ background:linear-gradient(180deg,#c42a22,#921a14);
+ color:#fff8f2;
+ border:1.5px solid #f0b98266;
+ box-shadow:0 8px 24px #000b;
+}
+
+/* Mobitel: malo mjesta iznad donje karirane trake */
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ #copy{padding-bottom:22px}
+}
+
+/* Računalo: drvena kartica opisa lijevo, hrastov panj i jelo desno */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #stage{--mx:70%;--my:51%}
+ [data-lay=kolo] .dish[data-p="-1"]{opacity:.32}
+ #copy{
+  left:4.5%;
+  width:38%;
+  max-width:465px;
+  padding:28px 30px 24px;
+  background:linear-gradient(168deg,#1f1712eb,#140e0af0);
+  border:1px solid #d89b5e4d;
+  border-top:4px solid #b0231c;
+  border-radius:16px;
+  box-shadow:0 18px 40px #000b;
+ }
+ .day #copy{
+  background:linear-gradient(168deg,#fffaf1f2,#f6e8d2f5);
+  border-color:#7a4e283d;
+  border-top-color:#b0231c;
+  box-shadow:0 14px 32px #3b210b24;
+ }
+ #copy h2{font-size:clamp(36px,4.2vw,64px)}
+ #copy p{font-size:18px;margin:12px 0 20px}
+ .rbr{left:auto;right:20px;top:26px}
+}

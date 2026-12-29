@@ -1,0 +1,47 @@
+/* Provansa: francuska slastičarnica s vijencem lavande, nježnom čipkom i romantičnom karticom. */
+@import url(../fonts/kaushan-script.css);
+@import url(../fonts/cormorant-garamond-500.css);
+:root:root{
+ --fd:"kaushan-script",cursive;
+ --ft:"cormorant-garamond-500",Georgia,serif;
+ --r1:20px;--r2:22px;--rc:20px;
+ --bg:#faf7fc;--ink:#291c36;--soft:#685778;--card:#ffffff;--line:#291c361a;--price:#75489e;
+ font-synthesis:none;
+}
+body{font-size:17.5px}
+#brand{font-size:25px}
+:root #stage{
+ color:#291c36;
+ background:
+  radial-gradient(circle,#75489e14 1.5px,#0000 1.5px) 0 0/22px 22px,
+  linear-gradient(180deg,#f3ebf9,#fcf9fe);
+ border:1.5px solid #c6b0de;
+}
+/* Porculanski tanjur s vijencem provansalske lavande */
+.a1{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.2);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='90' fill='%23ffffff' stroke='%23cbb6e3' stroke-width='1.5'/%3E%3Ccircle cx='100' cy='100' r='78' fill='none' stroke='%238558ad' stroke-width='1.2' stroke-dasharray='2 5'/%3E%3Cg fill='%237c4ead'%3E%3Cellipse cx='100' cy='14' rx='5' ry='3'/%3E%3Cellipse cx='144' cy='26' rx='5' ry='3' transform='rotate(30 144 26)'/%3E%3Cellipse cx='174' cy='56' rx='5' ry='3' transform='rotate(60 174 56)'/%3E%3Cellipse cx='186' cy='100' rx='3' ry='5'/%3E%3Cellipse cx='174' cy='144' rx='5' ry='3' transform='rotate(-60 174 144)'/%3E%3Cellipse cx='144' cy='174' rx='5' ry='3' transform='rotate(-30 144 174)'/%3E%3Cellipse cx='100' cy='186' rx='5' ry='3'/%3E%3Cellipse cx='56' cy='174' rx='5' ry='3' transform='rotate(30 56 174)'/%3E%3Cellipse cx='26' cy='144' rx='5' ry='3' transform='rotate(60 26 144)'/%3E%3Cellipse cx='14' cy='100' rx='3' ry='5'/%3E%3Cellipse cx='26' cy='56' rx='5' ry='3' transform='rotate(-60 26 56)'/%3E%3Cellipse cx='56' cy='26' rx='5' ry='3' transform='rotate(-30 56 26)'/%3E%3C/g%3E%3C/svg%3E") 50% 50%/100% 100% no-repeat;
+ box-shadow:0 10px 26px #59338017;
+}
+.dish{filter:drop-shadow(0 12px 12px #361d4d26)}
+#floats{display:none}
+
+/* Romantična kartica s dvostrukim ljubičastim rubom (etiketa) */
+#copy{
+ background:#ffffff;
+ border:1.5px solid #bfa4db;border-radius:16px;
+ outline:1px dashed #936eb880;outline-offset:-6px;
+ box-shadow:0 12px 28px #4a296e17;
+ color:#291c36;
+}
+#copy h2{color:#5e3387;font-size:clamp(26px,8vw,42px)}
+#copy p{color:#564566;font-size:18px;margin:4px auto 10px}
+#stage .round{border-color:#bfa4db;background:#faf7fc;color:#5e3387}
+#cats [aria-current=true]{background:#75489e;color:#fff}
+
+#intro{background:linear-gradient(180deg,#eadcf7,#faf7fc);color:#291c36}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#fff;border:2px dashed #9b75c2}
+.hello{margin:0 16px 20px;width:auto;padding:28px 20px 24px;border-radius:18px;background:#fff;border:1.5px solid #bfa4db;color:#291c36}
+.hello h1{color:#5e3387;font-size:clamp(38px,11.5vw,82px)}.hello p{color:#564566}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#copy{padding:36px 36px 24px}}

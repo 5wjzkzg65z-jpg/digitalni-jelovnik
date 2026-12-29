@@ -1,0 +1,279 @@
+@import url(../fonts/bevan.css);
+@import url(../fonts/spectral-500.css);
+
+/* Argentinski asado (Asado Pampas) — dual night/day, lay:'etiketa' */
+:root{
+ --fd:"bevan",Georgia,serif;
+ --ft:"spectral-500",Georgia,serif;
+ --r1:8px;
+ --r2:18px;
+ --rc:6px;
+ --bg:#130b08;
+ --ink:#f7eedc;
+ --soft:#cfb99a;
+ --card:#22130d;
+ --line:#f3d2992e;
+ --price:#f5b74e;
+ color-scheme:dark;
+ font-synthesis:none;
+ --pampa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Crect width='64' height='32' fill='%23184370'/%3E%3Crect width='64' height='3' fill='%239e2a1c'/%3E%3Crect y='29' width='64' height='3' fill='%239e2a1c'/%3E%3Crect y='3' width='64' height='1.6' fill='%23dfa043'/%3E%3Crect y='27.4' width='64' height='1.6' fill='%23dfa043'/%3E%3Cpath fill='%23f6ead4' d='M29 6h6v3h4v3h4v2h4v4h-4v2h-4v3h-4v3h-6v-3h-4v-3h-4v-2h-4v-4h4v-2h4v-3h4z'/%3E%3Cpath fill='%23dfa043' d='M30 10h4v3h4v6h-4v3h-4v-3h-4v-6h4z'/%3E%3Crect x='30' y='14' width='4' height='4' fill='%239e2a1c'/%3E%3Cpath fill='%23dfa043' d='M0 5h5v3h4v3H0zM64 5h-5v3h-4v3h9zM0 27h5v-3h4v-3H0zM64 27h-5v-3h-4v-3h9z'/%3E%3Cpath fill='%23f6ead4' d='M0 14h4v4H0zM60 14h4v4h-4z'/%3E%3C/svg%3E");
+ --sol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23dfa043' stroke-opacity='.55'%3E%3Ccircle cx='100' cy='100' r='95' stroke-width='1.5' stroke-dasharray='4 4'/%3E%3Ccircle cx='100' cy='100' r='89' stroke-width='1.2'/%3E%3Ccircle cx='100' cy='100' r='50' stroke-width='1.8'/%3E%3Ccircle cx='100' cy='100' r='44' stroke-width='1' stroke-dasharray='3 3'/%3E%3C/g%3E%3Cg fill='%23dfa043' fill-opacity='.34'%3E%3Cpolygon points='100,14 105,52 118,18 114,55 135,25 123,60 150,36 131,67 164,50 138,76 174,66 143,86 181,83 146,96 186,100 146,104 181,117 143,114 174,134 138,124 164,150 131,133 150,164 123,140 135,175 114,145 118,182 105,148 100,186 95,148 82,182 86,145 65,175 77,140 50,164 69,133 36,150 62,124 26,134 57,114 19,117 54,104 14,100 54,96 19,83 57,86 26,66 62,76 36,50 69,67 50,36 77,60 65,25 86,55 82,18 95,52'/%3E%3C/g%3E%3Ccircle cx='100' cy='100' r='40' fill='%239e2a1c' fill-opacity='.22' stroke='%23f6ead4' stroke-opacity='.3' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+:root.day{
+ --bg:#efe1c7;
+ --ink:#22120a;
+ --soft:#5f4330;
+ --card:#fbf3e2;
+ --line:#3b1f1029;
+ --price:#9e2a1c;
+ color-scheme:light;
+}
+
+/* Okvir stranice i kartice */
+header{border-bottom:1px solid var(--line)}
+#brand{letter-spacing:.01em;color:var(--ink)}
+#cats{border-bottom:1px solid var(--line)}
+#cats button{text-transform:uppercase;letter-spacing:.05em;font-size:14px;border:1px solid transparent}
+#cats [aria-current=true]{background:#9e2a1c;color:#f9efe0;border-color:#dfa04388;box-shadow:0 3px 10px #0004}
+:root.day #cats [aria-current=true]{background:#184370;color:#fbf3e2;border-color:#9e2a1c80}
+
+/* Pozornica: quebracho žar noću, osunčana pampa danju */
+#stage{
+ border:1px solid #dfa04340;
+ box-shadow:0 18px 42px #0009;
+ background:
+  radial-gradient(circle at var(--mx) var(--my),#9e2a1c52 0%,#46190f38 36%,#0000 66%),
+  radial-gradient(ellipse at 50% 18%,#243c5845,#0000 56%),
+  linear-gradient(180deg,#18100d 0%,#21130d 48%,#130a07 100%);
+ color:#f7eedc;
+}
+.day #stage{
+ border-color:#8a512945;
+ box-shadow:0 14px 32px #3b1e0c24;
+ background:
+  radial-gradient(circle at var(--mx) var(--my),#fff9ec 0%,#f4dfba 40%,#0000 70%),
+  linear-gradient(180deg,#efe0c2 0%,#e5cea5 55%,#d9bc8c 100%);
+ color:#22120a;
+}
+
+/* Guarda pampa tkane trake (a1 gore, a2 dolje) */
+#scene .a1,#scene .a2{
+ left:0;
+ right:0;
+ height:28px;
+ background:var(--pampa) 50% 0/56px 28px repeat-x;
+ box-shadow:0 4px 12px #0006;
+}
+#scene .a1{top:0}
+#scene .a2{bottom:0;box-shadow:0 -4px 12px #0005}
+.day #scene .a1,.day #scene .a2{box-shadow:0 2px 8px #3d1f0d26}
+
+/* Sunce svibnja (Sol de Mayo) medaljon iza tanjura (a3) i žar (a4) */
+#scene .a3{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.44);
+ height:calc(var(--s)*1.44);
+ translate:-50% -50%;
+ background:var(--sol) 50% 50%/contain no-repeat;
+ rotate:calc(var(--turn,0)*22.5deg);
+ transition:rotate .85s cubic-bezier(.2,.8,.2,1);
+}
+.day #scene .a3{
+ filter:sepia(.25) contrast(1.2) brightness(.76);
+ opacity:.85;
+}
+#scene .a4{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.16);
+ height:calc(var(--s)*1.16);
+ translate:-50% -50%;
+ border-radius:50%;
+ background:radial-gradient(circle,#dfa04340 0%,#9e2a1c30 48%,#0000 72%);
+}
+.mijena #scene .a4{animation:gauchoGlow .9s ease-out}
+@keyframes gauchoGlow{
+ 0%{scale:.86;opacity:.4}
+ 45%{scale:1.08;opacity:1}
+ 100%{scale:1;opacity:1}
+}
+
+/* Kružni natpis lokala oko medaljona */
+.prsten{
+ display:block;
+ width:calc(var(--s)*1.54);
+ height:calc(var(--s)*1.54);
+ fill:#dfa043;
+ opacity:.62;
+ font:500 8.5px/1 var(--ft);
+ letter-spacing:2.4px;
+ rotate:calc(var(--turn,0)*-12deg);
+ transition:rotate .9s cubic-bezier(.2,.8,.2,1);
+}
+.day .prsten{fill:#7a3319;opacity:.58}
+
+/* Redni broj u gornjem kutu ispod guarda-pampa trake */
+.rbr{
+ display:block;
+ position:absolute;
+ top:38px;
+ left:18px;
+ font:400 18px/1 var(--fd);
+ color:#dfa043;
+ letter-spacing:.04em;
+ text-shadow:0 2px 6px #0008;
+}
+.rbr i{font-style:normal;opacity:.65;font-size:.78em;margin-left:2px}
+.day .rbr{color:#9e2a1c;text-shadow:none}
+
+/* Kožna / pergamentna kartica s prošivenim rubom i zakovicama (etiketa) */
+#copy{
+ background:
+  radial-gradient(circle at 14px 14px,#dfa043 0 2.5px,#6a3c11 3px,#0000 4px),
+  radial-gradient(circle at calc(100% - 14px) 14px,#dfa043 0 2.5px,#6a3c11 3px,#0000 4px),
+  radial-gradient(circle at 14px calc(100% - 14px),#dfa043 0 2.5px,#6a3c11 3px,#0000 4px),
+  radial-gradient(circle at calc(100% - 14px) calc(100% - 14px),#dfa043 0 2.5px,#6a3c11 3px,#0000 4px),
+  linear-gradient(168deg,#2c170f 0%,#1f100b 60%,#170b07 100%);
+ border:1.5px solid #dfa04366;
+ border-top:3px solid #dfa043aa;
+ border-radius:16px;
+ box-shadow:0 14px 32px #000a,inset 0 1px 0 #ffffff1c;
+ color:#f8efe0;
+}
+#copy::before{
+ content:"";
+ position:absolute;
+ inset:7px;
+ border:1.5px dashed #dfa0436e;
+ border-radius:11px;
+ pointer-events:none;
+}
+.day #copy{
+ background:
+  radial-gradient(circle at 14px 14px,#b5752a 0 2.5px,#5c2f10 3px,#0000 4px),
+  radial-gradient(circle at calc(100% - 14px) 14px,#b5752a 0 2.5px,#5c2f10 3px,#0000 4px),
+  radial-gradient(circle at 14px calc(100% - 14px),#b5752a 0 2.5px,#5c2f10 3px,#0000 4px),
+  radial-gradient(circle at calc(100% - 14px) calc(100% - 14px),#b5752a 0 2.5px,#5c2f10 3px,#0000 4px),
+  linear-gradient(168deg,#fffaf0 0%,#f8ebd3 65%,#f0dcb8 100%);
+ border-color:#8c4b2366;
+ border-top-color:#184370;
+ box-shadow:0 12px 26px #42210b26,inset 0 1px 0 #fff;
+ color:#22120a;
+}
+.day #copy::before{border-color:#8c4b235c}
+
+#copy h2{
+ letter-spacing:.01em;
+ color:#fbf1de;
+ text-shadow:0 2px 10px #0009;
+}
+.day #copy h2{
+ color:#201008;
+ text-shadow:none;
+}
+#copy p{
+ color:#e5d3b7;
+ font-size:16.5px;
+}
+.day #copy p{color:#4a3120}
+
+.badge{background:#184370;color:#fbf3e2;border:1px solid #dfa04380;letter-spacing:.03em}
+.badge.deal{background:#dfa043;color:#1e0f08;border-color:#fff6}
+
+.acts .main{
+ background:linear-gradient(180deg,#b33121,#882014);
+ color:#fff8ee;
+ border:1px solid #dfa04377;
+ box-shadow:0 4px 14px #0006;
+ letter-spacing:.02em;
+}
+#stage .round{
+ border-color:#dfa04380;
+ background:#12090666;
+ color:#f7eedc;
+}
+.day #stage .round{
+ border-color:#7d421f66;
+ background:#ead5b380;
+ color:#22120a;
+}
+.mini button{color:#f2c97d}
+.day .mini button{color:#9e2a1c}
+
+/* Popis ispod pozornice i donja traka */
+#rows h3{color:var(--ink);border-left:4px solid #184370;padding-left:10px}
+.row{border-bottom-color:var(--line)}
+#dock{border-top:2px solid #dfa04344}
+
+/* Uvodni zaslon (#intro) */
+#intro{
+ background:
+  radial-gradient(circle at 50% 36%,#9e2a1c88 0%,#18437044 46%,#0d0705 84%),
+  #0d0705;
+ color:#f8efe0;
+}
+#intro::before{
+ content:"";
+ position:absolute;
+ inset:0 0 auto;
+ height:32px;
+ background:var(--pampa) 50% 0/64px 32px repeat-x;
+ z-index:2;
+ box-shadow:0 6px 18px #000a;
+}
+#iArt::before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:36%;
+ width:min(88vw,52svh);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ background:var(--sol) 50% 50%/contain no-repeat;
+ animation:spin 95s linear infinite;
+ opacity:.85;
+}
+.hello{
+ background:linear-gradient(#0000,#0e0705f0 42%);
+}
+.hello h1{
+ color:#fbf0dc;
+ text-shadow:0 4px 20px #000c;
+ letter-spacing:.01em;
+}
+.hello p{color:#e7cfa8}
+.hello .main{
+ background:linear-gradient(180deg,#b53222,#892014);
+ color:#fff8ee;
+ border:1.5px solid #dfa04399;
+ box-shadow:0 8px 24px #000a;
+}
+
+/* Mobitel: kartica s gornjim urezom ispod tanjura */
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ [data-lay=etiketa] #stage{
+  --pod:18px;
+ }
+ [data-lay=etiketa] #copy{
+  margin:0 14px 34px;
+  padding:46px 16px 10px;
+ }
+ [data-lay=etiketa] #copy h2{
+  font-size:clamp(22px,6.8vw,36px);
+ }
+}
+
+/* Računalo: kožna etiketa lijevo, Sunce svibnja i odrezak desno */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #stage{--mx:70%;--my:50%}
+ [data-lay=etiketa] #copy{
+  left:4.5%;
+  width:39%;
+  max-width:480px;
+  padding:32px 34px 26px;
+ }
+ #copy h2{font-size:clamp(34px,3.9vw,60px)}
+ #copy p{font-size:18px;margin:12px 0 20px}
+ .rbr{top:44px;left:auto;right:26px;font-size:22px}
+}

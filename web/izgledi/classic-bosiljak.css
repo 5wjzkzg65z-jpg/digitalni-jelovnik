@@ -1,0 +1,42 @@
+/* Vrt bosiljka: botanički crteži svježeg bosiljka i masline na krem papiru sa smaragdnim okvirom. */
+@import url(../fonts/fraunces-900.css);
+@import url(../fonts/spectral-500.css);
+:root:root{
+ --fd:"fraunces-900",Georgia,serif;
+ --ft:"spectral-500",Georgia,serif;
+ --r1:12px;--r2:18px;--rc:14px;
+ --bg:#f7f5ed;--ink:#16291b;--soft:#4f6654;--card:#ffffff;--line:#16291b1c;--price:#216333;
+ font-synthesis:none;
+}
+#brand{font-size:22px}
+:root #stage{
+ color:#16291b;
+ background:linear-gradient(180deg,#eef5eb,#f9f6ec);
+ border:2px solid #266e3a;
+ box-shadow:inset 0 0 0 5px #f7f5ed,inset 0 0 0 6px #266e3a66;
+}
+/* Vijenac listova svježeg bosiljka oko pizze */
+.a1{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.24);aspect-ratio:1;translate:-50% -50%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='86' fill='%23ffffff' stroke='%23266e3a' stroke-width='1.5' stroke-dasharray='4 4'/%3E%3Cg fill='%232e8546'%3E%3Cellipse cx='100' cy='10' rx='9' ry='5'/%3E%3Cellipse cx='145' cy='22' rx='9' ry='5' transform='rotate(30 145 22)'/%3E%3Cellipse cx='178' cy='55' rx='9' ry='5' transform='rotate(60 178 55)'/%3E%3Cellipse cx='190' cy='100' rx='5' ry='9'/%3E%3Cellipse cx='178' cy='145' rx='9' ry='5' transform='rotate(-60 178 145)'/%3E%3Cellipse cx='145' cy='178' rx='9' ry='5' transform='rotate(-30 145 178)'/%3E%3Cellipse cx='100' cy='190' rx='9' ry='5'/%3E%3Cellipse cx='55' cy='178' rx='9' ry='5' transform='rotate(30 55 178)'/%3E%3Cellipse cx='22' cy='145' rx='9' ry='5' transform='rotate(60 22 145)'/%3E%3Cellipse cx='10' cy='100' rx='5' ry='9'/%3E%3Cellipse cx='22' cy='55' rx='9' ry='5' transform='rotate(-60 22 55)'/%3E%3Cellipse cx='55' cy='22' rx='9' ry='5' transform='rotate(-30 55 22)'/%3E%3C/g%3E%3C/svg%3E") 50% 50%/100% 100% no-repeat;
+}
+.dish{filter:drop-shadow(0 14px 14px #142e1b29)}
+
+/* Apotekarsko-botanička kartica (etiketa) */
+#copy{
+ background:#ffffff;
+ border:2px solid #266e3a;border-radius:12px;
+ outline:1px solid #266e3a55;outline-offset:-6px;
+ box-shadow:0 12px 28px #16291b1a;
+ color:#16291b;
+}
+#copy h2{color:#1b522a;font-size:clamp(24px,7.4vw,40px)}
+#copy p{color:#465e4c;margin:5px auto 10px}
+#stage .round{border-color:#266e3a66;background:#f2f7f0;color:#1b522a}
+#cats [aria-current=true]{background:#266e3a;color:#fff}
+
+#intro{background:linear-gradient(180deg,#e4f0e1,#f7f5ed);color:#16291b;border:8px solid #f7f5ed;outline:2px solid #266e3a;outline-offset:-12px}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#fff;border:2px dashed #266e3a}
+.hello{margin:0 16px 20px;width:auto;padding:28px 20px 24px;border-radius:14px;background:#fff;border:2px solid #266e3a;color:#16291b}
+.hello h1{color:#1b522a;font-size:clamp(34px,10.5vw,76px)}.hello p{color:#465e4c}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#copy{padding:36px 36px 24px}}

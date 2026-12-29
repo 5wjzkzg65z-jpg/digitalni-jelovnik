@@ -1,0 +1,266 @@
+@import url(../fonts/courgette.css);
+@import url(../fonts/spectral-500.css);
+
+/* Toskanska vila · Osteria Toscana (classic-freska)
+   Sun-warmed Tuscan ochre & sienna fresco plaster, rolling golden Val d'Orcia hills
+   with slender dark-green cypresses, rustic terracotta brick arch & handmade deckle-edge menu card. */
+
+:root:root{
+ --fd:"courgette",Georgia,cursive;
+ --ft:"spectral-500",Georgia,serif;
+ --r1:10px;
+ --r2:24px;
+ --rc:20px;
+ --bg:#f3e6cf;
+ --ink:#2a1911;
+ --soft:#664937;
+ --card:#fcf7eb;
+ --line:#5a372126;
+ --price:#982e15;
+ font-synthesis:none;
+ color-scheme:light;
+}
+
+body{
+ background:
+  radial-gradient(ellipse at 50% 0%,#fff8e8b3,transparent 60%),
+  linear-gradient(180deg,#f6ebd6 0%,#eddcc0 100%);
+}
+
+/* ---------- zaglavlje i kategorije ---------- */
+#brand{
+ font-size:clamp(23px,5.8vw,29px);
+ color:#3a1d11;
+ text-shadow:0 1px 0 #fff9ed;
+}
+#tableTag{
+ background:#fcf7eb;
+ border:1px solid #8c523033;
+ border-radius:99px;
+ padding:2px 11px;
+ color:#664532;
+ font-style:italic;
+}
+#lang{
+ background:#fcf7eb;
+ border-color:#7d492a36;
+}
+#lang option{background:#fcf7eb;color:#2a1911}
+
+#cats{
+ background:color-mix(in srgb,var(--bg) 92%,#fff 8%);
+ border-bottom:1px solid #6e41241f;
+ gap:6px;
+}
+#cats button{
+ color:#5c3d2c;
+ background:#fcf7eb99;
+ border:1px solid #6e41241f;
+}
+#cats [aria-current=true]{
+ background:linear-gradient(180deg,#b34326,#8f2f17);
+ color:#fdf8ee;
+ border-color:#73230f;
+ box-shadow:inset 0 1px 0 #ffffff40,0 4px 12px #6e27112e;
+}
+
+/* ---------- pozornica: osunčana freska u boji okre i sijene, brežuljci s čempresima i luk od cigle ---------- */
+#stage#stage{
+ color:#2a1911;
+ border:1.5px solid #9e5a3445;
+ box-shadow:
+  inset 0 0 46px #a85c2d33,
+  0 16px 38px #4a281324;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .24 0 0 0 0 .08 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23p)'/%3E%3C/svg%3E"),
+  radial-gradient(circle at 52% 24%,#fff6dc 0%,#f7dc9e 34%,#e5b56d 68%,#c9854c 100%);
+}
+
+/* a1: zlatni toskanski brežuljci, kamena vila i vitke tamnozelene siluete čempresa */
+#scene .a1{
+ inset:0;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 660' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='h1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d89f56'/%3E%3Cstop offset='1' stop-color='%23b5793a'/%3E%3C/linearGradient%3E%3ClinearGradient id='h2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c89448'/%3E%3Cstop offset='.6' stop-color='%239f7236'/%3E%3Cstop offset='1' stop-color='%237e5a2b'/%3E%3C/linearGradient%3E%3ClinearGradient id='h3' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%236f7b42'/%3E%3Cstop offset='1' stop-color='%2346532a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='520' cy='185' r='96' fill='%23fff8e3' fill-opacity='.55'/%3E%3Cpath d='M0 320Q190 258 390 296T790 278Q905 268 1000 292V660H0Z' fill='%23deb06e' opacity='.68'/%3E%3Cpath d='M0 364Q220 292 470 338T1000 318V660H0Z' fill='url(%23h1)'/%3E%3Cg fill='%238c5230'%3E%3Crect x='236' y='293' width='34' height='18'/%3E%3Cpolygon points='232,294 253,283 274,294' fill='%239e381e'/%3E%3Crect x='262' y='284' width='11' height='27' fill='%239b5e38'/%3E%3Cpolygon points='259,285 267.5,278 276,285' fill='%239e381e'/%3E%3C/g%3E%3Cg fill='%23253a22'%3E%3Cpath d='M188 266c4 15 5 32 3 46h-6c-2-14-1-31 3-46z'/%3E%3Cpath d='M202 258c4.5 17 5.5 36 3.2 53h-6.4c-2.3-17-1.3-36 3.2-53z'/%3E%3Cpath d='M216 270c3.6 14 4.5 29 2.6 42h-5.2c-1.9-13-1-28 2.6-42z'/%3E%3Cpath d='M286 262c4.2 16 5.2 34 3 49h-6c-2.2-15-1.2-33 3-49z'/%3E%3Cpath d='M744 252c5 19 6 41 3.5 60h-7c-2.5-19-1.5-41 3.5-60z'/%3E%3Cpath d='M762 242c5.5 21 6.8 45 4 67h-8c-2.8-22-1.5-46 4-67z'/%3E%3Cpath d='M780 256c4.5 18 5.5 38 3.2 56h-6.4c-2.3-18-1.3-38 3.2-56z'/%3E%3Cpath d='M826 268c4 16 5 33 2.8 48h-5.6c-2.2-15-1.2-32 2.8-48z'/%3E%3C/g%3E%3Cpath d='M0 412Q280 356 560 404T1000 382V660H0Z' fill='url(%23h2)'/%3E%3Cpath d='M520 398Q610 374 752 314' fill='none' stroke='%23e8c68a' stroke-width='4' stroke-opacity='.45'/%3E%3Cpath d='M0 458Q240 412 520 448T1000 430V660H0Z' fill='url(%23h3)'/%3E%3Cg fill='%23192917'%3E%3Cpath d='M92 362c6 24 7.5 52 4.4 76h-8.8c-3.1-24-1.6-52 4.4-76z'/%3E%3Cpath d='M114 376c5.2 20 6.4 44 3.8 64h-7.6c-2.6-20-1.4-44 3.8-64z'/%3E%3Cpath d='M884 346c6.5 26 8 56 4.6 82h-9.2c-3.4-26-1.9-56 4.6-82z'/%3E%3Cpath d='M908 360c5.5 22 6.8 48 4 70h-8c-2.8-22-1.5-48 4-70z'/%3E%3Cpath d='M930 374c4.8 19 6 41 3.4 60h-6.8c-2.6-19-1.4-41 3.4-60z'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+
+/* a2: rustikalni luk od pečene toskanske cigle (cotto) pri vrhu pozornice */
+#scene .a2{
+ inset:0 0 auto;
+ height:44%;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 280' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cpattern id='br' width='48' height='22' patternUnits='userSpaceOnUse'%3E%3Crect width='48' height='22' fill='%238c3019'/%3E%3Crect x='1' y='1' width='22' height='9' fill='%23a93f23'/%3E%3Crect x='25' y='1' width='22' height='9' fill='%2399361c'/%3E%3Crect x='-11' y='12' width='22' height='9' fill='%239c381e'/%3E%3Crect x='13' y='12' width='22' height='9' fill='%23b5492c'/%3E%3Crect x='37' y='12' width='22' height='9' fill='%239c381e'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath d='M0 0H900V215C795 96 645 38 450 38S105 96 0 215Z' fill='%233b170b' fill-opacity='.24' transform='translate(0 9)'/%3E%3Cpath d='M0 0H900V198C792 84 642 28 450 28S108 84 0 198Z' fill='url(%23br)'/%3E%3Cpath d='M-12 206C102 88 254 30 450 30S798 88 912 206' fill='none' stroke='%23e8d5b5' stroke-width='24'/%3E%3Cpath d='M-12 206C102 88 254 30 450 30S798 88 912 206' fill='none' stroke='%23a63d22' stroke-width='20' stroke-dasharray='26 3.5'/%3E%3Cpath d='M-12 206C102 88 254 30 450 30S798 88 912 206' fill='none' stroke='%23782511' stroke-width='20' stroke-dasharray='13 46' stroke-dashoffset='13'/%3E%3Cpolygon points='432,14 468,14 462,46 438,46' fill='%23ead8b8' stroke='%23782511' stroke-width='2'/%3E%3C/svg%3E") top/100% 100% no-repeat;
+}
+
+/* a3: topla aureola maslinovog drva i sunca iza pizze */
+#scene .a3{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.1);
+ height:calc(var(--s)*1.1);
+ translate:-50% -50%;
+ border-radius:50%;
+ background:radial-gradient(circle,#fff9ea88 45%,#8c351933 68%,transparent 74%);
+ transition:opacity .35s;
+}
+#stage.split #scene .a3{opacity:.2}
+
+/* ---------- ručno rađena krem kartica jelovnika s neravnim rubom (etiketa) ---------- */
+#copy{
+ isolation:isolate;
+ color:#2a1911;
+ background:none;
+}
+#copy::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ border-radius:10px;
+ background:
+  radial-gradient(ellipse at 50% 0%,#fffdf8,#fbf3e1 65%,#f2e3c6 100%);
+ box-shadow:
+  0 12px 28px #33190a36,
+  0 2px 6px #33190a24,
+  inset 0 0 24px #d5b88a45;
+ /* Ručni deckle-edge papirnati rub */
+ border:2px solid #efe1c4;
+ outline:1.5px dashed #fcf7eb;
+ outline-offset:-1px;
+}
+#copy::after{
+ content:"";
+ position:absolute;
+ inset:8px;
+ z-index:-1;
+ border-radius:6px;
+ border:1px solid #a63d223b;
+ pointer-events:none;
+ background:
+  radial-gradient(circle at 0 0,transparent 7px,#a63d2238 7.5px 8.5px,transparent 9px) top left/18px 18px no-repeat,
+  radial-gradient(circle at 100% 0,transparent 7px,#a63d2238 7.5px 8.5px,transparent 9px) top right/18px 18px no-repeat,
+  radial-gradient(circle at 0 100%,transparent 7px,#a63d2238 7.5px 8.5px,transparent 9px) bottom left/18px 18px no-repeat,
+  radial-gradient(circle at 100% 100%,transparent 7px,#a63d2238 7.5px 8.5px,transparent 9px) bottom right/18px 18px no-repeat;
+}
+
+#copy h2{
+ font-size:clamp(28px,8vw,44px);
+ color:#2b170e;
+ line-height:1.08;
+}
+#copy p{
+ color:#4d3425;
+ font-size:16px;
+}
+.badge{
+ background:#a63d22;
+ color:#fdf8ee;
+ border:1px solid #7d281233;
+ font-size:12.5px;
+}
+.badge.deal{
+ background:#e3a83b;
+ color:#26150b;
+}
+.acts .main{
+ background:linear-gradient(180deg,#b44427,#8f2f17);
+ color:#fffaf1;
+ border:1px solid #6e220e;
+ box-shadow:inset 0 1px 0 #ffffff47,0 6px 16px #7827112e;
+}
+#stage .round{
+ background:#f7ebd3;
+ border:1.5px solid #a63d2252;
+ color:#3a1e11;
+}
+.mini button{
+ color:#5a331f;
+ text-decoration-color:#a63d2280;
+}
+.tag{
+ background:#2e1a10eb;
+ color:#fdf7ec;
+ border:1px solid #d9a96c66;
+}
+
+/* ---------- popis, traka i listovi ---------- */
+#q{
+ background:#fcf7eb;
+ border-color:#6e41242b;
+}
+.chip{
+ background:#fcf7eb;
+ border-color:#6e412429;
+}
+.chip[aria-pressed=true]{
+ background:#982e15;
+ color:#fdf8ee;
+ border-color:#78220d;
+}
+#rows h3{
+ color:#381c10;
+ font-size:30px;
+ border-bottom:1.5px solid #a63d2229;
+ padding-bottom:4px;
+}
+.row{
+ border-bottom-color:#6e41241f;
+}
+#dock{
+ background:color-mix(in srgb,#fcf7eb 94%,transparent);
+ border-top:1.5px solid #a63d222e;
+}
+dialog{
+ background:#fcf7eb;
+ border-top:4px solid #a63d22;
+}
+
+/* ---------- uvodni zaslon (#intro) ---------- */
+#intro{
+ color:#2a1911;
+ background:
+  radial-gradient(circle at 50% 34%,#fff7df 0%,#ecc483 46%,#b86c3b 100%);
+}
+#intro::before{
+ content:"";
+ position:absolute;
+ inset:0 0 auto;
+ height:34svh;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 260' preserveAspectRatio='none'%3E%3Cpath d='M0 0H900V195C785 82 635 28 450 28S115 82 0 195Z' fill='%2399361c'/%3E%3Cpath d='M-10 202C108 86 258 30 450 30S792 86 910 202' fill='none' stroke='%23f2dfc0' stroke-width='18'/%3E%3Cpath d='M-10 202C108 86 258 30 450 30S792 86 910 202' fill='none' stroke='%237d2711' stroke-width='14' stroke-dasharray='24 4'/%3E%3C/svg%3E") top/100% 100% no-repeat;
+ pointer-events:none;
+ z-index:1;
+}
+#iArt::before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:36%;
+ width:min(90vw,56svh);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ border-radius:50%;
+ background:radial-gradient(circle,#fffdf5cc 54%,#d8a45e44 70%,transparent 76%);
+}
+.hello{
+ background:linear-gradient(transparent,#fcf6e8eb 38%,#f5e8cf 100%);
+ color:#2a1911;
+}
+.hello h1{
+ color:#361a0e;
+ font-size:clamp(44px,12.5vw,84px);
+ text-shadow:0 1px 0 #fff;
+}
+.hello p{color:#5e3e2c}
+
+/* ---------- prilagodba za računalo ---------- */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #scene .a2{
+  height:54%;
+ }
+ [data-lay=etiketa] #copy{
+  padding:30px 34px 24px;
+ }
+ #copy h2{
+  font-size:clamp(38px,4.3vw,64px);
+ }
+}

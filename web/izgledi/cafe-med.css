@@ -1,0 +1,47 @@
+/* Medena košnica: zlatno pčelinje saće, kapljice jantarnog meda s vrha i topli tonovi doručka. */
+@import url(../fonts/fraunces-600i.css);
+@import url(../fonts/jost-500.css);
+:root:root{
+ --fd:"fraunces-600i",Georgia,serif;
+ --ft:"jost-500",system-ui,sans-serif;
+ --r1:22px;--r2:26px;--rc:22px;
+ --bg:#fffaf0;--ink:#2b1b06;--soft:#6e522b;--card:#ffffff;--line:#2b1b061a;--price:#b56908;
+ font-synthesis:none;
+}
+#brand{font-size:22px}
+:root #stage{
+ color:#2b1b06;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 0l28 16v33L28 65 0 49V16zm0 98L0 82V49l28-16 28 16v33z' fill='none' stroke='%23e09f24' stroke-opacity='.24' stroke-width='1.6'/%3E%3C/svg%3E") 50% 50%/56px 98px,
+  radial-gradient(circle at 50% 65%,#ffe7a8,#fff8e8 70%);
+ border:2px solid #e8b343;
+}
+/* Kapljice jantarnog meda koje klize s gornjeg ruba */
+.a1{
+ left:0;right:0;top:0;height:46px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 46' preserveAspectRatio='none'%3E%3Cpath fill='%23eba01c' d='M0 0h360v14c-18 0-22 24-36 24s-16-20-34-20-18 14-32 14-16-18-36-18-20 28-36 28-18-26-38-26-18 16-34 16-18-18-36-18-20 22-36 22S22 14 0 14z'/%3E%3C/svg%3E") 0 0/360px 100% repeat-x;
+ filter:drop-shadow(0 3px 4px #c2761029);
+}
+/* Zlatni krug iza jela pri dnu */
+.a2{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.08);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;background:radial-gradient(circle,#fffdf7 0 56%,#f7c85c66 72%,#0000 75%);
+}
+.dish{filter:drop-shadow(0 12px 14px #4d2f062b)}
+#floats{display:none}
+
+#copy h2{font-size:clamp(26px,8vw,44px);color:#472b05;margin-top:18px}
+#copy p{color:#5c411c}
+#stage .round{border-color:#c2761066;background:#ffffffd9;color:#2b1b06}
+#cats [aria-current=true]{background:#c27610;color:#fff}
+
+#intro{background:radial-gradient(circle at 50% 36%,#ffe299,#fffaf0 70%);color:#2b1b06}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#ffffffbf;border:2px solid #eba01c}
+.hello{background:linear-gradient(#ffffff00,#fffaf0f2 38%);color:#2b1b06}
+.hello h1{color:#8a4f04;font-size:clamp(38px,11.5vw,82px)}.hello p{color:#6e522b}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#copy{justify-content:center}#copy h2{margin-top:0}.acts{margin-top:18px}}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+:root:root{--price:#8f5204}
+#cats [aria-current=true]{background:#8f5204}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){[data-lay=dno] .mini{background:#fffbf0f2;border-radius:99px;padding:0 16px;width:fit-content;margin:8px auto 0}}

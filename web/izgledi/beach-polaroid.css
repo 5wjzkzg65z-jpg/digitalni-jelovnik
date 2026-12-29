@@ -1,0 +1,82 @@
+/* Ljetni Polaroid: instant-fotografija s plaže uz šarenu ljepljivu traku i ručni potpis flomasterom. */
+@import url(../fonts/caveat-700.css);
+@import url(../fonts/patrick-hand.css);
+:root:root{
+ --fd:"caveat-700",cursive;
+ --ft:"patrick-hand",system-ui,sans-serif;
+ --r1:12px;--r2:20px;--rc:14px;
+ --bg:#fbf5e9;--ink:#1b2430;--soft:#596575;--card:#ffffff;--line:#1b24301f;--price:#d93829;
+ font-synthesis:none;
+}
+body{font-size:18px}
+:is(h1,h2,h3,#brand){line-height:1.02;letter-spacing:0}
+#brand{font-size:30px}
+:root #stage{
+ color:#1b2430;
+ background:
+  linear-gradient(135deg,#0000 46%,#ffbe5526 46% 50%,#ff6b5726 50% 54%,#23a8b826 54% 58%,#0000 58%),
+  radial-gradient(circle at 80% 15%,#ffe59e80,#0000 45%),
+  linear-gradient(180deg,#f9eed9,#f3e3c6);
+ border:2px solid #e2cfa9;
+}
+/* Bijeli okvir Polaroid fotografije iza pića */
+.a1{
+ left:var(--mx);top:var(--my);
+ width:calc(var(--s)*1.12);height:calc(var(--s)*1.3);
+ translate:-50% -47%;rotate:-3.5deg;
+ background:
+  linear-gradient(180deg,#4ec5d4 0%,#9be5e8 56%,#f6d59e 56% 76%,#ffffff 76% 100%);
+ padding:12px;
+ border:12px solid #ffffff;
+ border-bottom-width:44px;
+ border-radius:4px;
+ box-shadow:0 16px 32px #261b0d33,0 2px 4px #0000001a;
+}
+/* Ljepljiva traka u boji na gornjem kutu Polaroida */
+.b1{
+ left:var(--mx);top:calc(var(--my) - var(--s)*.58);
+ width:88px;height:24px;translate:-50% -50%;rotate:-8deg;
+ background:repeating-linear-gradient(45deg,#ff6b57cc 0 8px,#ffd25acc 8px 16px);
+ box-shadow:0 2px 5px #0002;
+ opacity:.88;
+}
+.dish{filter:drop-shadow(0 12px 10px #1b243033)}
+#floats{display:none}
+/* Bljesak razvijanja instant-fotografije pri promjeni pića */
+.mijena .a1,.mijena .dish[data-p="0"]{animation:razvijanje .65s ease-out}
+@keyframes razvijanje{0%{filter:brightness(1.85) contrast(.7) saturate(.4)}100%{filter:drop-shadow(0 12px 10px #1b243033)}}
+
+#copy{
+ padding:10px 18px 16px;
+ color:#1b2430;
+}
+#copy h2{font-size:clamp(34px,10.5vw,56px);color:#142030}
+#copy p{font-size:19px;line-height:1.25;color:#3d4a59;margin:4px auto 10px}
+#stage .round{border:2px solid #1b243055;background:#ffffffcc;color:#1b2430}
+#cats button{font:700 22px/1 var(--fd)}
+#cats [aria-current=true]{background:#d93829;color:#ffffff;rotate:-2deg}
+
+#intro{
+ background:linear-gradient(180deg,#89dce2 0%,#d7f3f0 48%,#f6deb0 100%);
+ color:#1b2430;
+}
+#iArt::before{
+ content:"";position:absolute;left:50%;top:35%;width:min(80vw,46svh);height:min(92vw,53svh);
+ translate:-50% -50%;rotate:-4deg;
+ background:linear-gradient(180deg,#4ec5d4,#a8eaec 68%,#f5d399 68%);
+ border:14px solid #ffffff;border-bottom-width:48px;border-radius:4px;
+ box-shadow:0 22px 44px #0000002e;
+}
+.hello{background:linear-gradient(#ffffff00,#fbf5e9eb 38%,#fbf5e9);color:#1b2430}
+.hello h1{font-size:clamp(48px,14.5vw,96px);color:#d93829}
+.hello p{color:#364352;font-size:21px}
+
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:22px;--pod:26px;--puni:.78;--max:66vw}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy{background:#ffffffd9;padding:28px 32px 22px;border-radius:16px;box-shadow:0 12px 28px #261b0d1a;rotate:1deg}
+}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+:root:root{--price:#bb2c1f}

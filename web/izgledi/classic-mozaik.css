@@ -1,0 +1,329 @@
+@import url(../fonts/cinzel-700.css);
+@import url(../fonts/spectral-500.css);
+
+/* Rimski mozaik · Pizzeria Pompeji (classic-mozaik)
+   Dual night/day Pompeian stone tesserae floor mosaic in travertine ivory,
+   Rosso Pompeiano terracotta & obsidian, rotating circular Roman meander ring & corner medallions. */
+
+:root{
+ --fd:"cinzel-700",Georgia,serif;
+ --ft:"spectral-500",Georgia,serif;
+ --r1:4px;
+ --r2:10px;
+ --rc:4px;
+ --lift:30px;
+ --bg:#120f0d;
+ --ink:#f4ead7;
+ --soft:#c8b69b;
+ --card:#1d1815;
+ --line:#ead7b726;
+ --price:#e8a157;
+ --grout:#090706;
+ --t1:#201a16;
+ --t2:#181310;
+ --terracotta:#a62c1e;
+ --ochre:#c98f3f;
+ --ivory:#efe2c8;
+ font-synthesis:none;
+ color-scheme:dark;
+}
+
+:root.day{
+ --bg:#efe5d2;
+ --ink:#1d1511;
+ --soft:#5b493c;
+ --card:#faf4e8;
+ --line:#1d151124;
+ --price:#962216;
+ --grout:#cfc0a5;
+ --t1:#f5ecda;
+ --t2:#ebe0c9;
+ --terracotta:#9e281b;
+ --ochre:#b87c2a;
+ --ivory:#231915;
+ color-scheme:light;
+}
+
+/* ---------- zaglavlje i kategorije ---------- */
+#brand{
+ font-size:clamp(19px,5vw,24px);
+ letter-spacing:.06em;
+ text-transform:uppercase;
+}
+#tableTag{
+ border:1px solid var(--line);
+ padding:2px 10px;
+ letter-spacing:.04em;
+ font-size:13px;
+ text-transform:uppercase;
+ background:var(--card);
+}
+#lang{
+ border-radius:4px;
+ background:var(--card);
+}
+#lang option{background:var(--card);color:var(--ink)}
+
+#cats{
+ gap:6px;
+ border-bottom:2px solid var(--line);
+}
+#cats button{
+ font-family:var(--fd);
+ font-size:13.5px;
+ letter-spacing:.07em;
+ text-transform:uppercase;
+ border:1px solid var(--line);
+ background:var(--card);
+}
+#cats [aria-current=true]{
+ background:var(--terracotta);
+ color:#fbf4e6;
+ border-color:var(--ochre);
+ box-shadow:inset 0 0 0 1.5px #fbf4e655,0 4px 12px #00000030;
+}
+
+/* ---------- pozornica: kamene kockice (tesserae) i antička kružna bordura ---------- */
+#stage{
+ color:var(--ink);
+ border:2px solid var(--ochre);
+ outline:1px solid var(--line);
+ outline-offset:-7px;
+ box-shadow:inset 0 0 48px #00000080,0 18px 40px #00000066;
+ background:
+  radial-gradient(ellipse at 50% 42%,transparent 25%,#0d0a08d9 92%),
+  repeating-linear-gradient(90deg,var(--grout) 0 1.2px,transparent 1.2px 11px),
+  repeating-linear-gradient(0deg,var(--grout) 0 1.2px,transparent 1.2px 11px),
+  conic-gradient(from 90deg at 50% 50%,var(--t1) 0 25%,var(--t2) 25% 50%,var(--t1) 50% 75%,var(--t2) 75% 100%) 0 0/22px 22px;
+}
+
+:root.day #stage{
+ color:var(--ink);
+ box-shadow:inset 0 0 40px #b9a37e55,0 14px 32px #3b28181f;
+ background:
+  radial-gradient(ellipse at 50% 38%,#fffaf099 10%,#e6d7bcbf 88%),
+  repeating-linear-gradient(90deg,var(--grout) 0 1.1px,transparent 1.1px 11px),
+  repeating-linear-gradient(0deg,var(--grout) 0 1.1px,transparent 1.1px 11px),
+  conic-gradient(from 90deg at 50% 50%,var(--t1) 0 25%,var(--t2) 25% 50%,var(--t1) 50% 75%,var(--t2) 75% 100%) 0 0/22px 22px;
+}
+
+/* a1: unutarnji pompejanski okvir od crvenih i zlatnih kockica */
+#scene .a1{
+ inset:12px;
+ border:4px solid transparent;
+ background:
+  linear-gradient(90deg,var(--terracotta) 0 7px,var(--grout) 7px 8px,var(--ochre) 8px 15px,var(--grout) 15px 16px) top/16px 4px repeat-x,
+  linear-gradient(90deg,var(--ochre) 0 7px,var(--grout) 7px 8px,var(--terracotta) 8px 15px,var(--grout) 15px 16px) bottom/16px 4px repeat-x,
+  linear-gradient(180deg,var(--terracotta) 0 7px,var(--grout) 7px 8px,var(--ochre) 8px 15px,var(--grout) 15px 16px) left/4px 16px repeat-y,
+  linear-gradient(180deg,var(--ochre) 0 7px,var(--grout) 7px 8px,var(--terracotta) 8px 15px,var(--grout) 15px 16px) right/4px 16px repeat-y;
+ opacity:.85;
+}
+
+/* a2: bogata kružna rimska bordura od mozaika koja se okreće s calc(var(--turn)*-36deg) */
+#scene .a2{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.28);
+ height:calc(var(--s)*1.28);
+ translate:-50% -50%;
+ border-radius:50%;
+ rotate:calc(var(--turn,0)*-36deg);
+ transition:rotate .82s cubic-bezier(.2,.8,.2,1),opacity .35s;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 280'%3E%3Ccircle cx='140' cy='140' r='137' fill='%23191411' stroke='%23c98f3f' stroke-width='2.5'/%3E%3Ccircle cx='140' cy='140' r='131' fill='none' stroke='%23efe2c8' stroke-width='5' stroke-dasharray='7 3.2'/%3E%3Ccircle cx='140' cy='140' r='122' fill='none' stroke='%239e281b' stroke-width='11'/%3E%3Ccircle cx='140' cy='140' r='122' fill='none' stroke='%23efe2c8' stroke-width='7' stroke-dasharray='11 11'/%3E%3Ccircle cx='140' cy='140' r='122' fill='none' stroke='%23c98f3f' stroke-width='3.5' stroke-dasharray='5.5 16.5' stroke-dashoffset='5.5'/%3E%3Ccircle cx='140' cy='140' r='112' fill='none' stroke='%23191411' stroke-width='4'/%3E%3Ccircle cx='140' cy='140' r='108' fill='none' stroke='%23c98f3f' stroke-width='4.5' stroke-dasharray='6 3'/%3E%3Ccircle cx='140' cy='140' r='102' fill='%23251c17' stroke='%23efe2c8' stroke-width='1.5'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ box-shadow:0 14px 36px #00000066;
+}
+
+:root.day #scene .a2{
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 280'%3E%3Ccircle cx='140' cy='140' r='137' fill='%23f7efe0' stroke='%239e281b' stroke-width='2.5'/%3E%3Ccircle cx='140' cy='140' r='131' fill='none' stroke='%23221814' stroke-width='5' stroke-dasharray='7 3.2'/%3E%3Ccircle cx='140' cy='140' r='122' fill='none' stroke='%239e281b' stroke-width='11'/%3E%3Ccircle cx='140' cy='140' r='122' fill='none' stroke='%23f7efe0' stroke-width='7' stroke-dasharray='11 11'/%3E%3Ccircle cx='140' cy='140' r='122' fill='none' stroke='%23c98f3f' stroke-width='3.5' stroke-dasharray='5.5 16.5' stroke-dashoffset='5.5'/%3E%3Ccircle cx='140' cy='140' r='112' fill='none' stroke='%23221814' stroke-width='3.5'/%3E%3Ccircle cx='140' cy='140' r='108' fill='none' stroke='%23b87c2a' stroke-width='4.5' stroke-dasharray='6 3'/%3E%3Ccircle cx='140' cy='140' r='102' fill='%23eadcc2' stroke='%239e281b' stroke-width='1.5'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ box-shadow:0 14px 30px #3a26142e;
+}
+
+/* Rimski natpis u krugu (.prsten) */
+.prsten{
+ display:block;
+ width:calc(var(--s)*1.42);
+ height:calc(var(--s)*1.42);
+ rotate:calc(var(--turn,0)*18deg);
+ transition:rotate .85s cubic-bezier(.2,.8,.2,1),opacity .35s;
+ opacity:.34;
+}
+.prsten text{
+ font:700 10.5px var(--fd);
+ fill:var(--ink);
+ letter-spacing:2.4px;
+}
+
+#stage.split #scene .a2,#stage.split .prsten{opacity:.18}
+
+/* b1..b4: četiri kvadratna kutna medaljona od kamenih kockica (Solomonov čvor) */
+#front :is(.b1,.b2,.b3,.b4){
+ width:38px;
+ height:38px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect x='1' y='1' width='42' height='42' fill='%231b1512' stroke='%23c98f3f' stroke-width='2'/%3E%3Crect x='5' y='5' width='34' height='34' fill='%239e281b' stroke='%23efe2c8' stroke-width='2' stroke-dasharray='4 2'/%3E%3Crect x='12' y='12' width='20' height='20' fill='%23efe2c8' stroke='%231b1512' stroke-width='2'/%3E%3Crect x='17' y='17' width='10' height='10' fill='%23c98f3f' stroke='%239e281b' stroke-width='2'/%3E%3Crect x='20.5' y='20.5' width='3' height='3' fill='%231b1512'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ box-shadow:0 3px 10px #0000004d;
+}
+#front .b1{top:8px;left:8px}
+#front .b2{top:8px;right:8px}
+#front .b3{bottom:8px;left:8px}
+#front .b4{bottom:8px;right:8px}
+
+/* ---------- opis jela i gumbi ---------- */
+#copy{
+ background:linear-gradient(180deg,transparent,#120f0de6 32%,#120f0df7 100%);
+ padding:14px 26px 18px;
+}
+:root.day #copy{
+ background:linear-gradient(180deg,transparent,#efe5d2e8 30%,#efe5d2fa 100%);
+}
+#copy h2{
+ font-size:clamp(24px,7.2vw,40px);
+ letter-spacing:.04em;
+ text-transform:uppercase;
+ color:var(--ink);
+}
+#copy p{
+ font-size:16.5px;
+ color:var(--ink);
+ opacity:.92;
+}
+.badge{
+ border-radius:3px;
+ font-family:var(--fd);
+ font-size:11.5px;
+ letter-spacing:.06em;
+ text-transform:uppercase;
+ background:var(--terracotta);
+ color:#fbf4e6;
+ border:1px solid var(--ochre);
+}
+.badge.deal{
+ background:var(--ochre);
+ color:#18110d;
+}
+.acts .main{
+ font-family:var(--fd);
+ letter-spacing:.05em;
+ text-transform:uppercase;
+ font-size:14.5px;
+ background:linear-gradient(180deg,#b33122,#892014);
+ color:#fbf4e6;
+ border:1px solid var(--ochre);
+ box-shadow:inset 0 1px 0 #ffffff38,0 6px 18px #00000045;
+}
+#stage .round{
+ border-radius:4px;
+ background:var(--card);
+ border:1.5px solid var(--ochre);
+ color:var(--ink);
+}
+.mini button{
+ font-family:var(--fd);
+ font-size:13px;
+ letter-spacing:.06em;
+ text-transform:uppercase;
+ text-decoration-color:var(--ochre);
+}
+.tag{
+ border-radius:4px;
+ font-family:var(--fd);
+ font-size:12.5px;
+ letter-spacing:.04em;
+ background:#191411f0;
+ color:#f7efe0;
+ border:1px solid var(--ochre);
+}
+
+/* ---------- popis, traka i listovi ---------- */
+#q{
+ border-radius:4px;
+ border-width:1.5px;
+}
+.chip{
+ border-radius:4px;
+}
+.chip[aria-pressed=true]{
+ background:var(--terracotta);
+ color:#fbf4e6;
+ border-color:var(--ochre);
+}
+#rows h3{
+ letter-spacing:.06em;
+ text-transform:uppercase;
+ font-size:23px;
+ border-bottom:2px solid var(--line);
+ padding-bottom:6px;
+}
+#dock{
+ border-top:2px solid var(--ochre);
+}
+dialog{
+ border-radius:10px 10px 0 0;
+ border-top:3px solid var(--ochre);
+}
+
+/* ---------- uvodni zaslon (#intro) ---------- */
+#intro{
+ background:
+  radial-gradient(circle at 50% 38%,#8f231788,#241612d9 54%,#0f0c0a 92%),
+  repeating-linear-gradient(90deg,#080605 0 1.2px,transparent 1.2px 12px),
+  repeating-linear-gradient(0deg,#080605 0 1.2px,#1b1512 1.2px 12px);
+}
+#iArt::before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:36%;
+ width:min(92vw,60svh);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ border-radius:50%;
+ border:8px double #c98f3f;
+ outline:3px dashed #efe2c888;
+ outline-offset:-14px;
+ box-shadow:0 0 0 10px #9e281b66,0 24px 50px #000c;
+}
+.hello{
+ background:linear-gradient(transparent,#0f0c0aeb 40%,#0f0c0a 100%);
+}
+.hello h1{
+ font-size:clamp(36px,10.5vw,74px);
+ letter-spacing:.06em;
+ text-transform:uppercase;
+ color:#f7efe0;
+}
+.hello p{color:#e0cdb3}
+.hello .main{
+ font-family:var(--fd);
+ letter-spacing:.06em;
+ text-transform:uppercase;
+ border:1px solid #c98f3f;
+}
+
+/* ---------- prilagodba za računalo ---------- */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #front :is(.b1,.b2,.b3,.b4){
+  width:48px;
+  height:48px;
+ }
+ #front .b1{top:10px;left:10px}
+ #front .b2{top:10px;right:10px}
+ #front .b3{bottom:10px;left:10px}
+ #front .b4{bottom:10px;right:10px}
+ #copy{
+  background:color-mix(in srgb,var(--bg) 84%,transparent);
+  border:1px solid var(--line);
+  border-left:4px solid var(--terracotta);
+  padding:24px 28px;
+  border-radius:6px;
+ }
+ :root.day #copy{
+  background:color-mix(in srgb,var(--card) 90%,transparent);
+ }
+ #copy h2{
+  font-size:clamp(38px,4.3vw,66px);
+ }
+ dialog{border-radius:10px}
+}

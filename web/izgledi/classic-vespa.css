@@ -1,0 +1,363 @@
+@import url(../fonts/grand-hotel.css);
+@import url(../fonts/barlow-500.css);
+
+/* Rimski đir · Pizzeria La Dolce Vita (classic-vespa)
+   1960s pastel-mint Piaggio Vespa enamel bodywork, chrome trim molding,
+   tricolore racing ribbon & Veglia-style cream-and-chrome speedometer dial. */
+
+:root:root{
+ --fd:"grand-hotel",Georgia,cursive;
+ --ft:"barlow-500",system-ui,"Segoe UI",sans-serif;
+ --r1:24px;
+ --r2:30px;
+ --rc:99px;
+ --bg:#e5f2ec;
+ --ink:#132621;
+ --soft:#3f5b53;
+ --card:#fbfaf5;
+ --line:#13262124;
+ --price:#b52118;
+ font-synthesis:none;
+ color-scheme:light;
+}
+
+body{
+ background:
+  radial-gradient(ellipse at 18% 0%,#ffffffb8,transparent 58%),
+  linear-gradient(180deg,#eaf5f0 0%,#dfeee7 100%);
+}
+
+/* ---------- zaglavlje i kategorije ---------- */
+#brand{
+ font-size:clamp(26px,6.4vw,32px);
+ letter-spacing:.01em;
+ color:#132621;
+ text-shadow:0 1px 0 #fff;
+}
+#tableTag{
+ background:#fbfaf5;
+ border:1px solid #13262122;
+ border-radius:99px;
+ padding:3px 11px;
+ font-weight:600;
+ color:#35524a;
+ box-shadow:inset 0 1px 0 #fff;
+}
+#lang{
+ background:#fbfaf5;
+ border:1.5px solid #b6c8c1;
+ box-shadow:inset 0 1px 0 #fff,0 2px 6px #13262112;
+ font-weight:600;
+}
+#lang option{background:#fbfaf5;color:#132621}
+
+#cats{
+ background:color-mix(in srgb,var(--bg) 90%,#fff 10%);
+ border-bottom:1px solid #13262114;
+ gap:6px;
+}
+#cats button{
+ background:#fbfaf5cc;
+ border:1px solid #1326211c;
+ color:#2f4a43;
+ box-shadow:0 1px 3px #1326210d;
+ transition:transform .2s,background .25s,color .25s,box-shadow .25s;
+}
+#cats [aria-current=true]{
+ background:
+  linear-gradient(90deg,#008c45 0 33.3%,#fbfaf5 33.3% 66.6%,#cd212a 66.6% 100%) bottom/100% 3.5px no-repeat,
+  linear-gradient(180deg,#1d3630,#11221e);
+ color:#fbfaf5;
+ border-color:#11221e;
+ box-shadow:0 0 0 2px #d7e5df,0 5px 14px #1326212b;
+}
+
+/* ---------- pozornica: Vespa lak, krom i brzinomjer ---------- */
+#stage#stage{
+ color:#132621;
+ border:2px solid #ffffffd9;
+ outline:1px solid #8dad9f80;
+ box-shadow:
+  inset 0 2px 10px #ffffffbf,
+  inset 0 -14px 28px #5f8f7e2b,
+  0 16px 36px #1326211f;
+ background:
+  radial-gradient(ellipse 68% 46% at 24% 18%,#ffffffa8,transparent 65%),
+  radial-gradient(circle at var(--mx) var(--my),#fbf7ec 0 calc(var(--s)*.46),#95cbb9 calc(var(--s)*.72),transparent calc(var(--s)*1.05)),
+  linear-gradient(142deg,#cbe8dd 0%,#a8d7c6 46%,#89c2ae 78%,#77b39e 100%);
+}
+
+/* a1: zaobljena karoserija Vespe u boji bjelokosti s kromiranom lajsnom i prorezima za hlađenje */
+#scene .a1{
+ inset:0;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='iv' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fdfbf4'/%3E%3Cstop offset='.65' stop-color='%23f5efe0'/%3E%3Cstop offset='1' stop-color='%23e8dec8'/%3E%3C/linearGradient%3E%3ClinearGradient id='ch' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23596e67'/%3E%3Cstop offset='.28' stop-color='%23ffffff'/%3E%3Cstop offset='.55' stop-color='%23b5c7c0'/%3E%3Cstop offset='.82' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%234b5f58'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 250C170 242 290 315 415 430 505 512 605 568 800 582V600H0Z' fill='%23588676' fill-opacity='.18'/%3E%3Cpath d='M0 262C165 255 282 326 406 440 498 524 598 576 800 590V600H0Z' fill='url(%23iv)'/%3E%3Cpath d='M0 262C165 255 282 326 406 440 498 524 598 576 800 590' fill='none' stroke='url(%23ch)' stroke-width='7'/%3E%3Cpath d='M0 262C165 255 282 326 406 440 498 524 598 576 800 590' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-opacity='.9'/%3E%3Cg stroke='%234e7769' stroke-width='4.5' stroke-linecap='round' opacity='.38'%3E%3Cpath d='M54 96q36 -8 74 4'/%3E%3Cpath d='M48 114q38 -8 78 4'/%3E%3Cpath d='M42 132q40 -8 82 4'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' opacity='.7'%3E%3Cpath d='M54 94q36 -8 74 4'/%3E%3Cpath d='M48 112q38 -8 78 4'/%3E%3Cpath d='M42 130q40 -8 82 4'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+
+/* a2: talijanska trobojnica (tricolore) trkaća vrpca s tankim kromiranim rubom */
+#scene .a2{
+ left:-8%;
+ right:-8%;
+ top:16%;
+ height:26px;
+ transform:rotate(-11deg);
+ background:
+  linear-gradient(180deg,
+   #5a6e67 0 1.5px,
+   #ffffff 1.5px 3.5px,
+   #008c45 3.5px 10px,
+   #fbfaf5 10px 16.5px,
+   #cd212a 16.5px 23px,
+   #ffffff 23px 24.5px,
+   #5a6e67 24.5px 26px);
+ box-shadow:0 6px 14px #13262122;
+ opacity:.94;
+}
+
+/* a3: Veglia Borletti kremasto-kromirani brzinomjer iza pizze */
+#scene .a3{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.24);
+ height:calc(var(--s)*1.24);
+ translate:-50% -50%;
+ border-radius:50%;
+ box-shadow:
+  0 18px 36px #13262129,
+  0 0 0 2px #586d6688,
+  inset 0 2px 6px #fff;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Cdefs%3E%3ClinearGradient id='rim' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.22' stop-color='%239fb0aa'/%3E%3Cstop offset='.48' stop-color='%23f7fbf9'/%3E%3Cstop offset='.76' stop-color='%235c6e68'/%3E%3Cstop offset='1' stop-color='%23eef4f1'/%3E%3C/linearGradient%3E%3CradialGradient id='face' cx='.5' cy='.45' r='.55'%3E%3Cstop offset='0' stop-color='%23fffdf7'/%3E%3Cstop offset='.78' stop-color='%23f7eed8'/%3E%3Cstop offset='1' stop-color='%23e3d4b4'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='130' cy='130' r='128' fill='url(%23rim)'/%3E%3Ccircle cx='130' cy='130' r='120' fill='%233d4d48'/%3E%3Ccircle cx='130' cy='130' r='117' fill='url(%23face)'/%3E%3Ccircle cx='130' cy='130' r='109' fill='none' stroke='%23132621' stroke-opacity='.28' stroke-width='1.2'/%3E%3Ccircle cx='130' cy='130' r='103' fill='none' stroke='%23132621' stroke-opacity='.55' stroke-width='3' stroke-dasharray='1.6 9.18'/%3E%3Ccircle cx='130' cy='130' r='103' fill='none' stroke='%23cd212a' stroke-width='6.5' stroke-dasharray='2.2 51.7' stroke-dashoffset='12'/%3E%3Cg fill='%23132621' font-family='sans-serif' font-size='10.5' font-weight='700' text-anchor='middle'%3E%3Ctext x='43' y='182'%3E0%3C/text%3E%3Ctext x='33' y='133'%3E20%3C/text%3E%3Ctext x='52' y='81'%3E40%3C/text%3E%3Ctext x='89' y='47'%3E60%3C/text%3E%3Ctext x='130' y='36'%3E80%3C/text%3E%3Ctext x='172' y='47' fill='%23b52118'%3E100%3C/text%3E%3Ctext x='208' y='81' fill='%23b52118'%3E120%3C/text%3E%3C/g%3E%3Crect x='98' y='72' width='64' height='15' rx='3' fill='%23192925' stroke='%23b5c4be' stroke-width='1.4'/%3E%3Ctext x='130' y='83' fill='%23fbf7ec' font-family='monospace' font-size='10' letter-spacing='2.2' text-anchor='middle'%3E19626%3C/text%3E%3Ctext x='130' y='198' fill='%23435c54' font-family='serif' font-style='italic' font-size='11' text-anchor='middle'%3ERoma · km/h%3C/text%3E%3C/svg%3E") center/100% 100% no-repeat;
+ transition:opacity .35s,scale .5s cubic-bezier(.2,.8,.2,1);
+}
+
+/* a4: crvena kazaljka brzinomjera koja prati var(--at) od -120deg do +120deg */
+#scene .a4{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.24);
+ height:calc(var(--s)*1.24);
+ translate:-50% -50%;
+ rotate:calc(-120deg + var(--at,0)*240deg);
+ transition:rotate .85s cubic-bezier(.22,1.22,.36,1),opacity .35s;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Cpolygon points='130,11 135.5,130 130,152 124.5,130' fill='%23d4241b'/%3E%3Cpolygon points='130,11 132.2,62 127.8,62' fill='%23ff574a'/%3E%3Ccircle cx='130' cy='130' r='16' fill='%23c8d5d0' stroke='%234a5d57' stroke-width='2'/%3E%3Ccircle cx='130' cy='130' r='7' fill='%23132621'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ filter:drop-shadow(0 3px 5px #13262140);
+}
+
+#stage.mijena #scene .a3{animation:vespaDial .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes vespaDial{35%{scale:1.018}}
+
+/* U prikazu slojeva (#layers) priguši brojčanik da oznake sastojaka budu savršeno čitljive */
+#stage.split #scene :is(.a3,.a4){opacity:.22}
+
+/* b1: kromirani štitnik / amblem La Dolce Vita u gornjem lijevom kutu */
+#front .b1{
+ left:14px;
+ top:14px;
+ width:44px;
+ height:48px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 52'%3E%3Cpath d='M24 3L43 10v16c0 12.5-8.2 20.6-19 24C13.2 46.6 5 38.5 5 26V10Z' fill='%23fbfaf5' stroke='%23788f88' stroke-width='3'/%3E%3Cpath d='M11 12h8.6v35C13.6 43.2 11 35.8 11 26Z' fill='%23008c45'/%3E%3Cpath d='M28.4 12H37v14c0 9.8-2.6 17.2-8.6 21Z' fill='%23cd212a'/%3E%3Cpath d='M24 3L43 10v16c0 12.5-8.2 20.6-19 24C13.2 46.6 5 38.5 5 26V10Z' fill='none' stroke='%23ffffff' stroke-width='1.3'/%3E%3C/svg%3E") center/contain no-repeat;
+ filter:drop-shadow(0 4px 8px #13262126);
+}
+
+/* Kontrolne lampice s upravljača Vespe */
+.tocke{
+ display:flex;
+ gap:6px;
+ position:absolute;
+ left:68px;
+ top:30px;
+ align-items:center;
+}
+.tocke i{
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:#fbfaf5aa;
+ border:1.5px solid #4e6961;
+ box-shadow:inset 0 1px 1px #fff;
+ transition:transform .25s,background .25s;
+}
+.tocke i.on{
+ background:#cd212a;
+ border-color:#fbfaf5;
+ box-shadow:0 0 0 2px #4e6961,0 0 10px #cd212a88;
+ transform:scale(1.25);
+}
+
+/* ---------- opis jela i gumbi ---------- */
+#copy h2{
+ font-size:clamp(36px,9.6vw,54px);
+ line-height:1.03;
+ color:#132621;
+ text-shadow:0 1px 0 #ffffffd9,0 4px 16px #fbf7ec;
+}
+#copy p{
+ color:#233b34;
+ font-weight:500;
+ text-shadow:0 1px 0 #ffffffb3;
+}
+.badge{
+ background:#132621;
+ color:#fbfaf5;
+ border:1px solid #ffffff80;
+ box-shadow:0 2px 6px #1326211f;
+}
+.badge.deal{
+ background:#ffd23f;
+ color:#132621;
+}
+.acts .main{
+ background:linear-gradient(180deg,color-mix(in srgb,var(--red) 92%,#fff 8%),color-mix(in srgb,var(--red) 88%,#000 12%));
+ color:var(--on);
+ box-shadow:
+  inset 0 1.5px 0 #ffffff66,
+  0 0 0 2.5px #fbfaf5,
+  0 0 0 4px #8ba49b88,
+  0 8px 18px #1326212b;
+}
+#stage .round{
+ background:#fbfaf5e6;
+ border:1.5px solid #6e8880;
+ color:#132621;
+ box-shadow:inset 0 1px 0 #fff,0 3px 8px #1326211a;
+}
+.mini button{
+ color:#132621;
+ text-decoration-color:#cd212a99;
+ text-decoration-thickness:2px;
+}
+.tag{
+ background:#132621eb;
+ color:#fbfaf5;
+ border:1px solid #ffffff66;
+}
+
+/* ---------- popis, traka i listovi ---------- */
+#q{
+ background:#fbfaf5;
+ border:1.5px solid #13262124;
+ border-radius:99px;
+ box-shadow:inset 0 2px 4px #1326210a;
+}
+.chip{
+ background:#fbfaf5;
+ border-color:#13262124;
+}
+.chip[aria-pressed=true]{
+ background:#132621;
+ color:#fbfaf5;
+}
+#rows h3{
+ font-size:34px;
+ color:#132621;
+ border-bottom:2px solid #13262118;
+ padding-bottom:4px;
+}
+.row{
+ border-bottom-color:#1326211a;
+}
+.row .round{
+ background:#fbfaf5;
+ border-color:#1326212e;
+}
+#dock{
+ background:color-mix(in srgb,#fbfaf5 93%,transparent);
+ border-top:2px solid #b8ccc4;
+ box-shadow:0 -6px 24px #13262112;
+}
+#dock .cart{
+ box-shadow:inset 0 1px 0 #ffffff55,0 3px 10px #c92d2238;
+}
+dialog{
+ background:#fbfaf5;
+ border-top:4px solid var(--red);
+}
+
+/* ---------- uvodni zaslon (#intro) ---------- */
+#intro{
+ color:#132621;
+ background:
+  linear-gradient(166deg,
+   transparent 0 43.5%,
+   #ffffff 43.5% 44%,
+   #008c45 44% 46.2%,
+   #fbfaf5 46.2% 48.4%,
+   #cd212a 48.4% 50.6%,
+   #ffffff 50.6% 51.1%,
+   transparent 51.1%),
+  radial-gradient(circle at 50% 36%,#fffdf7 0%,#cbe8dd 48%,#8ec5b2 100%);
+}
+#iArt::before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:36%;
+ width:min(94vw,60svh);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ border-radius:50%;
+ background:
+  radial-gradient(circle,#fffdf7 58%,#f3e7cb 70%,#5e736c 71% 73%,#ffffff 73% 76%,#8fa39c 76% 79%,transparent 79.5%);
+ box-shadow:0 24px 50px #1326212e;
+}
+.hello{
+ background:linear-gradient(transparent,#eef6f2eb 36%,#dfeee7 100%);
+ color:#132621;
+}
+.hello h1{
+ color:#132621;
+ font-size:clamp(50px,14vw,92px);
+ text-shadow:0 2px 0 #fff;
+}
+.hello p{
+ color:#324e46;
+ font-weight:600;
+}
+.hello .main{
+ box-shadow:0 0 0 3px #fbfaf5,0 10px 24px #1326212e;
+}
+
+/* ---------- prilagodba za mobitel i računalo ---------- */
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ [data-lay=rub] #stage{
+  --max:100vw;
+ }
+}
+
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ [data-lay=rub] #stage{
+  --s:min(45vw,82svh);
+  --mx:73%;
+ }
+ [data-lay=rub] #stage:not(.flat){
+  --s:min(37vw,66svh);
+  --mx:71%;
+ }
+ #scene .a1{
+  background:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='iv' x1='0' y1='0' x2='1' y2='.6'%3E%3Cstop offset='0' stop-color='%23fdfcf7'/%3E%3Cstop offset='.7' stop-color='%23f6f0e1'/%3E%3Cstop offset='1' stop-color='%23e8dec8'/%3E%3C/linearGradient%3E%3ClinearGradient id='ch' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23596e67'/%3E%3Cstop offset='.28' stop-color='%23ffffff'/%3E%3Cstop offset='.55' stop-color='%23afc2bb'/%3E%3Cstop offset='.82' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%234b5f58'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0H540C620 180 610 430 495 700H0Z' fill='%234b7768' fill-opacity='.16'/%3E%3Cpath d='M0 0H524C604 180 594 430 478 700H0Z' fill='url(%23iv)'/%3E%3Cpath d='M524 0C604 180 594 430 478 700' fill='none' stroke='url(%23ch)' stroke-width='8'/%3E%3Cpath d='M524 0C604 180 594 430 478 700' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3Cg stroke='%234e7769' stroke-width='5' stroke-linecap='round' opacity='.36'%3E%3Cpath d='M1040 560q48 -10 96 6'/%3E%3Cpath d='M1032 584q50 -10 100 6'/%3E%3Cpath d='M1024 608q52 -10 104 6'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+ }
+ #scene .a2{
+  top:auto;
+  bottom:12%;
+  left:-4%;
+  right:-4%;
+  transform:rotate(-6deg);
+ }
+ #front .b1{
+  left:22px;
+  top:20px;
+  width:50px;
+  height:54px;
+ }
+ .tocke{
+  left:84px;
+  top:38px;
+ }
+ #copy h2{
+  font-size:clamp(52px,5.6vw,84px);
+ }
+}

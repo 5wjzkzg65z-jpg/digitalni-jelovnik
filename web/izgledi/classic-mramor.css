@@ -1,0 +1,55 @@
+/* Carrara pult: bijela Carrara mramorna ploča sa zlatnim žilama i bakrena kupola napuljske peći. */
+@import url(../fonts/gloock.css);
+@import url(../fonts/inter-tight-500.css);
+:root{
+ --fd:"gloock",Georgia,serif;
+ --ft:"inter-tight-500",system-ui,sans-serif;
+ --r1:8px;--r2:18px;--rc:8px;
+ --bg:#12100e;--ink:#f7f3ec;--soft:#b8afa3;--card:#1c1916;--line:#f7f3ec21;--price:#e88c5a;
+ --zid:#1a1613;--pultBg:#f5f3ef;--ispod:#211c18;
+}
+:root.day{
+ --bg:#f8f6f2;--ink:#1c1815;--soft:#5e564e;--card:#ffffff;--line:#1c18151a;--price:#a63814;
+ --zid:#efeae1;--pultBg:#ffffff;--ispod:#f5f2ec;
+}
+#brand{font-size:21px}
+:root #stage{
+ color:var(--ink);
+ background:var(--zid);
+ border:1px solid #c487564d;
+}
+/* Bakrena kupola napuljske krušne peći u pozadini */
+.a1{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.24);height:calc(var(--s)*1.26);translate:-50% -50%;
+ border-radius:999px 999px 20px 20px;
+ background:
+  radial-gradient(circle at 35% 28%,#e8a26e,#b86535 55%,#7a3b18 100%);
+ border:2px solid #f0ba8d80;
+ box-shadow:0 16px 34px #0005;
+}
+/* Bijela Carrara mramorna radna ploča sa sivim i zlatnim venama na liniji pulta */
+.a2{
+ left:0;right:0;top:var(--pult);height:26px;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='26'%3E%3Cpath d='M0 8c40 4 70 14 120 10s80-12 120-4' fill='none' stroke='%2399948d' stroke-opacity='.38' stroke-width='1.5'/%3E%3Cpath d='M30 2c35 8 65 18 110 16' fill='none' stroke='%23c49a52' stroke-opacity='.35' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/240px 26px repeat-x,
+  linear-gradient(180deg,#ffffff,#ebe8e1);
+ border-top:2px solid #ffffff;
+ border-bottom:3px solid #b86535;
+}
+.a3{
+ left:0;right:0;top:calc(var(--pult) + 26px);bottom:0;
+ background:var(--ispod);
+}
+.dish{filter:drop-shadow(0 14px 14px #0006)}
+
+#copy{padding-bottom:8px}
+#copy h2{font-size:clamp(24px,7.4vw,42px)}
+#copy p{color:var(--soft);margin:5px auto 10px}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+
+#intro{background:var(--zid);color:var(--ink)}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(86vw,50svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#e8a26e,#9e4f24 72%);border:2px solid #f0ba8d88}
+.hello{background:linear-gradient(#0000,color-mix(in srgb,var(--bg) 94%,transparent) 38%);color:var(--ink)}
+.hello h1{font-size:clamp(36px,11vw,80px)}.hello p{color:var(--soft)}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){:root #stage{--C:calc(var(--ch) + 32px)}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#copy{background:color-mix(in srgb,var(--card) 90%,transparent);padding:28px 32px 20px;border-radius:14px;border:1px solid #b865354d}}

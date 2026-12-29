@@ -1,0 +1,50 @@
+/* Biser i sedef: prelijevajući morski sedef u bisernim i tirkiznim tonovima uz lepezu školjke. */
+@import url(../fonts/cormorant-garamond-600i.css);
+@import url(../fonts/cormorant-garamond-500.css);
+:root:root{
+ --fd:"cormorant-garamond-600i",Georgia,serif;
+ --ft:"cormorant-garamond-500",Georgia,serif;
+ --r1:24px;--r2:26px;--rc:24px;
+ --bg:#f5f9fa;--ink:#132c33;--soft:#4e6c73;--card:#ffffff;--line:#132c331a;--price:#1c6b75;
+ font-synthesis:none;
+}
+body{font-size:17.5px}
+#brand{font-size:24px}
+:root #stage{
+ color:#132c33;
+ background:
+  conic-gradient(from 40deg at var(--mx) var(--my),#e6f6f7,#fae9f0,#eef7f2,#e4effa,#fdf3e7,#e6f6f7);
+ border:1.5px solid #ffffff;
+ box-shadow:inset 0 0 40px #ffffffb3,0 12px 28px #16495214;
+}
+/* Lepeza jakobove kapice iza tanjura koja se blago zakrene */
+.a1{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.24);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;
+ background:
+  repeating-conic-gradient(from -90deg,#ffffff99 0 7.5deg,#bfe3e64d 7.5deg 15deg),
+  radial-gradient(circle,#ffffff 0 54%,#d7eff2 72%,#0000 74%);
+ border:1.5px solid #ffffff;
+ box-shadow:0 10px 28px #1c6b751f;
+ transition:transform 1s cubic-bezier(.2,.8,.2,1);
+ transform:rotate(calc(var(--turn)*18deg));
+}
+/* Biserne kuglice oko sedefnog prstena */
+.a2{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.32);aspect-ratio:1;translate:-50% -50%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%23ffffff' stroke='%239ec5cb' stroke-width='.8'%3E%3Ccircle cx='100' cy='6' r='4'/%3E%3Ccircle cx='147' cy='19' r='3.5'/%3E%3Ccircle cx='181' cy='53' r='3.5'/%3E%3Ccircle cx='194' cy='100' r='4'/%3E%3Ccircle cx='181' cy='147' r='3.5'/%3E%3Ccircle cx='147' cy='181' r='3.5'/%3E%3Ccircle cx='100' cy='194' r='4'/%3E%3Ccircle cx='53' cy='181' r='3.5'/%3E%3Ccircle cx='19' cy='147' r='3.5'/%3E%3Ccircle cx='6' cy='100' r='4'/%3E%3Ccircle cx='19' cy='53' r='3.5'/%3E%3Ccircle cx='53' cy='19' r='3.5'/%3E%3C/g%3E%3C/svg%3E") 50% 50%/100% 100% no-repeat;
+}
+.dish{filter:drop-shadow(0 14px 14px #14434d29)}
+#floats{display:none}
+
+#copy h2{font-size:clamp(28px,8.2vw,46px);color:#0f2830}
+#copy p{color:#3c5a63;font-size:18px}
+#stage .round{border-color:#1c6b7540;background:#ffffffcc;color:#132c33}
+#cats [aria-current=true]{background:#1c6b75;color:#fff}
+
+#intro{background:conic-gradient(from 40deg at 50% 36%,#e6f6f7,#fae9f0,#eef7f2,#e4effa,#fdf3e7,#e6f6f7);color:#132c33}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#ffffff 0 58%,#d4eef0 74%);border:2px solid #fff}
+.hello{background:linear-gradient(#ffffff00,#f5f9faf0 38%);color:#132c33}
+.hello h1{font-size:clamp(38px,11.5vw,82px);color:#0f2830}.hello p{color:#3c5a63}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){:root #stage{--lift:18px;--pod:18px;--puni:.84}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#copy{background:#ffffffcc;backdrop-filter:blur(8px);padding:28px 34px 20px;border-radius:24px;border:1px solid #fff}}

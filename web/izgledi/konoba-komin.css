@@ -1,0 +1,83 @@
+/* Dalmatinski komin: kameno ognjište, kovane komoštre, žeravica i kartica na dimljenom pergamentu. */
+@import url(../fonts/fondamento.css);
+@import url(../fonts/spectral-500.css);
+:root:root{
+ --fd:"fondamento",Georgia,serif;
+ --ft:"spectral-500",Georgia,serif;
+ --r1:6px;--r2:14px;--rc:6px;
+ --bg:#120c09;--ink:#f4e6d2;--soft:#bda388;--card:#1e140f;--line:#f4e6d224;--price:#f09449;
+ font-synthesis:none;
+}
+:is(h1,h2,h3,#brand){line-height:1.06}
+#brand{font-size:23px}
+:root #stage{
+ color:#2b170c;
+ background:
+  radial-gradient(ellipse at var(--mx) calc(var(--my) + var(--s)*.36),#c84b1859 0%,#6e21082e 42%,#0000 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.5'%3E%3Cpath d='M0 24h120M0 48h120M0 72h120M34 0v24M92 0v24M16 24v24M70 24v24M46 48v24M104 48v24'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 72px,
+  linear-gradient(180deg,#0c0806,#1a100b 60%,#110a07);
+ border:2px solid #4a2e1f;
+}
+/* Žeravica na kamenom ognjištu ispod jela */
+.a1{
+ left:var(--mx);top:calc(var(--my) + var(--s)*.34);width:calc(var(--s)*1.28);height:calc(var(--s)*.48);
+ translate:-50% -50%;border-radius:50%;
+ background:radial-gradient(ellipse,#ff963899 0%,#d9411166 44%,#0000 74%);
+ filter:blur(8px);
+ animation:zeravica 3.2s ease-in-out infinite alternate;
+}
+@keyframes zeravica{from{opacity:.68;scale:.96}to{opacity:1;scale:1.05}}
+/* Kovani željezni lanac (komoštre) koji visi s vrha komina prema peki/tanjuru */
+.a2{
+ left:var(--mx);top:0;width:28px;height:calc(var(--my) - var(--s)*.36);translate:-50% 0;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 56'%3E%3Crect x='8' y='2' width='12' height='24' rx='6' fill='none' stroke='%233d2e26' stroke-width='4'/%3E%3Crect x='11' y='24' width='6' height='14' rx='3' fill='%23281d18'/%3E%3Crect x='8' y='32' width='12' height='22' rx='6' fill='none' stroke='%2348362d' stroke-width='4'/%3E%3C/svg%3E") 50% 0/24px 48px repeat-y;
+ opacity:.88;
+}
+/* Kameni svod komina na vrhu pozornice */
+.b1{
+ left:0;right:0;top:0;height:44px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 44' preserveAspectRatio='none'%3E%3Cpath fill='%23261912' d='M0 0h400v44C330 16 265 10 200 10S70 16 0 44z'/%3E%3Cpath fill='none' stroke='%23593a28' stroke-width='2' d='M0 43C70 15 135 9 200 9s130 6 200 34'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+}
+.dish{filter:drop-shadow(0 18px 16px #000d)}
+#floats{display:none}
+.mijena .a1{animation:plamsaj .65s ease-out}
+@keyframes plamsaj{from{filter:blur(6px) brightness(1.5);scale:1.12}}
+
+/* Kartica s etiketom na dimljenom pergamentu s kovanim zakovicama */
+#copy{
+ background:
+  radial-gradient(circle at 12px 12px,#3b2416 0 3.5px,#0000 4px),
+  radial-gradient(circle at calc(100% - 12px) 12px,#3b2416 0 3.5px,#0000 4px),
+  radial-gradient(circle at 12px calc(100% - 12px),#3b2416 0 3.5px,#0000 4px),
+  radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),#3b2416 0 3.5px,#0000 4px),
+  linear-gradient(180deg,#f5e7cf,#ead5b5);
+ border:2px solid #6e4528;
+ border-radius:10px;
+ box-shadow:0 14px 34px #000c,inset 0 0 0 4px #f5e7cf,inset 0 0 0 5px #8c5a3666;
+ color:#2b170c;
+}
+#copy h2{color:#4a1c0b;font-size:clamp(24px,7.2vw,38px)}
+#copy p{color:#4a3323;margin:6px auto 10px}
+#stage .round{border-color:#6e452888;color:#3b1d0e;background:#0000000a}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+#cats button{font-family:var(--fd);font-size:17px}
+
+#intro{
+ background:radial-gradient(circle at 50% 42%,#c84b1852,#160d09 62%,#0b0705);
+}
+#iArt::before{
+ content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;
+ border-radius:50%;background:radial-gradient(circle,#ff8c3840,#0000 70%);
+ border:2px dashed #8c5a3666;
+}
+.hello{
+ margin:0 16px 20px;width:auto;padding:30px 20px 26px;border-radius:12px;
+ background:linear-gradient(180deg,#f5e7cf,#ead5b5);color:#2b170c;
+ border:2px solid #6e4528;box-shadow:0 18px 40px #000d;
+}
+.hello h1{color:#4a1c0b;font-size:clamp(36px,10.5vw,76px)}
+.hello p{color:#4a3323}
+
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy{padding:36px 36px 24px}
+}

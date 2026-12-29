@@ -1,0 +1,394 @@
+@import url(../fonts/josefin-sans-700.css);
+@import url(../fonts/barlow-500.css);
+
+/* Tikovina i jahta (Riva Yacht Bar) — dual night/day, lay: kolo */
+:root{
+ --fd:"josefin-sans-700","Segoe UI",sans-serif;
+ --ft:"barlow-500",system-ui,"Segoe UI",sans-serif;
+ --r1:12px;
+ --r2:24px;
+ --rc:99px;
+ --bg:#071320;
+ --ink:#f3f7fc;
+ --soft:#9db4ca;
+ --card:#0d1f33;
+ --line:#9ad0ff29;
+ --price:#f2c46d;
+ --lift:18px;
+ --teak1:#4a2b16;
+ --teak2:#5b361c;
+ --teak3:#3d2211;
+ --caulk:#140b06;
+ --seam:#7c4d2b55;
+ --sea1:#1888b8;
+ --sea2:#0b4f78;
+ --sea3:#052640;
+ --ring:#d8e6f3cc;
+ --brass:#e5bd6b;
+ font-synthesis:none;
+ color-scheme:dark;
+}
+:root.day{
+ --bg:#f4f0e8;
+ --ink:#092138;
+ --soft:#486178;
+ --card:#ffffff;
+ --line:#09213822;
+ --price:#0b4f7c;
+ --teak1:#b98049;
+ --teak2:#c98f56;
+ --teak3:#a66f3b;
+ --caulk:#2a190d;
+ --seam:#e4b58070;
+ --sea1:#6ce2e8;
+ --sea2:#1ca3c4;
+ --sea3:#0c658c;
+ --ring:#092138cc;
+ --brass:#9a6f21;
+ color-scheme:light;
+}
+
+h1,h2,h3,#brand{
+ font-family:var(--fd);
+ text-transform:uppercase;
+ letter-spacing:.05em;
+ line-height:1.12;
+}
+#brand{font-size:19px;letter-spacing:.08em}
+
+/* ---------- UVODNI ZASLON (#intro) ---------- */
+#intro{
+ background:
+  radial-gradient(circle at 50% 36%,#1a7ea888,#092844cc 48%,#05111e 82%),
+  repeating-linear-gradient(90deg,#100804 0 3px,#4d2d18 3px 41px,#5a351c 41px 78px,#100804 78px 81px);
+ color:#f4f8fc;
+}
+.day #intro{
+ background:
+  radial-gradient(circle at 50% 36%,#5fd6e4cc,#0e5880d8 50%,#072842f2 86%),
+  repeating-linear-gradient(90deg,#2a190d 0 3px,#b98049 3px 41px,#c98f56 41px 78px,#2a190d 78px 81px);
+}
+#iArt::before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:36%;
+ width:min(86vw,52svh);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ border-radius:50%;
+ background:
+  radial-gradient(circle at 38% 30%,#7be7f255,#147ca6 52%,#062c47 72%,transparent 73%),
+  conic-gradient(from 25deg,#eef6fc,#8ea2b6 18%,#ffffff 34%,#6d8296 52%,#e4eef7 68%,#8599ad 85%,#eef6fc);
+ -webkit-mask:radial-gradient(circle,#000 71%,#000 100%);
+ mask:radial-gradient(circle,#000 71%,#000 100%);
+ box-shadow:
+  inset 0 0 0 4px #e5bd6b99,
+  0 0 0 2px #0008,
+  0 26px 54px #000b;
+ animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both;
+}
+#iArt>:not(.logo){z-index:1}
+.hello{
+ z-index:2;
+ background:linear-gradient(transparent,#05111ee8 42%,#040d18);
+}
+.hello h1{
+ font-size:clamp(34px,9.5vw,68px);
+ letter-spacing:.09em;
+ text-shadow:0 4px 20px #000a;
+}
+.hello p{color:#c9dfef;letter-spacing:.03em}
+.hello .main{
+ background:linear-gradient(135deg,#136296,#0b436b);
+ color:#fff;
+ border:1px solid #e5bd6b88;
+ box-shadow:0 10px 26px #0007;
+ letter-spacing:.08em;
+ text-transform:uppercase;
+}
+
+/* ---------- ZAGLAVLJE I KATEGORIJE ---------- */
+#cats{
+ border-bottom:1px solid var(--line);
+ gap:6px;
+}
+#cats button{
+ text-transform:uppercase;
+ letter-spacing:.06em;
+ font-size:13.5px;
+ border:1px solid transparent;
+}
+#cats [aria-current=true]{
+ background:var(--red);
+ color:var(--on);
+ border-color:color-mix(in srgb,var(--brass) 55%,transparent);
+ box-shadow:0 4px 14px #0e4d7838;
+}
+
+/* ---------- POZORNICA (#stage): PALUBA OD TIKOVINE ---------- */
+#stage{
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .45' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .06 0 0 0 0 .02 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+ color:#f4f8fc;
+ border:1px solid #ffffff24;
+ box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -1px 0 #0008,0 18px 40px #0006;
+ background:
+  radial-gradient(ellipse at var(--mx) var(--my),#0000 32%,#040b14b8 96%),
+  var(--grain),
+  repeating-linear-gradient(90deg,
+   var(--caulk) 0 3px,
+   var(--seam) 3px 4px,
+   var(--teak1) 4px 23px,
+   var(--teak2) 23px 42px,
+   var(--teak3) 42px 44px,
+   var(--caulk) 44px 47px,
+   var(--seam) 47px 48px,
+   var(--teak2) 48px 70px,
+   var(--teak1) 70px 90px
+  );
+}
+.day #stage{
+ color:#092138;
+ border:1px solid #09213826;
+ box-shadow:inset 0 1px 0 #ffffffb0,0 16px 34px #0921381a;
+ background:
+  radial-gradient(ellipse at var(--mx) var(--my),#ffffff38 20%,#6e431e2e 95%),
+  var(--grain),
+  repeating-linear-gradient(90deg,
+   var(--caulk) 0 3px,
+   var(--seam) 3px 4px,
+   var(--teak1) 4px 23px,
+   var(--teak2) 23px 42px,
+   var(--teak3) 42px 44px,
+   var(--caulk) 44px 47px,
+   var(--seam) 47px 48px,
+   var(--teak2) 48px 70px,
+   var(--teak1) 70px 90px
+  );
+}
+
+/* Kromirana palubna letva uz gornji rub */
+#stage::before{
+ content:"";
+ position:absolute;
+ inset:0 0 auto;
+ height:7px;
+ z-index:2;
+ pointer-events:none;
+ background:linear-gradient(180deg,#ffffffd9,#9fb2c4 52%,#4c5f73 85%,#1b2836);
+ opacity:.75;
+}
+
+/* a1: KRUŽNO BRODSKO OKNO S POGLEDOM NA MORE */
+#scene .a1{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.12);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ border-radius:50%;
+ background:
+  radial-gradient(circle at 36% 26%,#ffffff85 0 4%,#9bf4ff44 16%,transparent 42%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-opacity='.22' stroke-width='2' d='M-20 55q30-12 60 0t60 0 60 0 60 0M-20 95q30-14 60 0t60 0 60 0 60 0M-20 135q30-12 60 0t60 0 60 0 60 0M-20 170q30-10 60 0t60 0 60 0 60 0'/%3E%3C/svg%3E") 0 0/120px 120px,
+  radial-gradient(circle at 45% 32%,var(--sea1),var(--sea2) 56%,var(--sea3) 92%);
+ box-shadow:inset 0 12px 26px #001424aa,inset 0 -8px 18px #7beeff33;
+ animation:seaDrift 11s linear infinite;
+}
+@keyframes seaDrift{
+ to{background-position:0 0,120px 60px,0 0}
+}
+
+/* a2: KROMIRANI / MJEDENI OBRUB BRODSKOG OKNA S VIJCIMA */
+#scene .a2{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.34);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cdefs%3E%3ClinearGradient id='cr' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f7fbff'/%3E%3Cstop offset='.28' stop-color='%239eb1c4'/%3E%3Cstop offset='.52' stop-color='%23ffffff'/%3E%3Cstop offset='.78' stop-color='%23607386'/%3E%3Cstop offset='1' stop-color='%23dce7f2'/%3E%3C/linearGradient%3E%3ClinearGradient id='br' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%239c7328'/%3E%3Cstop offset='.5' stop-color='%23f5d68e'/%3E%3Cstop offset='1' stop-color='%238c621c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='108' width='14' height='24' rx='4' fill='url(%23cr)' stroke='%232b3947' stroke-width='1.5'/%3E%3Crect x='224' y='111' width='14' height='18' rx='4' fill='url(%23br)' stroke='%232b3947' stroke-width='1.5'/%3E%3Cpath fill='url(%23cr)' fill-rule='evenodd' d='M120 6a114 114 0 1 0 0 228 114 114 0 1 0 0-228zm0 21a93 93 0 1 1 0 186 93 93 0 1 1 0-186z'/%3E%3Ccircle cx='120' cy='120' r='113' fill='none' stroke='%231d2a36' stroke-opacity='.55' stroke-width='1.5'/%3E%3Ccircle cx='120' cy='120' r='94.5' fill='none' stroke='url(%23br)' stroke-width='3.5'/%3E%3Ccircle cx='120' cy='120' r='91.5' fill='none' stroke='%23102030' stroke-opacity='.65' stroke-width='1.5'/%3E%3Cg fill='url(%23br)' stroke='%232c2210' stroke-width='1'%3E%3Ccircle cx='120' cy='16.5' r='4.3'/%3E%3Ccircle cx='171.8' cy='30.4' r='4.3'/%3E%3Ccircle cx='209.6' cy='68.2' r='4.3'/%3E%3Ccircle cx='223.5' cy='120' r='4.3'/%3E%3Ccircle cx='209.6' cy='171.8' r='4.3'/%3E%3Ccircle cx='171.8' cy='209.6' r='4.3'/%3E%3Ccircle cx='120' cy='223.5' r='4.3'/%3E%3Ccircle cx='68.2' cy='209.6' r='4.3'/%3E%3Ccircle cx='30.4' cy='171.8' r='4.3'/%3E%3Ccircle cx='16.5' cy='120' r='4.3'/%3E%3Ccircle cx='30.4' cy='68.2' r='4.3'/%3E%3Ccircle cx='68.2' cy='30.4' r='4.3'/%3E%3C/g%3E%3Cg stroke='%2333240c' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M118 16.5h4M170 31.5l3.6-2.2M208.5 70l2.2-3.6M223.5 118v4M208.5 170l2.2 3.6M170 208.5l3.6 2.2M118 223.5h4M70 208.5l-3.6 2.2M31.5 170l-2.2 3.6M16.5 118v4M31.5 70l-2.2-3.6M70 31.5l-3.6-2.2'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+ filter:drop-shadow(0 14px 22px #0009);
+}
+.day #scene .a2{filter:drop-shadow(0 12px 20px #2b180852)}
+
+/* a3: PRECIZNI PRSTEN STUPNJEVA KOMPASA (okreće se za var(--turn)*30deg) */
+#scene .a3{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.58);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ rotate:calc(var(--turn,0)*30deg);
+ transition:rotate .85s cubic-bezier(.2,.8,.2,1);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 280'%3E%3Ccircle cx='140' cy='140' r='134' fill='none' stroke='%23e5bd6b' stroke-opacity='.55' stroke-width='1'/%3E%3Ccircle cx='140' cy='140' r='128' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='5' stroke-dasharray='1.3 9.87'/%3E%3Ccircle cx='140' cy='140' r='126' fill='none' stroke='%23e5bd6b' stroke-opacity='.85' stroke-width='9' stroke-dasharray='1.8 31.18'/%3E%3Ccircle cx='140' cy='140' r='119' fill='none' stroke='%23ffffff' stroke-opacity='.28' stroke-width='.9'/%3E%3Cpath fill='%23e5bd6b' d='M140 2l5 13-5-3-5 3zM278 140l-13 5 3-5-3-5zM140 278l5-13-5 3-5-3zM2 140l13 5-3-5 3-5z'/%3E%3Cpath stroke='%23e5bd6b' stroke-opacity='.65' stroke-width='1.6' d='M235 45l-8 8M235 235l-8-8M45 235l8-8M45 45l8 8'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.day #scene .a3{
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 280'%3E%3Ccircle cx='140' cy='140' r='134' fill='none' stroke='%23092138' stroke-opacity='.38' stroke-width='1'/%3E%3Ccircle cx='140' cy='140' r='128' fill='none' stroke='%23092138' stroke-opacity='.55' stroke-width='5' stroke-dasharray='1.3 9.87'/%3E%3Ccircle cx='140' cy='140' r='126' fill='none' stroke='%238c621c' stroke-opacity='.9' stroke-width='9' stroke-dasharray='1.8 31.18'/%3E%3Ccircle cx='140' cy='140' r='119' fill='none' stroke='%23092138' stroke-opacity='.24' stroke-width='.9'/%3E%3Cpath fill='%238c621c' d='M140 2l5 13-5-3-5 3zM278 140l-13 5 3-5-3-5zM140 278l5-13-5 3-5-3zM2 140l13 5-3-5 3-5z'/%3E%3Cpath stroke='%23092138' stroke-opacity='.55' stroke-width='1.6' d='M235 45l-8 8M235 235l-8-8M45 235l8-8M45 45l8 8'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* a4: FIKSNI MJEDENI POKAZIVAČ KURSA NA VRHU OKNA */
+#scene .a4{
+ left:var(--mx);
+ top:calc(var(--my) - var(--s)*.81);
+ width:16px;
+ height:14px;
+ translate:-50% -50%;
+ clip-path:polygon(50% 100%,0 0,100% 0);
+ background:linear-gradient(180deg,#fff0c2,var(--brass));
+ filter:drop-shadow(0 2px 4px #0008);
+}
+
+/* KRUŽNI NATPIS LOKALA (.prsten) */
+.prsten{
+ display:block;
+ width:calc(var(--s)*1.76);
+ height:calc(var(--s)*1.76);
+ rotate:calc(var(--turn,0)*-12deg);
+ transition:rotate .95s cubic-bezier(.2,.8,.2,1);
+ opacity:.46;
+}
+.prsten text{
+ fill:var(--ring);
+ font:700 7.6px var(--fd);
+ letter-spacing:2.4px;
+}
+
+/* b1: ODSJAJ STAKLA BRODSKOG OKNA PRI LISTANJU (.mijena) */
+#front .b1{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.12);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ border-radius:50%;
+ overflow:hidden;
+ opacity:0;
+ background:linear-gradient(118deg,transparent 34%,#ffffff55 47%,#ffffff99 50%,#ffffff22 54%,transparent 66%);
+ background-size:240% 240%;
+}
+#stage.mijena #front .b1{
+ animation:portholeGlint .78s cubic-bezier(.22,.75,.25,1);
+}
+@keyframes portholeGlint{
+ 0%{opacity:0;background-position:130% 130%}
+ 25%{opacity:.85}
+ 100%{opacity:0;background-position:-30% -30%}
+}
+
+/* BRODSKI BROJAČ STAVKE (#note .rbr) */
+.rbr{
+ display:inline-flex;
+ align-items:baseline;
+ gap:2px;
+ position:absolute;
+ top:16px;
+ left:16px;
+ padding:5px 12px;
+ border-radius:99px;
+ background:#071524cc;
+ border:1px solid #e5bd6b66;
+ color:#f4f8fc;
+ font:700 13px/1 var(--fd);
+ letter-spacing:.08em;
+ backdrop-filter:blur(6px);
+}
+.rbr i{font-style:normal;opacity:.68;font-size:11px}
+.day .rbr{
+ background:#ffffffd9;
+ border-color:#09213830;
+ color:#092138;
+}
+
+/* ---------- OPIS JELA I KONTROLE (#copy) ---------- */
+#copy h2{
+ letter-spacing:.04em;
+}
+#copy p{
+ font-size:16.5px;
+ line-height:1.42;
+}
+.badge{
+ background:#f4f8fc;
+ color:#092138;
+ letter-spacing:.05em;
+ text-transform:uppercase;
+ font-size:11.5px;
+ border:1px solid #e5bd6b88;
+}
+.badge.deal{
+ background:linear-gradient(135deg,#ffe08c,#e5b24c);
+ color:#1a1204;
+}
+.acts .main{
+ border:1px solid color-mix(in srgb,var(--brass) 55%,transparent);
+ box-shadow:0 8px 20px #04101c55;
+ letter-spacing:.04em;
+}
+#stage .round{
+ background:#07162688;
+ border-color:#e5bd6b80;
+ color:#f4f8fc;
+ backdrop-filter:blur(4px);
+}
+.day #stage .round{
+ background:#ffffffcc;
+ border-color:#09213840;
+ color:#092138;
+}
+
+/* ---------- MOBILNI PRIKAZ ---------- */
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ #stage{
+  --lift:22px;
+  --pod:14px;
+  --puni:.84;
+  --max:64vw;
+ }
+ #copy{
+  padding:24px 18px 16px;
+  background:linear-gradient(180deg,transparent,#06121ee0 26%,#05101bf5);
+ }
+ .day #copy{
+  background:linear-gradient(180deg,transparent,#f6f2eae6 26%,#f4efe5fa);
+ }
+ #copy h2{font-size:clamp(22px,6.8vw,36px)}
+ #copy p{color:#d5e4f2}
+ .day #copy p{color:#2c465e}
+}
+
+/* ---------- DESKTOP PRIKAZ ---------- */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ :root{--s:min(33vw,50svh)}
+ #stage{--mx:69%;--my:50%}
+ #copy{
+  background:#071524db;
+  border:1px solid #e5bd6b59;
+  border-radius:20px;
+  padding:28px 30px 24px;
+  box-shadow:0 20px 44px #0008,inset 0 1px 0 #ffffff22;
+  backdrop-filter:blur(10px);
+ }
+ .day #copy{
+  background:#ffffffe8;
+  border-color:#09213829;
+  box-shadow:0 18px 40px #2b180824,inset 0 1px 0 #fff;
+ }
+ #copy h2{font-size:clamp(34px,3.8vw,58px)}
+ #copy p{color:#cbdff0;margin:12px 0 20px}
+ .day #copy p{color:#355068}
+ .rbr{left:auto;right:22px;top:20px}
+}
+
+/* ---------- POPIS, DOCK I LISTOVI ---------- */
+#q,.chip,#lang{
+ border-color:var(--line);
+}
+#rows h3{
+ letter-spacing:.06em;
+ font-size:22px;
+ color:var(--ink);
+ border-bottom:1px solid var(--line);
+ padding-bottom:6px;
+}
+#dock{
+ backdrop-filter:blur(12px);
+}

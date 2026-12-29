@@ -1,5 +1,5 @@
 // Naslovnica kataloga. Adresa #hotel, #grill… otvori stranicu već u izgledu tog lokala, pa se kupcu može poslati baš njegova.
-// #konoba/kamen usto odabere i jedan od deset izgleda (looks.js).
+// #konoba/kamen usto odabere i jedan od dvadeset izgleda (looks.js).
 const $=s=>document.querySelector(s),root=document.documentElement,stage=$('#stage')
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)')
 const LOKALI={
@@ -78,7 +78,7 @@ function nacrtaj(k){
  $('#kod').hidden=!javno;if(javno)$('#kod i').innerHTML=kod(adresa(l))
  $('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg').trim()
  koraci(k);jelovnik(k)
- $('#hDeset').textContent='Deset izgleda za '+VRSTE[k]
+ $('#hDeset').textContent='Dvadeset izgleda za '+VRSTE[k]
  $('#deset').innerHTML=looksFor(k).map(x=>`<li><a href="${ogled(x)}" data-x="${x}"><img src="web/izgledi/${x}.webp" width="360" height="702" loading="lazy" alt=""><strong>${esc(LOOKS[x].ime)}</strong><span>${esc(LOOKS[x].opis)}</span></a></li>`).join('')
  $('#deset').scrollLeft=0;natpisi()
 }

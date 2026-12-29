@@ -1,0 +1,304 @@
+@import url(../fonts/titan-one.css);
+@import url(../fonts/baloo-2-800.css);
+
+/* Pop-art slastice (Šećerni Oblak) — tema: day, lay: skok */
+:root:root{
+ --fd:"titan-one",system-ui,sans-serif;
+ --ft:"baloo-2-800",system-ui,sans-serif;
+ --bg:#fff5fa;
+ --ink:#1d1024;
+ --soft:#583a66;
+ --card:#ffffff;
+ --line:#1d1024;
+ --price:#c91068;
+ --r1:18px;
+ --r2:26px;
+ --rc:99px;
+ --lift:18px;
+ --check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' fill='%23fff8ec'/%3E%3Cg stroke='%231d1024' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath fill='%23ff70ad' d='M0 16Q30 4 60 16v30Q30 34 0 46zM120 16Q150 4 180 16v30Q150 34 120 46z'/%3E%3Cpath fill='%238be06b' d='M60 16Q90 28 120 16v30Q90 58 60 46zM180 16Q210 28 240 16v30Q210 58 180 46z'/%3E%3Cpath fill='%238be06b' d='M0 46Q30 34 60 46v32Q30 66 0 78zM120 46Q150 34 180 46v32Q150 66 120 78z'/%3E%3Cpath fill='%23fff8ec' d='M60 46Q90 58 120 46v32Q90 90 60 78zM180 46Q210 58 240 46v32Q210 90 180 78z'/%3E%3Cpath fill='%23ff70ad' d='M60 78Q90 90 120 78v32Q90 122 60 110zM180 78Q210 90 240 78v32Q210 122 180 110z'/%3E%3Cpath fill='%23fff8ec' d='M0 78Q30 66 60 78v32Q30 98 0 110zM120 78Q150 66 180 78v32Q150 98 120 110z'/%3E%3C/g%3E%3C/svg%3E");
+ color-scheme:light;
+ font-synthesis:none;
+}
+
+:root :is(h1,h2,h3,#brand){
+ font-family:var(--fd);
+ font-weight:400;
+ letter-spacing:.01em;
+ line-height:1.06;
+}
+#brand{
+ font-size:21px;
+ color:#e01e79;
+ text-shadow:1.5px 1.5px 0 var(--ink);
+}
+
+/* Kategorije kao pop-art bomboni s tvrdom sjenom */
+#cats{background:var(--bg);padding-bottom:12px}
+#cats button{
+ background:#fff;
+ color:var(--ink);
+ border:2.5px solid var(--ink);
+ box-shadow:3px 3px 0 var(--ink);
+ margin-right:3px;
+}
+#cats [aria-current=true]{
+ background:#8be06b;
+ color:var(--ink);
+ box-shadow:3px 3px 0 var(--ink);
+ translate:-1px -1px;
+}
+
+/* Pozornica s debelim 3px crnim obrubom i tvrdom pomaknutom bombon-sjenom */
+:root:root #stage{
+ --pod:26px;
+ color:var(--ink);
+ background:
+  radial-gradient(circle at var(--mx) calc(var(--my) - 10px),#fffef8 0%,#ffe3f0 48%,#eaf9dc 96%);
+ border:3px solid var(--ink);
+ box-shadow:6px 6px 0 var(--ink),10px 10px 0 #ff7eb9;
+}
+
+/* a1: Valovita šahovnica jagode i pistacije u perspektivi */
+#scene .a1{
+ left:-6%;
+ right:-6%;
+ top:calc(var(--my) + var(--s)*.12);
+ height:128px;
+ background:var(--check) calc(var(--turn,0)*-36px) 0/240px 120px repeat-x;
+ transform:perspective(360px) rotateX(22deg);
+ border-top:3px solid var(--ink);
+ border-bottom:3px solid var(--ink);
+ box-shadow:0 5px 0 var(--ink);
+ transition:background-position .7s cubic-bezier(.3,1.6,.45,1);
+}
+
+/* a6: Valovita pop-art naljepnica u oblaku iza same slastice */
+#scene .a6{
+ left:var(--mx);
+ top:var(--my);
+ width:calc(var(--s)*1.12);
+ height:calc(var(--s)*1.12);
+ translate:-50% -50%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Ccircle cx='116' cy='116' r='86' fill='%238be06b' stroke='%231d1024' stroke-width='5'/%3E%3Ccircle cx='107' cy='107' r='86' fill='%23ffe761' stroke='%231d1024' stroke-width='5'/%3E%3Cpath d='M58 64a68 68 0 0 1 56-22' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+ rotate:calc(var(--turn,0)*24deg);
+ transition:rotate .7s cubic-bezier(.3,1.75,.45,1);
+}
+
+/* a2..a5: Četverokrake pop-art zvjezdice koje se vrte i poskakuju s --turn */
+#scene .a2,#scene .a3,#scene .a4,#scene .a5{
+ width:44px;
+ height:44px;
+ background-size:contain;
+ background-repeat:no-repeat;
+ transition:transform .68s cubic-bezier(.3,1.85,.45,1);
+}
+#scene .a2{
+ left:calc(var(--mx) - var(--s)*.58);
+ top:calc(var(--my) - var(--s)*.46);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M35 7c3 18 9 24 27 27-18 3-24 9-27 27-3-18-9-24-27-27 18-3 24-9 27-27z' fill='%231d1024'/%3E%3Cpath d='M31 4c3 18 9 24 27 27-18 3-24 9-27 27-3-18-9-24-27-27 18-3 24-9 27-27z' fill='%23ffe03d' stroke='%231d1024' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='25' r='3' fill='%23fff'/%3E%3C/svg%3E");
+ transform:rotate(calc(var(--turn,0)*90deg));
+}
+#scene .a3{
+ left:calc(var(--mx) + var(--s)*.44);
+ top:calc(var(--my) - var(--s)*.48);
+ width:38px;
+ height:38px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M35 7c3 18 9 24 27 27-18 3-24 9-27 27-3-18-9-24-27-27 18-3 24-9 27-27z' fill='%231d1024'/%3E%3Cpath d='M31 4c3 18 9 24 27 27-18 3-24 9-27 27-3-18-9-24-27-27 18-3 24-9 27-27z' fill='%23ff5ca8' stroke='%231d1024' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='25' r='3' fill='%23fff'/%3E%3C/svg%3E");
+ transform:rotate(calc(var(--turn,0)*-120deg));
+}
+#scene .a4{
+ left:calc(var(--mx) + var(--s)*.46);
+ top:calc(var(--my) + var(--s)*.14);
+ width:36px;
+ height:36px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M35 7c3 18 9 24 27 27-18 3-24 9-27 27-3-18-9-24-27-27 18-3 24-9 27-27z' fill='%231d1024'/%3E%3Cpath d='M31 4c3 18 9 24 27 27-18 3-24 9-27 27-3-18-9-24-27-27 18-3 24-9 27-27z' fill='%235ce1e6' stroke='%231d1024' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+ transform:rotate(calc(var(--turn,0)*135deg));
+}
+#scene .a5{
+ left:calc(var(--mx) - var(--s)*.56);
+ top:calc(var(--my) + var(--s)*.1);
+ width:34px;
+ height:34px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M35 7c3 18 9 24 27 27-18 3-24 9-27 27-3-18-9-24-27-27 18-3 24-9 27-27z' fill='%231d1024'/%3E%3Cpath d='M31 4c3 18 9 24 27 27-18 3-24 9-27 27-3-18-9-24-27-27 18-3 24-9 27-27z' fill='%238be06b' stroke='%231d1024' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+ transform:rotate(calc(var(--turn,0)*-90deg));
+}
+#stage.mijena #scene .a2{animation:starHop .55s cubic-bezier(.3,1.8,.45,1)}
+#stage.mijena #scene .a3{animation:starHop .55s .06s cubic-bezier(.3,1.8,.45,1)}
+#stage.mijena #scene .a4{animation:starHop .55s .12s cubic-bezier(.3,1.8,.45,1)}
+#stage.mijena #scene .a5{animation:starHop .55s .09s cubic-bezier(.3,1.8,.45,1)}
+@keyframes starHop{
+ 0%{scale:1}
+ 45%{scale:1.38;translate:0 -10px}
+ 100%{scale:1;translate:0 0}
+}
+
+/* rbr: Pop-art naljepnica s brojem */
+.rbr{
+ display:inline-flex;
+ align-items:baseline;
+ gap:1px;
+ position:absolute;
+ left:14px;
+ top:14px;
+ padding:5px 12px;
+ border-radius:99px;
+ background:#ffe03d;
+ color:var(--ink);
+ border:2.5px solid var(--ink);
+ box-shadow:3px 3px 0 var(--ink);
+ font:800 14px/1 var(--ft);
+ rotate:-4deg;
+}
+.rbr i{font-style:normal;opacity:.75;font-size:12px}
+
+/* #copy s 3px crnim obrubom i tvrdom pomaknutom sjenom */
+#copy{
+ left:12px;
+ right:12px;
+ bottom:12px;
+ padding:12px 14px 10px;
+ background:#ffffff;
+ border:3px solid var(--ink);
+ border-radius:22px;
+ box-shadow:5px 5px 0 var(--ink),9px 9px 0 #8be06b;
+}
+#copy h2{
+ color:var(--ink);
+ font-size:clamp(22px,min(6.8vw,calc(132vw/var(--rijec,8))),38px);
+}
+#copy p{
+ color:var(--soft);
+ font-size:15px;
+ line-height:1.34;
+ margin:5px auto 10px;
+}
+.badge{
+ background:#ff7eb9;
+ color:var(--ink);
+ border:2px solid var(--ink);
+ box-shadow:2px 2px 0 var(--ink);
+}
+.badge.deal{background:#ffe03d}
+
+/* .main gumbi s 3px crnim obrubom i tvrdom bombon-sjenom */
+.main{
+ background:var(--red);
+ color:var(--on);
+ border:3px solid var(--ink);
+ box-shadow:4px 4px 0 var(--ink);
+ transition:translate .12s,box-shadow .12s;
+}
+.main:active:not(:disabled){
+ translate:2px 2px;
+ box-shadow:2px 2px 0 var(--ink);
+}
+#stage .round{
+ background:#ffe03d;
+ color:var(--ink);
+ border:2.5px solid var(--ink);
+ box-shadow:3px 3px 0 var(--ink);
+}
+.mini{margin-top:4px}
+.mini button{color:#c91068;text-decoration-thickness:2px}
+
+/* Popis, filtri i donja traka */
+#q,#lang{
+ border:2.5px solid var(--ink);
+ box-shadow:3px 3px 0 var(--ink);
+ background:#fff;
+}
+.chip{
+ border:2.5px solid var(--ink);
+ box-shadow:3px 3px 0 var(--ink);
+ background:#fff;
+}
+.chip[aria-pressed=true]{
+ background:#ffe03d;
+ color:var(--ink);
+}
+#rows h3{
+ display:inline-block;
+ background:#ffe03d;
+ padding:3px 12px;
+ border:2.5px solid var(--ink);
+ border-radius:12px;
+ box-shadow:3px 3px 0 var(--ink);
+}
+.row{border-bottom:2px dashed #1d102433}
+.row .round{
+ border:2px solid var(--ink);
+ background:#8be06b;
+ box-shadow:2px 2px 0 var(--ink);
+}
+#dock{
+ background:#fff;
+ border-top:3px solid var(--ink);
+}
+#dock .cart{
+ border:2.5px solid var(--ink);
+ box-shadow:3px 3px 0 var(--ink);
+}
+#dock em{border:2px solid var(--ink);background:#ffe03d}
+
+/* Intro zaslon dobrodošlice */
+:root:root #intro{
+ color:var(--ink);
+ background:
+  var(--check) 0 12%/240px 120px repeat-x,
+  radial-gradient(circle at 50% 36%,#fffef7 0%,#ffdceb 52%,#e5f8d5 100%);
+}
+#iArt::before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:36%;
+ width:min(78vw,45svh);
+ aspect-ratio:1;
+ translate:-50% -50%;
+ border-radius:50%;
+ background:#ffe761;
+ border:4px solid var(--ink);
+ box-shadow:8px 8px 0 #8be06b,8px 8px 0 4px var(--ink);
+ pointer-events:none;
+}
+:root:root .hello{
+ z-index:3;
+ width:min(520px,calc(100% - 28px));
+ margin:0 auto 20px;
+ padding:24px 20px;
+ background:#ffffff;
+ border:3px solid var(--ink);
+ border-radius:26px;
+ box-shadow:6px 6px 0 var(--ink),11px 11px 0 #ff7eb9;
+}
+:root:root .hello h1{
+ color:var(--ink);
+ font-size:clamp(34px,10vw,64px);
+}
+:root:root .hello p{color:var(--soft)}
+
+/* Računalo (široki zaslon): pop-art kartica lijevo, poskakujuća slastica desno */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #scene .a1{
+  top:auto;
+  bottom:10%;
+  height:140px;
+ }
+ #copy{
+  left:4.5%;
+  right:auto;
+  width:39%;
+  bottom:auto;
+  top:50%;
+  translate:0 -50%;
+  padding:24px 26px 20px;
+  border-radius:26px;
+  box-shadow:7px 7px 0 var(--ink),12px 12px 0 #ff7eb9;
+ }
+ #copy h2{font-size:clamp(36px,4.2vw,64px)}
+ #copy p{font-size:17.5px;margin:10px 0 18px}
+ .rbr{left:auto;right:20px;top:18px;rotate:4deg}
+}
+
+/* Dorada pri spajanju: čitljivost i razmaci */
+#brand{color:#c91068}

@@ -1,0 +1,48 @@
+/* Zlatni teatar: crveni baršunasti zastori i vijenac toplih kazališnih žaruljica oko slastice. */
+@import url(../fonts/limelight.css);
+@import url(../fonts/jost-500.css);
+:root:root{
+ --fd:"limelight",Georgia,serif;
+ --ft:"jost-500",system-ui,sans-serif;
+ --r1:18px;--r2:22px;--rc:18px;
+ --bg:#160609;--ink:#fdf2e4;--soft:#cfb3b6;--card:#260b11;--line:#f2c67233;--price:#f7cf7c;
+ font-synthesis:none;
+}
+#brand{font-size:21px}
+:root #stage{
+ color:#fdf2e4;
+ background:
+  radial-gradient(circle at var(--mx) var(--my),#59121e 0%,#26070d 58%,#120306 100%);
+ border:2px solid #d9a94e;
+}
+/* Vijenac toplih kazališnih žaruljica (marquee mirror) oko kolača */
+.a1{
+ left:var(--mx);top:var(--my);width:calc(var(--s)*1.24);aspect-ratio:1;translate:-50% -50%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='88' fill='%23330911' stroke='%23e3b459' stroke-width='5'/%3E%3Cg fill='%23fff6d6' stroke='%23ffb838' stroke-width='1.5'%3E%3Ccircle cx='100' cy='12' r='5'/%3E%3Ccircle cx='144' cy='24' r='5'/%3E%3Ccircle cx='176' cy='56' r='5'/%3E%3Ccircle cx='188' cy='100' r='5'/%3E%3Ccircle cx='176' cy='144' r='5'/%3E%3Ccircle cx='144' cy='176' r='5'/%3E%3Ccircle cx='100' cy='188' r='5'/%3E%3Ccircle cx='56' cy='176' r='5'/%3E%3Ccircle cx='24' cy='144' r='5'/%3E%3Ccircle cx='12' cy='100' r='5'/%3E%3Ccircle cx='24' cy='56' r='5'/%3E%3Ccircle cx='56' cy='24' r='5'/%3E%3C/g%3E%3C/svg%3E") 50% 50%/100% 100% no-repeat;
+ filter:drop-shadow(0 0 18px #ffb83866);
+}
+/* Naborani crveni kazališni zastori sa zlatnim rubom lijevo i desno */
+.b1,.b2{
+ top:0;width:14%;height:58%;
+ background:repeating-linear-gradient(90deg,#8c1626 0 8px,#5c0b16 8px 16px);
+ border-bottom:4px solid #e3b459;
+ border-radius:0 0 40px 0;
+ box-shadow:0 10px 24px #0009;
+}
+.b1{left:0}.b2{right:0;border-radius:0 0 0 40px}
+.dish{filter:drop-shadow(0 16px 16px #000c)}
+#floats{display:none}
+.mijena .a1{animation:zarulje .6s ease-out}
+@keyframes zarulje{from{filter:drop-shadow(0 0 34px #ffe49e) brightness(1.35)}}
+
+#copy h2{font-size:clamp(25px,7.5vw,42px);color:#ffe9ba}
+#copy p{color:#e6cfd1}
+#stage .round{border-color:#e3b45988;background:#160609aa}
+#cats [aria-current=true]{background:#c92838;color:#fff}
+
+#intro{background:radial-gradient(circle at 50% 36%,#631320,#140407 72%);border:2px solid #d9a94e}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(88vw,52svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:5px solid #e3b459;box-shadow:0 0 32px #ffb83866}
+.hello{background:linear-gradient(#0000,#140407eb 42%)}
+.hello h1{color:#ffe9ba;font-size:clamp(36px,11vw,80px)}.hello p{color:#f2c672}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){:root #stage{--lift:20px;--pod:18px;--puni:.82}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){.b1,.b2{width:7%}#copy{background:#1c070cd9;padding:28px 32px 20px;border-radius:16px;border:1px solid #d9a94e66}}
