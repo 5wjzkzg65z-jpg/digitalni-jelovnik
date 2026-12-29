@@ -1,0 +1,36 @@
+/* Stara karta: ruža vjetrova se okreće ispod tanjura, a brod plovi crtkanom rutom. */
+@import url(../fonts/metamorphous.css);
+:root{--fd:"metamorphous",Georgia,serif;--r1:3px;--r2:4px;--rc:3px;--bg:#1a130b;--ink:#f4e6c8;--soft:#c4ad84;--card:#281d11;--line:#f4e6c82e;--price:#e9b56f;--slovo:#f7e9cb;--dno:#1c140b;--ruta:#f0c987}
+:root.day{--bg:#f2e2bd;--ink:#3c2610;--soft:#6c5231;--card:#fbf0d5;--line:#3c26102e;--price:#8a2f12;--slovo:#3c2610;--dno:#efdcb1;--ruta:#8a3b1c}
+:is(h1,h2,h3,#brand){line-height:1.16}
+#brand{font-size:19px}
+:root #stage{color:var(--slovo);background:#e6cd96}
+.a1{inset:0;background:url(../img/t-karta.webp) 50% 0/max(100%,430px) auto}
+:root:not(.day) .a1{filter:brightness(.34) saturate(1.2)}
+/* ruža vjetrova: jedan korak na jelovniku je jedan vjetar */
+.a2{left:var(--mx);top:var(--my);width:calc(var(--s)*1.36);aspect-ratio:1;translate:-50% -50%;background:url(../img/o-ruza.webp) 0 0/100% 100%;transform:rotate(calc(var(--turn)*-45deg));transition:transform 1.4s cubic-bezier(.3,1.7,.4,1);filter:drop-shadow(0 6px 8px #3c26104d)}
+:root:not(.day) .a2{filter:brightness(.62) drop-shadow(0 6px 10px #000a)}
+.a3{inset:auto 0 0;height:min(300px,60%);background:linear-gradient(#0000,var(--dno) 34%)}
+/* ruta ispod jela */
+.a4{left:7%;right:7%;top:calc(var(--my) + var(--s)*.7);height:34px;background:var(--ruta);-webkit-mask:var(--val) 0 0/100% 100%;mask:var(--val) 0 0/100% 100%;--val:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 34' preserveAspectRatio='none'%3E%3Cpath d='M2 24c40-26 74-20 106-6s74 18 106 2 70-14 104-6' fill='none' stroke='%23000' stroke-width='2.600' stroke-dasharray='8 7' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.a5{left:calc(5% + var(--at)*78%);top:calc(var(--my) + var(--s)*.7 - 24px);width:46px;height:46px;transition:left 1.5s cubic-bezier(.4,0,.2,1);background:var(--ruta);-webkit-mask:var(--brod) 0 0/100%;mask:var(--brod) 0 0/100%;--brod:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath d='M4 32h38c-2 6-5 9-9 10H13c-4-1-7-4-9-10zM22 4h2v26h-2zM26 7c7 3 10 8 9 14h-9zM20 9c-7 3-11 8-11 14h11zM26 23h12c0 3-1 5-2 7H26zM20 25v5H8c-1-2-1-3-1-5z'/%3E%3C/svg%3E");animation:plovi 3s ease-in-out infinite alternate}
+@keyframes plovi{from{transform:translateY(-3px) rotate(-5deg)}to{transform:translateY(4px) rotate(5deg)}}
+.dish{filter:drop-shadow(0 14px 11px #2a180888)}
+#copy h2{font-size:clamp(22px,6.900vw,38px)}
+#copy p{font-weight:500}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+#cats button{font:400 15px/1.3 var(--fd)}
+#intro{background:linear-gradient(#0000 46%,#2a1a0a 82%),url(../img/t-karta.webp) 50% 0/cover #2a1a0a}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(116vw,70svh);aspect-ratio:1;translate:-50% -50%;background:url(../img/o-ruza.webp) 0 0/100%;animation:spin 90s linear infinite;filter:drop-shadow(0 16px 20px #2a180880)}
+.hello{background:linear-gradient(#2a1a0a00,#2a1a0ae6 40%)}.hello h1{font-size:clamp(34px,10vw,76px)}.hello p{color:#f0d9a8}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:4px;--pod:46px;--puni:.76;--max:68vw}
+ .a4{top:calc(100% - var(--ch) - 42px)}.a5{top:calc(100% - var(--ch) - 66px)}
+ .a3{height:calc(var(--ch) + 60px)}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(38px,3.47vw,66px)}
+ .a1{background-size:cover}.a3{inset:0 52% 0 0;height:auto;background:linear-gradient(90deg,var(--dno) 66%,#0000)}
+ .a4{left:47%;right:5%;top:88%}.a5{left:calc(46% + var(--at)*46%);top:calc(88% - 30px)}:root #stage{--my:44%;--s:min(32vw,52svh)}
+ #iArt::before{top:33%;width:62svh}:root [data-kind] #iArt>:not(.logo){top:33%;width:46svh}
+}

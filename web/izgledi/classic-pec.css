@@ -1,0 +1,45 @@
+/* Krušna peć: vatra gori u otvoru, a pizza na lopati izađe iz peći prema gostu. */
+@import url(../fonts/chonburi.css);
+:root:root{--fd:"chonburi",Georgia,serif;--r1:9px;--r2:14px;--rc:9px;--bg:#140805;--ink:#fdeeda;--soft:#c9a48c;--card:#26120b;--line:#fdeeda2b;--price:#ffab66}
+:is(h1,h2,h3,#brand){letter-spacing:-.005em;line-height:1.16}
+#brand{font-size:21px}
+:root #stage{color:#fdeeda;background:#1a0a05}
+/* slika je visoka kao prostor iznad opisa i još malo, da kameni prag bude iza pizze */
+.a1{--v:calc(100% - var(--ch,230px) + 74px);left:0;right:0;top:0;height:var(--v);background:url(../img/t-pec.webp) 50% 0/auto 100%}
+.a2{left:0;right:0;top:0;height:calc(100% - var(--ch,230px) + 78px);background:radial-gradient(ellipse 46% 46% at 47% 46%,#ff9a3a66,#ff6a1a2e 52%,#0000);animation:vatra 1.9s ease-in-out infinite alternate}
+@keyframes vatra{0%{opacity:.35}18%{opacity:.8}37%{opacity:.5}58%{opacity:1}76%{opacity:.6}100%{opacity:.9}}
+.mijena .a3{left:0;right:0;top:0;height:60%;background:radial-gradient(ellipse 52% 60% at 50% 62%,#fff1b8,#ff9a2ea6 40%,#0000 74%);mix-blend-mode:screen;animation:bukne 1s ease-out both}
+@keyframes bukne{0%{opacity:0}22%{opacity:.95}100%{opacity:0}}
+.a4{left:0;right:0;bottom:0;height:calc(var(--ch,230px) + 26px);background:linear-gradient(#1a0a0500,#1a0a05e6 24%,#1a0a05 40%)}
+/* iskre */
+.a5{inset:0 0 auto;height:62%;background:radial-gradient(circle,#ffd28a 0 1.300px,#0000 2.500px) 0 0/74px 118px,radial-gradient(circle,#ff7a2a 0 1px,#0000 2.200px) 30px 50px/112px 150px;opacity:.5;animation:embers 8s linear infinite;-webkit-mask:radial-gradient(ellipse 40% 60% at 48% 60%,#000,#0000);mask:radial-gradient(ellipse 40% 60% at 48% 60%,#000,#0000)}
+.board{display:none}
+/* lopata: ploča je krug pri vrhu slike, a drška nestaje ispod opisa */
+.dish:not(.tall)::before{content:"";position:absolute;left:-9%;top:-8%;width:118%;aspect-ratio:335/620;z-index:-1;background:url(../img/o-lopata.webp) 0 0/100% 100%}
+.dish{border-radius:0;filter:drop-shadow(0 16px 12px #000b)}
+#floats{display:none}
+#copy{padding-top:16px;background:linear-gradient(#1a0a0500,#1a0a05e6 22px,#1a0a05 64px)}
+#copy h2{font-size:clamp(26px,8vw,52px);text-shadow:0 2px 10px #0009}
+#copy p{color:#f5dfc8}
+#stage .round{border-color:#d98f5c;background:#1a0a0580}
+#cats button{font:400 17px/1.35 var(--fd)}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+#rows h3{font-size:30px}
+#intro{background:linear-gradient(#0000 40%,#1a0a05 70%),url(../img/t-pec.webp) 50% 0/auto 72svh #1a0a05}
+#intro::before{content:"";position:absolute;inset:0 0 30%;background:radial-gradient(ellipse 70% 44% at 47% 44%,#ff8a1f8c,#ff5a0a40 52%,#0000);mix-blend-mode:screen;animation:vatra 1.9s ease-in-out infinite alternate}
+#intro .embers{display:block;z-index:1}
+:root [data-kind] #iArt>:not(.logo){top:44%;width:min(78vw,43svh);animation:iz-peci 1.5s .2s cubic-bezier(.2,.75,.25,1) both;filter:drop-shadow(0 24px 22px #000c)}
+@keyframes iz-peci{from{transform:translateY(-24%) scale(.32);filter:brightness(.3);opacity:0}}
+.hello{z-index:1;background:none}.hello h1{font-size:clamp(46px,13.500vw,100px)}.hello p{color:#f5dfc8}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:clamp(40px,calc((var(--H) - var(--ch))*.24),110px);--pod:-6px;--puni:.96;--max:74vw}
+}
+@media(max-height:680px) and (max-width:899px){
+ :root [data-kind] #iArt>:not(.logo){top:36%;width:min(70vw,37svh)}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(49px,4.44vw,84px)}
+ .a1{height:100%;left:38%;background-position:50% 40%;background-size:auto 104%;-webkit-mask:linear-gradient(90deg,#0000,#000 22%);mask:linear-gradient(90deg,#0000,#000 22%)}.a2,.a5,.mijena .a3{left:38%;height:100%}.a4{display:none}
+ :root #stage{--my:58%;--s:min(33vw,54svh)}#copy{background:none;padding:0}
+ #intro{background-size:auto,cover}:root [data-kind] #iArt>:not(.logo){top:40%;width:43svh}
+}

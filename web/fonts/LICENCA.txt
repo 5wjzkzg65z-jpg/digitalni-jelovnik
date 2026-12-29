@@ -1,0 +1,71 @@
+Slova u ovoj mapi (i u katalog/slova) su besplatna i smiju se koristiti u komercijalnim proizvodima.
+Licenca: SIL Open Font License 1.1, https://openfontlicense.org
+Preuzeto s Google Fonts, samo latinica i proširena latinica (woff2).
+
+datoteka   pismo            autori
+konoba-*   Alegreya         Juan Pablo del Peral, Huerta Tipográfica
+beach-*    Shrikhand        Jonathan Pinhorn
+grill-*    Alfa Slab One    JM Solé
+cafe-*     Yeseva One       Jovanny Lemonad
+hotel-*    Forum            Denis Masharov
+tekst-*    Alegreya Sans    Juan Pablo del Peral, Huerta Tipográfica (naslovnica kataloga)
+
+Slova za izglede iz mape izgledi/ (<ime>.css i <ime>-*.woff2):
+aboreto                     Aboreto                   Dominik Jáger
+anton                       Anton                     Vernon Adams
+archivo-black               Archivo Black             Omnibus-Type
+baloo-2-800                 Baloo 2                   Ek Type
+bangers                     Bangers                   Vernon Adams
+barlow-500                  Barlow                    Jeremy Tribby
+barlow-condensed-700        Barlow Condensed          Jeremy Tribby
+barrio                      Barrio                    Omnibus-Type
+bebas-neue                  Bebas Neue                Ryoichi Tsunekawa
+bellefair                   Bellefair                 Nick Shinn, Liron Lavi Turkenic
+berkshire-swash             Berkshire Swash           Astigmatic
+bevan                       Bevan                     Vernon Adams
+big-shoulders-stencil-800   Big Shoulders Stencil     Patric King
+bodoni-moda-500             Bodoni Moda               Owen Earl
+bricolage-grotesque-800     Bricolage Grotesque       Mathieu Triay
+caveat-700                  Caveat                    Impallari Type
+caveat-brush                Caveat Brush              Impallari Type
+chonburi                    Chonburi                  Cadson Demak
+cinzel-700                  Cinzel                    Natanael Gama
+cinzel-decorative-700       Cinzel Decorative         Natanael Gama
+cormorant-garamond-600i, cormorant-garamond-500Cormorant Garamond        Christian Thalmann
+courgette                   Courgette                 Karolina Lach
+dela-gothic-one             Dela Gothic One           artakana
+dynapuff-700                DynaPuff                  Toshi Omagari, Jennifer Daniel
+fondamento                  Fondamento                Astigmatic
+fraunces-600i, fraunces-900 Fraunces                  Undercase Type, Phaedra Charles, Flavia Zimbardi
+gloock                      Gloock                    Duarte Pinto
+grand-hotel                 Grand Hotel               Astigmatic
+grandstander-800            Grandstander              Tyler Finck, ETC
+inter-tight-800, inter-tight-500Inter Tight               Rasmus Andersson
+josefin-sans-700            Josefin Sans              Santiago Orozco
+jost-500                    Jost                      Owen Earl
+kaushan-script              Kaushan Script            Impallari Type
+league-gothic               League Gothic             Tyler Finck, Caroline Hadilaksono, Micah Rich
+limelight                   Limelight                 Nicole Fally, Sorkin Type
+lobster                     Lobster                   Impallari Type
+metamorphous                Metamorphous              James Grieshaber
+old-standard-tt-700, old-standard-tt-400Old Standard TT           Alexey Kryukov
+oranienbaum                 Oranienbaum               Oleg Pospelov, Jovanny Lemonad
+patrick-hand                Patrick Hand              Patrick Wagesreiter
+pirata-one                  Pirata One                Rodrigo Fuenzalida, Nicolas Massi
+playball                    Playball                  Robert Leuschke
+playfair-display-sc-700     Playfair Display SC       Claus Eggers Sørensen
+poiret-one                  Poiret One                Denis Masharov
+rammetto-one                Rammetto One              Vernon Adams
+ribeye-marrow               Ribeye Marrow             Astigmatic
+righteous                   Righteous                 Astigmatic
+rubik-wet-paint             Rubik Wet Paint           NaN, Luke Prowse
+saira-condensed-700         Saira Condensed           Omnibus-Type
+saira-stencil-one           Saira Stencil One         Hector Gatti, Omnibus-Type
+sancreek                    Sancreek                  Vernon Adams
+spectral-500                Spectral                  Production Type
+tenor-sans                  Tenor Sans                Denis Masharov
+tilt-neon                   Tilt Neon                 Andy Clymer
+titan-one                   Titan One                 Rodrigo Fuenzalida
+unbounded-700               Unbounded                 NaN
+
+Uvjeti ukratko: slova se ne smiju prodavati sama za sebe, a uz njih treba ostati ova napomena.

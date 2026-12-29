@@ -1,0 +1,56 @@
+/* Bakina bilježnica: list na kvadratiće, sastojci pisani rukom i fotografija zalijepljena trakom. */
+@import url(../fonts/caveat-700.css);
+@import url(../fonts/patrick-hand.css);
+:root:root{--fd:"caveat-700",cursive;--ft:"patrick-hand",system-ui,sans-serif;--r1:9px;--r2:5px;--rc:9px;--bg:#e9ddc7;--ink:#243056;--soft:#5b5e74;--card:#fffdf5;--line:#2430562e;--price:#a3324a;font-synthesis:none;
+ --kvadrat:linear-gradient(#9db8d073 1px,#0000 1px) 0 0/22px 22px,linear-gradient(90deg,#9db8d073 1px,#0000 1px) 0 0/22px 22px}
+body{font-size:18px;line-height:1.4}
+:is(h1,h2,h3,#brand){line-height:.95}
+#brand{font-size:32px}
+:root #stage{color:#243056;background:linear-gradient(90deg,#0000 34px,#d8596b99 34px 35.500px,#0000 0),var(--kvadrat),#fffdf4;box-shadow:0 10px 22px #5b432740,inset 0 0 60px #c9a76a33}
+/* rupice za spiralu */
+.a1{left:0;top:0;bottom:0;width:26px;background:radial-gradient(circle at 13px 22px,#cdbb9c 0 5.500px,#8f7d6059 6px,#0000 7px) 0 0/26px 44px}
+/* trag šalice */
+.a2{right:-44px;top:-30px;width:170px;aspect-ratio:1;background:url(../img/o-kava-a.webp) 0 0/100% 100%;opacity:.6;rotate:20deg}
+/* fotografija */
+.dish::before{content:"";position:absolute;inset:-3% -4% -7%;z-index:-1;border:10px solid #fffef9;border-bottom-width:26px;background:radial-gradient(circle at 50% 42%,hsl(var(--dh) 66% 93%),hsl(var(--dh) 46% 78%));box-shadow:0 10px 18px #5b432759,0 0 0 1px #5b43271f}
+.dish{filter:none;border-radius:0}
+.dish>*{filter:drop-shadow(0 8px 6px #5b432773);scale:.9}
+/* traka preko ruba fotografije */
+#front{z-index:3}
+.b1{left:calc(var(--mx) + var(--s)*.06);top:calc(var(--my) - var(--s)*.55);width:calc(var(--s)*.44);aspect-ratio:460/123;translate:-50% -50%;background:url(../img/o-kava-b.webp) 0 0/100% 100%;opacity:.93;rotate:-3deg;transform-origin:0 50%}
+.mijena .b1{animation:traka .35s .3s cubic-bezier(.3,.9,.4,1) backwards}
+@keyframes traka{from{transform:scaleX(0)}}
+/* sastojci u stupcu, svaki u svom redu kvadratića */
+.oznake{display:block}
+.oznake li{position:absolute;left:46px;max-width:40cqw;font:400 23px/22px var(--fd);color:#2b4a93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oznake li::before{content:"– "}
+.o1{top:13px}.o2{top:35px}.o3{top:57px}.o4{display:none}
+.mijena .oznake li{animation:pisi .4s backwards}.mijena .o1{animation-delay:.45s!important}.mijena .o2{animation-delay:.65s!important}.mijena .o3{animation-delay:.85s!important}
+@keyframes pisi{from{clip-path:inset(-10px 100% -10px 0)}to{clip-path:inset(-10px 0 -10px 0)}}
+#floats{display:none}
+#copy h2{font-size:clamp(38px,12vw,70px);color:#a3324a;padding-bottom:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 9' preserveAspectRatio='none'%3E%3Cpath d='M2 5c28-4 52 3 84 0s60-4 110 1' fill='none' stroke='%23a3324a' stroke-width='2.500' stroke-linecap='round'/%3E%3C/svg%3E") 50% 100%/min(210px,60%) 9px no-repeat}
+#copy p{font-size:19px;line-height:1.25;margin:5px auto 10px}
+.main{font:400 25px/1 var(--fd)}
+#stage .round{border:2px solid #243056;border-radius:48% 52% 50% 50%/52% 48% 53% 47%;background:none}
+#cats button{font:400 24px/1 var(--fd)}
+#cats [aria-current=true]{background:#ffe27a;color:#243056;rotate:-1.500deg;box-shadow:0 3px 5px #5b432733}
+#rows h3{font-size:40px;color:#a3324a}
+#intro{background:linear-gradient(90deg,#0000 40px,#d8596b99 40px 42px,#0000 0),var(--kvadrat),#fffdf4}
+#intro::before{content:"";position:absolute;right:-50px;top:-46px;width:min(62vw,300px);aspect-ratio:1;background:url(../img/o-kava-a.webp) 0 0/100% 100%;opacity:.6}
+#iArt{position:absolute;inset:0}
+#iArt::before{content:"";position:absolute;left:50%;top:32%;width:min(74vw,40svh);aspect-ratio:.94;translate:-50% -48%;border:13px solid #fffef9;border-bottom-width:40px;background:radial-gradient(circle at 50% 42%,#fdeef0,#eec3c8);box-shadow:0 14px 26px #5b432766,0 0 0 1px #5b43271f;rotate:-3deg}
+#iArt::after{content:"";position:absolute;left:50%;top:calc(32% - min(37vw,20svh));width:min(42vw,200px);aspect-ratio:460/123;translate:-50% -50%;background:url(../img/o-kava-b.webp) 0 0/100% 100%;rotate:-5deg}
+:root [data-kind] #iArt>:not(.logo){width:min(61vw,34svh);top:31%;filter:drop-shadow(0 12px 9px #5b432773)}
+.hello{color:#243056;background:none}.hello h1{font-size:clamp(66px,20vw,138px);color:#a3324a}.hello p{color:#243056;font-size:22px}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:70px;--pod:20px;--puni:.86;--max:62vw;--mx:58%}
+ #copy{padding-left:44px}#copy .acts .main{padding-inline:8px}
+}
+@media(max-height:680px) and (max-width:899px){
+ .oznake{display:none}:root #stage{--lift:46px;--puni:.92}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(61px,5.56vw,106px)}
+ .oznake li{left:47%;font-size:30px;line-height:44px;max-width:14cqw}.o1{top:22px}.o2{top:66px}.o3{top:110px}
+ :root #stage{--s:min(32vw,50svh);--mx:74%}
+}

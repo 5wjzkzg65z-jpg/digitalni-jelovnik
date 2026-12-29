@@ -1,0 +1,33 @@
+/* Kamen i loza: zid dalmatinske kuće, a preko njega i preko tanjura miče se sjena loze. */
+@import url(../fonts/cinzel-700.css);
+:root{--fd:"cinzel-700",Georgia,serif;--r1:3px;--r2:3px;--rc:3px;--bg:#17130e;--ink:#f3ead9;--soft:#c0b39c;--card:#241e16;--line:#ffffff2b;--price:#e3c07f;--slovo:#fbf1de;--rez:0 2px 2px #000c;--dno:#17130e}
+:root.day{--bg:#f4eee2;--ink:#2f2718;--soft:#695d47;--card:#fffaf0;--line:#2f271829;--price:#7d4313;--slovo:#33291a;--rez:0 1px 0 #fffaf0;--dno:#efe6d4}
+:is(h1,h2,h3,#brand){letter-spacing:.01em;line-height:1.08}
+#brand{font-size:clamp(16px,4.700vw,21px)}
+:root #stage{color:var(--slovo);background:#cdbfa6}
+.a1{inset:0;background:url(../img/t-kamen.webp) 50% 0/auto 74%}
+:root:not(.day) .a1{filter:brightness(.4) saturate(1.3) sepia(.35)}
+/* fenjer navečer */
+:root:not(.day) .a2{left:var(--mx);top:calc(var(--my) - var(--s)*.35);width:calc(var(--s)*2.1);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle closest-side,#ffb65c8c,#ff9a3c33 45%,#0000);animation:fenjer 3.4s ease-in-out infinite alternate}
+@keyframes fenjer{0%{opacity:.72}40%{opacity:1}55%{opacity:.84}100%{opacity:.98}}
+.a3{inset:auto 0 0;height:calc(var(--ch,240px) + 96px);background:linear-gradient(#0000,var(--dno) 38%)}
+#front{z-index:3}
+.b1{left:-22%;right:-22%;top:-3%;aspect-ratio:1.5;background:url(../img/t-loza.webp) 0 0/100%;opacity:.62;transform-origin:50% 0;animation:loza 9s ease-in-out infinite alternate}
+.b2{left:-46%;right:-8%;top:-12%;aspect-ratio:1.5;background:url(../img/t-loza.webp) 0 0/100%;opacity:.26;filter:blur(3px);scale:-1 1;transform-origin:50% 0;animation:loza 13s ease-in-out infinite alternate-reverse}
+:root:not(.day) :is(.b1,.b2){opacity:.8}
+@keyframes loza{from{transform:rotate(-1.6deg) skewX(-3deg)}50%{transform:rotate(.6deg) skewX(1deg) translateY(4px)}to{transform:rotate(2.2deg) skewX(4deg)}}
+.dish{filter:drop-shadow(0 16px 12px #2a1c0a99)}
+/* slova uklesana u kamen */
+#copy h2{font-size:clamp(23px,7.200vw,40px);text-shadow:var(--rez)}
+#copy p{font-weight:500}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+#cats button{font:400 15px/1.3 var(--fd)}
+#intro{background:linear-gradient(#0000 40%,#1c150c 78%),url(../img/t-kamen.webp) 50% 0/auto 78% #1c150c}
+#intro::before{content:"";position:absolute;left:-26%;right:-26%;top:-3%;aspect-ratio:1.5;background:url(../img/t-loza.webp) 0 0/100%;opacity:.7;z-index:1;transform-origin:50% 0;animation:loza 9s ease-in-out infinite alternate}
+.hello{z-index:2;background:none}.hello h1{font-size:clamp(34px,10.500vw,78px);text-shadow:0 2px 10px #000a}.hello p{color:#f0dfbd}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(41px,3.75vw,71px)}
+ .a1{background-size:cover}.a3{inset:0 45% 0 0;height:auto;background:linear-gradient(90deg,var(--dno) 60%,#0000)}
+ .b1{left:20%;right:-10%;top:-8%}.b2{left:-10%;right:40%}.b1,.b2{-webkit-mask:linear-gradient(90deg,#0000,#000 26% 78%,#0000);mask:linear-gradient(90deg,#0000,#000 26% 78%,#0000)}
+ #intro{background-size:auto,cover}
+}

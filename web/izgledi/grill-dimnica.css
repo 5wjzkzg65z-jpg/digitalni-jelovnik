@@ -1,0 +1,40 @@
+/* Dimnica: nagorene daske, dim koji se diže preko jela i slova sa starih natpisa. */
+@import url(../fonts/sancreek.css);
+:root:root{--fd:"sancreek",Georgia,serif;--r1:5px;--r2:6px;--rc:4px;--bg:#0e0906;--ink:#f7e9d2;--soft:#bfa685;--card:#1f140c;--line:#f7e9d22b;--price:#ffae63}
+:is(h1,h2,h3,#brand){letter-spacing:.012em;line-height:1.08}
+#brand{font-size:26px}
+:root #stage{color:#f7e9d2;background:#0b0705}
+.a1{inset:0;background:url(../img/t-daske.webp) 50% 0/auto 82%}
+.a1::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--ch,240px) + 70px);background:linear-gradient(#0b070500,#0b0705 42%)}
+/* tinjajuća bukva ispod jela */
+.a2{left:-10%;right:-10%;bottom:calc(var(--ch,240px) - 30px);height:46%;background:radial-gradient(ellipse at 50% 100%,#ff7a2673,#c9440f38 38%,#0000 68%);animation:tinja 3.8s ease-in-out infinite alternate}
+@keyframes tinja{0%{opacity:.5}35%{opacity:.95}60%{opacity:.7}100%{opacity:1}}
+/* lanac i željezni obruč na kojem visi daska */
+.a3{left:var(--mx);top:var(--my);width:calc(var(--s)*1.17);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:7px solid #2c2622;box-shadow:inset 0 2px 2px #ffffff40,0 2px 2px #ffffff2b,0 12px 26px #000c}
+.a4,.a5{top:0;height:calc(var(--my) - var(--s)*.42);width:9px;background:radial-gradient(ellipse at 50% 50%,#0000 0 32%,#4b423b 36% 62%,#0000 68%) 50% 100%/9px 15px;filter:drop-shadow(0 2px 2px #000)}
+.a4{left:calc(var(--mx) - var(--s)*.36);rotate:8deg;transform-origin:50% 100%}.a5{left:calc(var(--mx) + var(--s)*.36 - 9px);rotate:-8deg;transform-origin:50% 100%}
+#front{z-index:3}
+.b1,.b2{left:-12%;width:124%;aspect-ratio:2/3;bottom:calc(var(--ch,240px) - 34px);background:url(../img/o-dim.webp) 0 100%/100% auto no-repeat;-webkit-mask:linear-gradient(#000 62%,#0000 94%);mask:linear-gradient(#000 62%,#0000 94%);opacity:0;animation:dim 9s linear infinite;pointer-events:none}
+.b2{scale:-1 1;animation-duration:12s;animation-delay:-5s}
+@keyframes dim{0%{transform:translateY(16%) scale(1,.8);opacity:0}22%{opacity:.62}70%{opacity:.34}100%{transform:translateY(-34%) scale(1.18,1.3);opacity:0}}
+.mijena .b1{animation:oblak 1.8s ease-out,dim 9s 1.8s linear infinite}
+@keyframes oblak{0%{transform:translateY(30%) scale(1.1,1.1);opacity:0}30%{opacity:.95}100%{transform:translateY(-38%) scale(1.3,1.5);opacity:0}}
+.dish{filter:drop-shadow(0 18px 14px #000d)}
+#floats{display:none}
+#copy h2{font-size:clamp(29px,9vw,50px);color:#ffc98a;text-shadow:0 2px 0 #3a1a08,0 0 22px #ff7a2640}
+#copy p{color:#ecdcc3}
+#stage .round{border-color:#bfa685;background:#0b070580}
+#cats button{font:400 20px/1.15 var(--fd)}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+#rows h3{color:#ffc98a}
+#intro{background:linear-gradient(#0000 38%,#0b0705 74%),url(../img/t-daske.webp) 50% 0/auto 84% #0b0705}
+#intro::before{content:"";position:absolute;left:-12%;width:124%;aspect-ratio:2/3;bottom:26%;background:url(../img/o-dim.webp) 0 100%/100% auto no-repeat;-webkit-mask:linear-gradient(#000 62%,#0000 94%);mask:linear-gradient(#000 62%,#0000 94%);animation:dim 8s linear infinite;z-index:1;pointer-events:none}
+.hello{z-index:2;background:none}.hello h1{font-size:clamp(50px,15vw,106px);color:#ffc98a}.hello p{color:#ecdcc3}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:38px;--pod:18px;--puni:.86;--max:70vw}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(49px,4.44vw,84px)}
+ .a1{background-size:cover}.a1::after{inset:0 auto 0 0;width:60%;height:auto;background:linear-gradient(90deg,#0b0705e6 45%,#0000)}
+ .a2{left:40%;bottom:0}.b1,.b2{left:42%;width:56%;bottom:-6%}
+}

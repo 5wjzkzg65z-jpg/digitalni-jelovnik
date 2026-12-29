@@ -1,0 +1,47 @@
+/* Butik: mreža, jedan font, golem broj jela i jedna boja. */
+@import url(../fonts/inter-tight-800.css);
+@import url(../fonts/inter-tight-500.css);
+:root{--fd:"inter-tight-800",sans-serif;--ft:"inter-tight-500",system-ui,sans-serif;--r1:0px;--r2:0px;--rc:0px;--bg:#0b0b0c;--ink:#f4f4f2;--soft:#a5a5a3;--card:#161617;--line:#ffffff30;--price:#ff8468;font-synthesis:none}
+:root.day{--bg:#f1f0ec;--ink:#111;--soft:#5c5b57;--card:#fff;--line:#1113;--price:#b32a0d}
+:is(h1,h2,h3,#brand){letter-spacing:-.045em;line-height:.94}
+#brand{font-size:22px;letter-spacing:-.03em}
+:root #stage{color:var(--ink);margin:0 16px;background:var(--bg);border-top:3px solid var(--ink)}
+#note{z-index:0}
+/* broj jela je veći od svega; staro jelo ga prekrije */
+.rbr{display:block;position:absolute;right:-.03em;top:128px;font:400 min(80cqw,calc(var(--H)*.56))/.76 var(--fd);letter-spacing:-.07em;color:var(--red)}.rbr i{display:none}
+.mijena .rbr{animation:broj .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes broj{from{transform:translateY(38%);opacity:0}}
+.rijec{display:block;position:absolute;left:0;bottom:112px;font:400 14px/1 var(--ft);writing-mode:vertical-rl;rotate:180deg;color:var(--soft)}
+.dish{filter:drop-shadow(0 22px 16px #0006)}
+#floats,.steam,#lid,[data-a=lid]{display:none}
+#copy{text-align:left}
+#copy h2{font-size:clamp(32px,10.800vw,64px);text-wrap:pretty}
+#copy p{font-size:16px;max-width:17em;margin-inline:0;margin-top:9px}
+.acts,.mini{justify-content:flex-start}
+#stage .round{border:0;background:var(--ink);color:var(--bg)}
+#stage .acts .main{background:var(--ink);color:var(--bg)}
+#stage .mini button{background:var(--bg);padding:0 10px;margin-left:-10px;text-decoration:none;border-bottom:2px solid var(--red)}
+.main{font-family:var(--ft)}
+#cats button{font:400 17px/1.2 var(--ft);padding-inline:10px}
+#cats [aria-current=true]{background:none;color:var(--ink);box-shadow:inset 0 -3px 0 var(--red)}
+#rows h3{font-size:44px;border-top:3px solid var(--ink);padding-top:12px}
+.row{border-color:var(--ink)}
+#intro{background:#e03c1a;color:#111}
+:root [data-kind=flat] #iArt>img:not(.logo){left:64%;top:33%;width:min(118vw,68svh);max-width:none;filter:drop-shadow(0 12px 14px #0005)}
+#intro #iArt>.cloche{display:none}
+.hello{text-align:left;background:none;color:#111;padding-inline:18px}.hello p{color:#000}
+.hello h1{font-size:clamp(56px,17vw,150px);letter-spacing:-.055em;line-height:.88;margin-left:-.04em}
+.hello .main{background:#111;color:#fff}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ #copy{padding:16px 0 10px!important}
+ :root #stage.flat{--s:min(104vw,calc((var(--H) - var(--gh) - 40px)*1.08));--mx:58%;--my:calc(100% - var(--s)*.38)}
+}
+@media(max-height:680px) and (max-width:899px){
+ :root [data-kind=flat] #iArt>img:not(.logo){top:25%;width:min(104vw,56svh)}.hello h1{font-size:clamp(50px,15vw,120px)}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ .rbr{top:auto;bottom:-.02em;right:0;font-size:min(46vw,96svh)}
+ .rijec{left:auto;right:0;top:20px;bottom:auto}
+ #copy{left:0}#copy h2{font-size:clamp(52px,6.200vw,104px)}
+ #stage .mini button{padding:0;margin:0}
+}

@@ -1,0 +1,40 @@
+/* Regata: jedro s brojem jela, mornarsko plavo i zastavice koje slovkaju naziv. */
+@import url(../fonts/barlow-condensed-700.css);
+@import url(../fonts/barlow-500.css);
+:root{--fd:"barlow-condensed-700",sans-serif;--ft:"barlow-500",system-ui,sans-serif;--lift:52px;--r1:3px;--r2:4px;--rc:0px;--bg:#081a36;--ink:#f4f7fb;--soft:#b3c3da;--card:#102a52;--line:#ffffff2b;--price:#ff9a86;--nebo:#0f2c57;--jedro:#1d437a;--sav:#ffffff1c;--broj:#ffffff3d;--more:#050f22}
+:root.day{--bg:#fff;--ink:#0b2447;--soft:#4d6078;--card:#f1f5fa;--line:#0b244729;--price:#b3200f;--nebo:#dcebf6;--jedro:#fff;--sav:#0b244714;--broj:#0b2447;--more:#0b2447}
+:is(h1,h2,h3,#brand){text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+#brand{font-size:25px}
+:root #stage{color:#fff;background:var(--nebo)}
+/* jedro se nagne na svaki novi vjetar */
+.a1{left:50%;bottom:calc(100% - var(--my) - var(--s)*.4);width:calc(var(--s)*1.24);height:118%;margin-left:calc(var(--s)*-.62);background:repeating-linear-gradient(176deg,#0000 0 64px,var(--sav) 64px 66px),var(--jedro);clip-path:polygon(47% 0,50% 0,100% 100%,0 100%);transform-origin:50% 100%;transform:rotate(calc(sin(var(--turn)*1.7rad)*7deg));transition:transform 1.3s cubic-bezier(.3,1.5,.4,1)}
+.a2{left:0;right:0;top:calc(var(--my) + var(--s)*.26);bottom:0;background:var(--more);clip-path:polygon(0 34px,100% 0,100% 100%,0 100%)}
+.a3{left:-10%;right:-10%;top:calc(var(--my) + var(--s)*.26 + 8px);height:46px;background:linear-gradient(#c8281e 0 0) 0 0/100% 7px no-repeat;rotate:calc(-1deg*5.2);translate:0 9px}
+#note{z-index:1}
+.zastave{display:flex;position:absolute;top:0;left:0;right:0;justify-content:center;gap:5px;padding:9px 14px 0;border-top:0}
+.zastave::before{content:"";position:absolute;left:-4%;right:-4%;top:-46px;height:54px;border:1.500px solid color-mix(in srgb,var(--ink) 55%,#0000);border-radius:50%;border-top-color:#0000}
+.zastave span{width:min(34px,calc(80cqw/var(--k)));aspect-ratio:1;filter:drop-shadow(0 2px 2px #0b244740);transform-origin:50% 0;animation:vijori 2.8s calc(var(--j)*-.37s) ease-in-out infinite alternate}
+.mijena .zastave span{animation:digni .5s calc(var(--j)*55ms) cubic-bezier(.3,1.5,.5,1) backwards,vijori 2.8s calc(var(--j)*-.37s) ease-in-out infinite alternate}
+@keyframes vijori{from{transform:skewY(-5deg) rotate(-2deg)}to{transform:skewY(6deg) rotate(3deg)}}
+@keyframes digni{from{translate:0 -60px}}
+.dish{filter:drop-shadow(0 14px 12px #04102688)}
+#copy h2{font-size:clamp(30px,9.600vw,46px)}
+#copy p{color:#d5e0ee}
+#cats [aria-current=true]{background:var(--red);color:var(--on);clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%);padding-right:24px}
+#cats button{font:400 19px/1 var(--fd);text-transform:uppercase;letter-spacing:.02em}
+.main{font:400 19px/1.2 var(--fd);letter-spacing:.02em}
+#intro{background:repeating-linear-gradient(#0b2447 0 30px,#f4f7fb 30px 60px)}
+#intro::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 36%,#0b2447 min(50vw,31svh),#0000 calc(min(50vw,31svh) + 1px))}
+.hello{background:linear-gradient(#0b2447 0 0) 0 60px no-repeat}
+.hello h1{font-size:clamp(46px,14.500vw,92px)}.hello p{color:#d5e0ee}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--max:74vw}
+ .a2,.a3{top:calc(100% - var(--ch) - 40px)}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(58px,5.28vw,100px)}
+ .a1{left:var(--mx);bottom:14%}
+ .a2{top:78%}.a3{top:calc(78% + 8px);rotate:none;translate:0 0}
+ .zastave{left:5%;right:auto;top:7%;padding:0;gap:8px}.zastave::before{display:none}.zastave span{width:min(48px,calc(38cqw/var(--k)))}
+ #copy{color:var(--ink)}#copy p{color:var(--soft)}
+}

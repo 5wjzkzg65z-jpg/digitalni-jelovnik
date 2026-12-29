@@ -1,0 +1,44 @@
+/* Art deco: zlatna lepeza se raširi iza svakog jela. */
+@import url(../fonts/limelight.css);
+@import url(../fonts/poiret-one.css);
+@property --lepeza{syntax:'<angle>';inherits:true;initial-value:90deg}
+:root{--fd:"limelight",Georgia,serif;--r1:0px;--r2:0px;--rc:0px;--bg:#07100e;--ink:#f4ead2;--soft:#b9b39c;--card:#101d1a;--line:#d9b86a4d;--price:#e6c67c;--z1:#d9b86a;--z2:#8d6c2c;--p1:#0d2420;--p2:#07100e;--slovo:#f0d798}
+:root.day{--bg:#f7f1e3;--ink:#14211e;--soft:#5b5b4c;--card:#fffaf0;--line:#a9823a66;--price:#7a5714;--z1:#b28a3e;--z2:#d9bd80;--p1:#fdf9ef;--p2:#efe5cd;--slovo:#14211e}
+:is(h1,h2,h3,#brand){letter-spacing:.01em;line-height:1.12}
+#brand{font-size:clamp(17px,4.900vw,22px)}
+:root #stage{color:var(--slovo);background:radial-gradient(ellipse at 50% 40%,var(--p1),var(--p2) 78%)}
+/* lepeza izlazi iz točke ispod jela */
+.a1{--dno:calc(var(--my) + var(--s)*.58);left:50%;top:calc(var(--dno) - 170vmax/2);width:170vmax;aspect-ratio:1;margin-left:-85vmax;background:repeating-conic-gradient(from -.7deg,var(--z1) 0 1.4deg,#0000 1.4deg 7.500deg);
+ -webkit-mask:conic-gradient(from calc(var(--lepeza)*-1),#000 calc(var(--lepeza)*2),#0000 0),radial-gradient(circle,#0000 calc(var(--s)*.2),#000 calc(var(--s)*.9),#0000d9 60%);-webkit-mask-composite:source-in;mask:conic-gradient(from calc(var(--lepeza)*-1),#000 calc(var(--lepeza)*2),#0000 0),radial-gradient(circle,#0000 calc(var(--s)*.2),#000 calc(var(--s)*.9),#0000 60%);mask-composite:intersect;--lepeza:90deg}
+.mijena .a1{animation:siri 1.3s cubic-bezier(.25,.8,.2,1)}
+@keyframes siri{from{--lepeza:0deg}to{--lepeza:90deg}}
+/* tri zlatna luka oko jela */
+.a2{left:var(--mx);top:var(--my);width:calc(var(--s)*1.2);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--p1);border:2px solid var(--z1);box-shadow:0 0 0 5px var(--p1),0 0 0 6px var(--z1),0 0 0 12px var(--p1),0 0 0 15px var(--z1)}
+.a3{left:0;right:0;top:calc(var(--my) + var(--s)*.58);bottom:0;background:var(--p2);border-top:3px solid var(--z1);box-shadow:0 -4px 0 var(--p2),0 -5px 0 var(--z1)}
+/* stepenasti uglovi */
+:is(.b1,.b2,.b3,.b4){width:44px;height:44px;background:linear-gradient(var(--z1) 0 0) 0 0/100% 2px,linear-gradient(var(--z1) 0 0) 0 0/2px 100%,linear-gradient(var(--z1) 0 0) 8px 8px/28px 2px,linear-gradient(var(--z1) 0 0) 8px 8px/2px 28px,linear-gradient(var(--z1) 0 0) 16px 16px/12px 12px;background-repeat:no-repeat}
+.b1{left:10px;top:10px}.b2{right:10px;top:10px;rotate:90deg}.b3{right:10px;bottom:10px;rotate:180deg}.b4{left:10px;bottom:10px;rotate:270deg}
+.dish{filter:drop-shadow(0 16px 14px #0009)}.day .dish{filter:drop-shadow(0 12px 10px #5a42144d)}
+#floats{display:none}
+#copy h2{font-size:clamp(23px,7vw,40px)}
+#copy p{color:var(--ink)}
+.main{letter-spacing:.02em}
+#stage .round{border-color:var(--z1);background:var(--p2)}
+#cats button{font:400 20px/1.2 "poiret-one",sans-serif;-webkit-text-stroke:.5px currentColor}
+#cats [aria-current=true]{background:none;color:var(--ink);background:linear-gradient(var(--z1) 0 0) 50% 100%/60% 2px no-repeat,linear-gradient(var(--z1) 0 0) 50% calc(100% - 5px)/30% 2px no-repeat}
+#intro{background:#07100e}
+#intro::before{content:"";position:absolute;left:50%;top:62%;width:220vmax;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(from -.7deg,#d9b86a 0 1.4deg,#0000 1.4deg 7.500deg);-webkit-mask:conic-gradient(from calc(var(--lepeza)*-1),#000 calc(var(--lepeza)*2),#0000 0);mask:conic-gradient(from calc(var(--lepeza)*-1),#000 calc(var(--lepeza)*2),#0000 0);--lepeza:90deg;animation:siri 1.8s cubic-bezier(.25,.8,.2,1)}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(94vw,56svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#0d2420;border:2px solid #d9b86a;box-shadow:0 0 0 6px #07100e,0 0 0 8px #d9b86a,0 0 0 15px #07100e,0 0 0 18px #d9b86a}
+.hello{background:linear-gradient(#0000 0 26px,#d9b86a 26px 29px,#07100e 29px 32px,#d9b86a 32px 33px,#07100e 33px);padding-top:60px;color:#f0d798}.hello p{color:#e8dcbc}
+.hello h1{font-size:clamp(36px,10.500vw,82px)}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:22px;--pod:24px;--puni:.84;--max:74vw}
+ .a3{top:auto;height:calc(var(--ch) + 14px)}.a1{--dno:calc(100% - var(--ch) - 14px)}
+ /* donji uglovi su manji, da ne diraju poveznice */
+ :is(.b3,.b4){scale:.6;bottom:1px}.b3{right:1px}.b4{left:1px}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(38px,3.47vw,66px)}
+ .a1{left:69%}.a3{display:none}:root #stage{background:radial-gradient(ellipse at 69% 40%,var(--p1),var(--p2) 70%)}
+ #copy{background:var(--p2);padding:34px 36px 20px;outline:2px solid var(--z1);outline-offset:-10px}
+}

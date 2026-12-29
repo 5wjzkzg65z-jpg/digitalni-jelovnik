@@ -1,0 +1,50 @@
+/* Strip: raster, prasak i oblačić. Jelo se zalijepi na kadar. */
+@import url(../fonts/bangers.css);
+@import url(../fonts/patrick-hand.css);
+:root:root{--fd:"bangers",Impact,sans-serif;--ft:"patrick-hand",system-ui,sans-serif;--r1:0px;--r2:0px;--rc:0px;--bg:#fff6df;--ink:#151515;--soft:#4b463d;--card:#fff;--line:#15151540;--price:#c01610;font-synthesis:none}
+body{font-size:18px;line-height:1.35}
+:is(h1,h2,h3,#brand){letter-spacing:.02em}
+#brand{font-size:27px}
+:root #stage{color:#151515;margin:0 12px;border:4px solid #151515;background:radial-gradient(circle,#f08a1dcc 0 27%,#0000 30%) 0 0/13px 13px,linear-gradient(#ffd21f,#ffb01f)}
+.a1{left:var(--mx);top:var(--my);width:calc(var(--s)*1.7);aspect-ratio:1;translate:-50% -50%;background:#151515;clip-path:var(--zvijezda)}
+.a2{left:var(--mx);top:var(--my);width:calc(var(--s)*1.61);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle,#fff 0 24%,#0000 24.500%),radial-gradient(circle,#fff 0 30%,#0000 34%) 0 0/12px 12px,#e5231b;clip-path:var(--zvijezda)}
+:root #stage{--zvijezda:polygon(50% 0,56% 22%,70% 7%,69% 28%,90% 17%,78% 36%,100% 42%,80% 51%,96% 68%,75% 65%,80% 90%,62% 73%,53% 100%,44% 75%,24% 93%,27% 69%,4% 73%,21% 54%,0 45%,21% 38%,9% 16%,31% 28%,32% 6%,44% 22%)}
+.mijena :is(.a1,.a2){animation:prasak .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes prasak{from{scale:.25;rotate:-26deg}}
+.b1{inset:0;background:repeating-conic-gradient(#15151500 0 5deg,#1515151f 5deg 6deg);-webkit-mask:radial-gradient(circle at 50% 34%,#0000 48%,#000 74%);mask:radial-gradient(circle at 50% 34%,#0000 48%,#000 74%)}
+#note{z-index:3}
+.rbr{display:block;position:absolute;left:-4px;top:-4px;padding:9px 16px 7px 14px;background:#fff;border:4px solid #151515;font:400 21px/1 var(--fd)}
+.rbr::before{content:"#"}.rbr i{font-style:normal;opacity:.6}
+.dish{filter:drop-shadow(0 0 0 #151515) drop-shadow(5px 6px 0 #15151599)}
+#copy{z-index:5;margin:0 9px 9px;padding:14px 12px 4px;background:#fff;border:4px solid #151515;border-radius:26px}
+/* rep oblačića */
+#copy::before{content:"";position:absolute;right:7%;top:-50px;width:46px;height:51px;background:#151515;clip-path:polygon(0 100%,34% 0,100% 100%)}
+#copy::after{content:"";position:absolute;right:calc(7% + 8px);top:-31px;width:29px;height:36px;background:#fff;clip-path:polygon(0 100%,34% 0,100% 100%)}
+#copy h2{margin-top:-42px;position:relative;z-index:1;font-size:clamp(33px,10.400vw,54px);line-height:.98;color:#fff;rotate:-2.500deg;-webkit-text-stroke:7px #151515;paint-order:stroke fill;filter:drop-shadow(3px 4px 0 #e5231b)}
+#copy p{font-size:18px;line-height:1.3;margin:6px auto 9px;min-height:2.600em}
+.main{border:3px solid #151515;box-shadow:3px 4px 0 #151515;font:400 21px/1.1 var(--fd);letter-spacing:.03em}
+.main:active{translate:3px 4px;box-shadow:none}
+#stage .round{border:3px solid #151515;background:#ffd21f}
+.badge{border:2px solid #151515;border-radius:0;position:relative;top:-46px;margin-bottom:-30px}
+#cats [aria-current=true]{background:#151515;color:#ffd21f}
+#cats button{font:400 20px/1.1 var(--fd);letter-spacing:.03em}
+.chip,.ghost,#q,.row .round,dialog .round{border:2px solid #151515}
+#intro{background:radial-gradient(circle,#f08a1dcc 0 27%,#0000 30%) 0 0/16px 16px,linear-gradient(#ffd21f,#ffb01f);--zvijezda:polygon(50% 0,56% 22%,70% 7%,69% 28%,90% 17%,78% 36%,100% 42%,80% 51%,96% 68%,75% 65%,80% 90%,62% 73%,53% 100%,44% 75%,24% 93%,27% 69%,4% 73%,21% 54%,0 45%,21% 38%,9% 16%,31% 28%,32% 6%,44% 22%)}
+#iArt::before,#iArt::after{content:"";position:absolute;left:50%;top:35%;width:min(140vw,82svh);aspect-ratio:1;translate:-50% -50%;background:#151515;clip-path:var(--zvijezda);z-index:-2}
+#iArt::after{width:min(132vw,77svh);background:radial-gradient(circle,#fff 0 30%,#0000 34%) 0 0/14px 14px,#e5231b;z-index:-1}
+#iArt{position:absolute;inset:0;z-index:0}
+.hello{z-index:1;color:#151515;background:none}
+.hello h1{font-size:clamp(54px,16vw,110px);line-height:.95;color:#fff;rotate:-3deg;-webkit-text-stroke:9px #151515;paint-order:stroke fill;filter:drop-shadow(4px 5px 0 #e5231b)}
+.hello p{display:table;margin:10px auto;padding:5px 14px;background:#fff;border:3px solid #151515;color:#151515;font-size:20px}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:18px;--pod:44px;--puni:.9}
+}
+@media(max-height:680px) and (max-width:899px){
+ :root #stage{--pod:92px}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(50px,4.58vw,87px)}
+ #copy{margin:0;padding:34px 30px 18px}#copy::before{left:auto;right:-34px;top:44%;rotate:90deg}#copy::after{left:auto;right:-17px;top:calc(44% + 5px);rotate:90deg}
+ #copy h2{margin-top:-72px;rotate:-2deg}
+ .b1{-webkit-mask:none;mask:none;opacity:.5}
+}

@@ -1,0 +1,146 @@
+/* Rasporedi pozornice za izglede iz mape izgledi/ (CONTRACT.md, točka 10). Bira ih data-lay na <html>.
+   Položaj jela je data-p od -2 do 2 (0 je odabrano). --H je visina pozornice, --i redni broj jela, --n koliko ih je, --turn ukupno koraka. */
+
+/* Polazne vrijednosti; :where drži težinu nisko da ih izgled lako promijeni. */
+:where([data-lay]) :is(h1,h2,h3,#brand){font-weight:400;font-style:normal;letter-spacing:0;line-height:1.1}
+:where([data-lay]) .embers{display:none}
+:where([data-lay]) .board{transition:none;filter:none}
+
+/* Sitnice koje svaki izgled pokaže po želji. */
+.rijec,.cijena,.rbr,.tocke,.oznake,.prsten,.vijesti,.zastave,.zvijezde{display:none}
+#note{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;border-radius:inherit;container-type:inline-size}
+:where(#scene,#front) i{position:absolute;display:block}
+.tocke i{display:block}
+.oznake{list-style:none;margin:0;padding:0}
+.prsten{position:absolute;left:var(--mx);top:var(--my);width:calc(var(--s)*1.3);height:calc(var(--s)*1.3);translate:-50% -50%;overflow:visible}
+
+/* ---------- kako se jela kreću ---------- */
+
+/* kolo: po velikom krugu kojem je središte ispod zaslona */
+[data-lay=kolo] .dish{transform-origin:50% 200%}
+[data-lay=kolo] .dish>*{transition:rotate .75s cubic-bezier(.2,.8,.2,1)}
+[data-lay=kolo] .dish[data-p="-1"]{transform:rotate(-36deg) translateY(calc(var(--s)*-.57)) scale(.62)}
+[data-lay=kolo] .dish[data-p="1"]{transform:rotate(36deg) translateY(calc(var(--s)*-.57)) scale(.62)}
+[data-lay=kolo] .dish[data-p="-2"]{transform:rotate(-76deg) translateY(calc(var(--s)*-.9)) scale(.4)}
+[data-lay=kolo] .dish[data-p="2"]{transform:rotate(76deg) translateY(calc(var(--s)*-.9)) scale(.4)}
+[data-lay=kolo] .dish.tall[data-p="-1"]>*{rotate:36deg}[data-lay=kolo] .dish.tall[data-p="1"]>*{rotate:-36deg}
+[data-lay=kolo] .dish.zoom{transform-origin:50% 50%}
+
+/* rub: veliko jelo prelazi preko desnog ruba i kotrlja se uz njega */
+[data-lay=rub] .dish{transition:transform .95s cubic-bezier(.3,.7,.15,1),opacity .6s}
+[data-lay=rub] .dish[data-p="-1"],[data-lay=rub] .dish[data-p="-2"]{transform:translate(30%,-108%) rotate(-130deg);opacity:0;pointer-events:none}
+[data-lay=rub] .dish[data-p="1"],[data-lay=rub] .dish[data-p="2"]{transform:translate(30%,108%) rotate(130deg);opacity:0;pointer-events:none}
+[data-lay=rub] .dish.tall[data-p="-1"],[data-lay=rub] .dish.tall[data-p="-2"]{transform:translate(70%,-30%) rotate(16deg) scale(.8)}
+[data-lay=rub] .dish.tall[data-p="1"],[data-lay=rub] .dish.tall[data-p="2"]{transform:translate(70%,40%) rotate(-16deg) scale(.8)}
+
+/* dno: naslov gore, jelo se kotrlja uz donji rub */
+[data-lay=dno] .dish{transition:transform .95s cubic-bezier(.3,.7,.15,1),opacity .6s}
+[data-lay=dno] .dish[data-p="-1"],[data-lay=dno] .dish[data-p="-2"]{transform:translate(-114%,26%) rotate(-150deg);opacity:1;pointer-events:none}
+[data-lay=dno] .dish[data-p="1"],[data-lay=dno] .dish[data-p="2"]{transform:translate(114%,26%) rotate(150deg);opacity:1;pointer-events:none}
+[data-lay=dno] .dish[data-p="-2"],[data-lay=dno] .dish[data-p="2"]{opacity:0}
+[data-lay=dno] .dish.tall[data-p="-1"],[data-lay=dno] .dish.tall[data-p="-2"]{transform:translate(-110%,4%) rotate(-14deg) scale(.8)}
+[data-lay=dno] .dish.tall[data-p="1"],[data-lay=dno] .dish.tall[data-p="2"]{transform:translate(110%,4%) rotate(14deg) scale(.8)}
+
+/* mirno: bez susjeda, jelo se pretopi na mjestu */
+[data-lay=mirno] .dish{transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .55s}
+[data-lay=mirno] .dish[data-p="-1"],[data-lay=mirno] .dish[data-p="-2"]{transform:translate(-12%,2%) scale(.92);opacity:0;pointer-events:none}
+[data-lay=mirno] .dish[data-p="1"],[data-lay=mirno] .dish[data-p="2"]{transform:translate(12%,2%) scale(.92);opacity:0;pointer-events:none}
+
+/* klizi: ravna traka, susjedi su gotovo jednako veliki i vire s rubova */
+[data-lay=klizi] .dish[data-p="-1"]{transform:translate(-98%,0) scale(.9);opacity:1}
+[data-lay=klizi] .dish[data-p="1"]{transform:translate(98%,0) scale(.9);opacity:1}
+[data-lay=klizi] .dish[data-p="-2"]{transform:translate(-190%,0) scale(.9)}
+[data-lay=klizi] .dish[data-p="2"]{transform:translate(190%,0) scale(.9)}
+
+/* galerija i omot: cijela slika ode, dođe sljedeća */
+[data-lay=galerija] .dish[data-p="-1"]{transform:translate(-128%,0);opacity:1}[data-lay=galerija] .dish[data-p="1"]{transform:translate(128%,0);opacity:1}
+[data-lay=galerija] .dish[data-p="-2"]{transform:translate(-250%,0)}[data-lay=galerija] .dish[data-p="2"]{transform:translate(250%,0)}
+[data-lay=omot] .dish[data-p="-1"]{transform:translate(-134%,0) scaleX(.7);opacity:1}[data-lay=omot] .dish[data-p="1"]{transform:translate(134%,0) scaleX(.7);opacity:1}
+[data-lay=omot] .dish[data-p="-2"]{transform:translate(-240%,0) scaleX(.4)}[data-lay=omot] .dish[data-p="2"]{transform:translate(240%,0) scaleX(.4)}
+
+/* pult i polica: jelo stoji na crti, --C je visina ispod nje */
+[data-lay=pult] .dish,[data-lay=polica] .dish{transform-origin:50% 97%}
+[data-lay=pult] .dish[data-p="-1"]{transform:translate(-80%,0) scale(.46)}[data-lay=pult] .dish[data-p="1"]{transform:translate(80%,0) scale(.46)}
+[data-lay=pult] .dish[data-p="-2"]{transform:translate(-140%,0) scale(.3)}[data-lay=pult] .dish[data-p="2"]{transform:translate(140%,0) scale(.3)}
+[data-lay=polica] .dish[data-p="-1"]{transform:translate(-72%,0) scale(.6);opacity:1}[data-lay=polica] .dish[data-p="1"]{transform:translate(72%,0) scale(.6);opacity:1}
+[data-lay=polica] .dish[data-p="-2"]{transform:translate(-122%,0) scale(.46);opacity:1;pointer-events:auto}[data-lay=polica] .dish[data-p="2"]{transform:translate(122%,0) scale(.46);opacity:1;pointer-events:auto}
+
+/* naljepnica: novo jelo se zalijepi preko starog */
+[data-lay=naljepnica] .dish{transition:transform .42s cubic-bezier(.2,.9,.3,1.25),opacity .2s}
+[data-lay=naljepnica] .dish[data-p="0"]{transform:translate(calc(var(--px)*-5px),calc(var(--py)*-5px)) rotate(-5deg)}
+[data-lay=naljepnica] .dish[data-p="-1"],[data-lay=naljepnica] .dish[data-p="-2"]{transform:translate(-30%,14%) scale(1.45) rotate(-22deg);opacity:0;pointer-events:none}
+[data-lay=naljepnica] .dish[data-p="1"],[data-lay=naljepnica] .dish[data-p="2"]{transform:translate(30%,14%) scale(1.45) rotate(18deg);opacity:0;pointer-events:none}
+
+/* skok: poskoči kao guma */
+[data-lay=skok] .dish{transition:transform .7s cubic-bezier(.3,1.75,.45,1),opacity .3s}
+[data-lay=skok] .dish[data-p="-1"]{transform:translate(-92%,42%) scale(.4) rotate(-20deg);opacity:1}[data-lay=skok] .dish[data-p="1"]{transform:translate(92%,42%) scale(.4) rotate(20deg);opacity:1}
+[data-lay=skok] .dish[data-p="-2"]{transform:translate(-130%,120%) scale(.1)}[data-lay=skok] .dish[data-p="2"]{transform:translate(130%,120%) scale(.1)}
+
+/* pad: padne odozgo i udari o podlogu */
+[data-lay=pad] .dish{transition:transform .46s cubic-bezier(.55,0,.85,.5),opacity .16s}
+[data-lay=pad] .dish:not([data-p="0"]){transition:transform .3s,opacity .16s;transform:translateY(-34%) scale(1.6) rotate(-14deg);opacity:0;pointer-events:none}
+
+/* pec: izađe iz otvora peći prema gostu */
+[data-lay=pec] .dish{transition:transform .95s cubic-bezier(.2,.75,.25,1),opacity .35s,filter .9s}
+[data-lay=pec] .dish:not([data-p="0"]){transition:transform .4s,opacity .25s;transform:translateY(-40%) scale(.3);opacity:0;pointer-events:none;filter:brightness(.4)}
+
+/* ---------- mobitel: gdje stoje jelo i opis ----------
+   guest.js mjeri najviši opis u kategoriji: --ch cijeli opis, --gh od vrha do kraja teksta, --nh naziv, --ph tekst.
+   Izgled bira: --lift slobodno mjesto iznad jela, --pod ispod jela, --max najveća širina, --puni koliko jela ispuni prostor. */
+.mjera{visibility:hidden!important;min-height:0!important;animation:none!important}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ [data-lay] #stage{--zona:calc(var(--H) - var(--ch,236px) - (var(--lift) + var(--pod,8px))*var(--stisk,1));--s:min(var(--max,72vw),calc(var(--zona)*var(--puni,.92)));--my:calc(var(--lift)*var(--stisk,1) + var(--zona)/2)}
+
+ [data-lay=rub] #stage{--s:min(var(--max,106vw),calc((var(--H) - var(--ch,236px) + 8px)*1.04));--mx:calc(100% - var(--s)*.32);--my:calc(var(--s)*.46)}
+ [data-lay=rub] #stage:not(.flat){--s:min(80vw,calc((var(--H) - var(--ch,236px) - 10px)*.94));--mx:63%;--my:calc(var(--s)*.53 + 5px)}
+ [data-lay=rub] #copy{text-align:left;padding:0 20px 18px}
+ [data-lay=rub] #copy p{margin-inline:0}
+ [data-lay=rub] :is(.acts,.mini){justify-content:flex-start}
+ [data-lay=rub] .acts .main{order:-1;flex:1 1 auto}
+
+ [data-lay=dno] #stage{--s:min(var(--max,114vw),calc((var(--H) - var(--gh,130px) - 12px)*1.17));--my:calc(100% - var(--s)*.31)}
+ [data-lay=dno] #stage:not(.flat){--s:min(88vw,calc((var(--H) - var(--gh,130px) - 108px)*.94));--my:calc(100% - var(--s)*.5 - 100px)}
+ [data-lay=dno] #copy{inset:0;display:flex;flex-direction:column;padding:20px 20px 12px;pointer-events:none}
+ [data-lay=dno] #copy>*{pointer-events:auto}
+ [data-lay=dno] #copy p{margin-block:6px 0;min-height:0}
+ [data-lay=dno] .acts{margin-top:auto}
+
+ /* etiketa: jelo prekriva gornji rub kartice, a sve kartice u kategoriji su jednako visoke */
+ [data-lay=etiketa] #stage{--s:min(var(--max,80vw),calc((var(--H) - var(--ch,250px) + 14px)*.94));--my:calc(100% - var(--ch,250px) + 22px - var(--s)*.53)}
+ [data-lay=etiketa] #copy{margin:0 14px 14px;padding:48px 14px 6px;z-index:1;min-height:var(--ch);display:flex;flex-direction:column;justify-content:flex-end}
+
+ [data-lay=pult] #stage,[data-lay=polica] #stage{--C:var(--ch,234px);--pult:calc(100% - var(--C));--s:min(var(--max,80vw),calc((var(--H) - var(--C) - 16px)*.95));--my:calc(var(--pult) - var(--s)*.45)}
+ [data-lay=pult] #stage.flat,[data-lay=polica] #stage.flat{--my:calc(var(--pult) - var(--s)*.5)}
+
+ /* plakat: ime jela je velik naslov iza jela, a ostalo stoji pri dnu */
+ [data-lay=plakat] #stage{--s:min(var(--max,82vw),calc((var(--H) - 156px - var(--ph,45px) - var(--nh,90px)*.8)*.94));--my:calc(100% - 134px - var(--ph,45px) - var(--s)*.53)}
+ [data-lay=plakat] #copy{position:static;padding:0;--ts:max(30px,min(74px,calc(var(--H)*.105),calc(150vw/var(--rijec,8))))}
+ [data-lay=plakat] #copy>*{position:absolute;left:18px;right:18px;z-index:5}
+ [data-lay=plakat] #copy h2{top:20px;z-index:1;font-size:var(--ts)}
+ [data-lay=plakat] #copy .znakovi{top:8px}
+ [data-lay=plakat] #copy p{bottom:122px;margin:0 auto}
+ [data-lay=plakat] #copy .acts{bottom:62px}
+ [data-lay=plakat] #copy .mini{bottom:8px;margin:0}
+}
+
+/* niski zasloni: manje praznog hoda, više jela */
+@media (max-height:680px) and (max-width:899px){
+ [data-lay] #stage{--stisk:.45}
+ [data-lay] #copy p{line-height:1.3;margin-block:3px 7px;min-height:0}
+ [data-lay] #copy .mini{margin-top:0}
+ [data-lay] #copy .znakovi .badge{margin-bottom:3px}
+}
+
+/* ---------- računalo: opis lijevo, jelo desno ---------- */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ /* prethodno jelo izblijedi prije nego što dođe do opisa; sljedeće viri s desne strane */
+ :is([data-lay=kolo],[data-lay=klizi],[data-lay=pult],[data-lay=dno],[data-lay=plakat]) .dish[data-p="-1"]{opacity:0;pointer-events:none}
+ [data-lay=rub] #stage{--s:min(50vw,98svh);--mx:75%}
+ [data-lay=rub] #stage:not(.flat){--s:min(40vw,70svh);--mx:70%}
+ [data-lay=dno] #stage{--s:min(50vw,104svh);--mx:72%;--my:66%}
+ [data-lay=dno] #stage:not(.flat){--s:min(40vw,68svh);--my:52%}
+ [data-lay=pult] #stage,[data-lay=polica] #stage{--C:22%;--pult:78%;--my:calc(var(--pult) - var(--s)*.45)}
+ [data-lay=pult] #stage.flat,[data-lay=polica] #stage.flat{--my:calc(var(--pult) - var(--s)*.5)}
+ [data-lay=polica] #stage{--mx:70%;--s:min(30vw,52svh)}
+ [data-lay=etiketa] #copy{padding:30px 34px 22px}
+}

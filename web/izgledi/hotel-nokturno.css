@@ -1,0 +1,41 @@
+/* Nokturno: noć na krovu hotela; za svako jelo zvijezde se spoje u novo zviježđe oko tanjura. */
+@import url(../fonts/poiret-one.css);
+:root:root{--fd:"poiret-one",sans-serif;--r1:99px;--r2:0px;--rc:99px;--bg:#050b1c;--ink:#eef3ff;--soft:#a5b2d0;--card:#0e1935;--line:#eef3ff29;--price:#f1d9a4}
+:is(h1,h2,h3,#brand){letter-spacing:.005em;line-height:1.1}
+#brand{font-size:25px;-webkit-text-stroke:.5px currentColor}
+:root #stage{color:#eef3ff;margin:0;background:#050b1c}
+/* obzor je na 67 % slike i stoji tik iznad naslova */
+.a1{left:-6%;right:-6%;top:0;height:calc((100% - var(--ch,230px) - 4px)/.67);background:url(../img/t-nebo.webp) calc(50% + var(--turn)*6px) 0/auto 100%;transition:background-position 1.4s cubic-bezier(.2,.7,.2,1)}
+.a2{left:0;right:0;bottom:0;height:calc(var(--ch,230px) + 20px);background:linear-gradient(#050b1c00,#050b1c8c 26%,#050b1cd9)}
+/* mjesec prelazi nebo od prvog do zadnjeg jela */
+.a3{--x:calc(10% + var(--at)*80%);left:var(--x);top:calc(24px + (var(--at) - .5)*(var(--at) - .5)*150px);width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fffdf0,#f4e7c0 56%,#d9c389);box-shadow:0 0 16px 4px #fff1c680,0 0 64px 24px #f1d9a433;transition:left 1.4s cubic-bezier(.3,.6,.2,1),top 1.4s}
+.a4{left:var(--mx);top:var(--my);width:calc(var(--s)*1.8);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle closest-side,#4d6fc070,#0000)}
+/* zviježđe */
+.zvijezde{display:block;position:absolute;left:var(--mx);top:var(--my);width:var(--s);height:var(--s);translate:-50% -50%;overflow:visible}
+.zvijezde path{fill:none;stroke:#f1d9a4;stroke-width:.45;stroke-linejoin:round;stroke-dasharray:1;opacity:.9}
+.zvijezde circle{fill:#fff6db;filter:drop-shadow(0 0 1.200px #f1d9a4) drop-shadow(0 0 3px #f1d9a4)}
+.mijena .zvijezde path{animation:spoji 1.9s ease-in-out backwards}
+@keyframes spoji{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.mijena .zvijezde circle{animation:zasja .7s backwards}.mijena .zvijezde circle:nth-of-type(even){animation-delay:.35s}
+@keyframes zasja{from{opacity:0;scale:.2;transform-origin:50% 50%}}
+.dish{filter:drop-shadow(0 0 24px #050b1ccc) drop-shadow(0 16px 14px #000b)}
+#floats,#lid,[data-a=lid]{display:none}
+#copy h2{font-size:clamp(32px,10vw,68px);-webkit-text-stroke:.8px currentColor;color:#f6e6bf}
+#copy p{color:#e2e9fb}
+#stage .round{border-color:#f1d9a4;background:#050b1c80}
+#cats button{font:400 20px/1.2 var(--fd);-webkit-text-stroke:.5px currentColor}
+#cats [aria-current=true]{background:none;color:#f1d9a4;box-shadow:inset 0 0 0 1.500px #f1d9a4}
+#rows h3,.top h2{-webkit-text-stroke:.6px currentColor}#rows h3{font-size:35px;color:#f1d9a4}
+#intro{background:linear-gradient(#050b1c00 50%,#050b1ce6 78%),url(../img/t-nebo.webp) 54% 0/auto 92svh #050b1c}
+#intro::before{content:"";position:absolute;left:14%;top:6svh;width:46px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fffdf0,#f4e7c0 56%,#d9c389);box-shadow:0 0 24px 6px #fff1c680,0 0 90px 34px #f1d9a433}
+:root [data-kind] #iArt>:not(.logo){width:min(74vw,44svh);top:35%;filter:drop-shadow(0 0 46px #4d6fc0b3) drop-shadow(0 22px 20px #000b)}
+.hello{background:none}.hello h1{font-size:clamp(56px,17vw,128px);-webkit-text-stroke:1.200px currentColor;color:#f6e6bf}.hello p{color:#e2e9fb}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:42px;--pod:34px;--puni:.86;--max:58vw}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(59px,5.42vw,103px)}
+ .a1{height:auto;bottom:0;background-size:cover;background-position:50% 60%}.a2{inset:0 auto 0 0;width:52%;height:auto;background:linear-gradient(90deg,#050b1ccc 50%,#050b1c00)}
+ :root #stage{--s:min(32vw,50svh)}.a3{--x:calc(48% + var(--at)*46%)}
+ #intro{background-size:auto,cover}
+}

@@ -1,0 +1,135 @@
+/* Naslovnica kataloga. Cijela stranica preuzme izgled odabranog lokala: boje, slova i pozadinu iz skins.css.
+   Slova teksta: Alegreya Sans (SIL Open Font License). */
+@font-face{font-family:"tekst";src:url(slova/tekst-400-latin-ext.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"tekst";src:url(slova/tekst-400-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"tekst";src:url(slova/tekst-700-latin-ext.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"tekst";src:url(slova/tekst-700-latin.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--n:min(5.300vw,8.400svh);--ph:min(100svh - 132px,760px)}
+html{scroll-padding-top:0}
+body{font:19px/1.5 "tekst",system-ui,sans-serif;padding:0}
+main a{color:inherit}
+h2{font-size:clamp(34px,4.600vw,66px)}
+.gumbi{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.gumbi .main{color:var(--on)}
+.gumbi a{text-decoration:none;display:inline-flex;align-items:center;font-size:18px;font-weight:700;padding:0 24px;min-height:52px}
+#stage .ghost{border-color:currentColor}
+
+/* ---------- pozornica: popis lokala je ujedno i naslov ---------- */
+#stage{height:auto;min-height:100svh;margin:0;border-radius:0;touch-action:auto;user-select:auto;-webkit-user-select:auto}
+/* Jelo stoji na sredini između popisa lokala i gumba (mjeri naslovna.js). */
+[data-style] #stage{--s:var(--jelo,240px);--mx:50%;--my:var(--sredina,46%)}
+.uvod{position:relative;z-index:4;min-height:100svh;display:flex;flex-direction:column;padding:22px 20px 30px;pointer-events:none;color:var(--ink)}
+.uvod>*{pointer-events:auto}
+[data-style] .uvod h1{font:700 21px/1.2 "tekst",system-ui,sans-serif;letter-spacing:0;margin:0 0 6px}
+#izgledi{display:flex;flex-wrap:wrap;gap:0 16px}
+#izgledi a{font-size:calc(var(--n)*var(--m,1));line-height:1.16;text-decoration:none;color:color-mix(in srgb,currentColor 56%,transparent);transition:color .25s;min-height:44px;display:flex;align-items:center}
+#izgledi a:hover{color:color-mix(in srgb,currentColor 82%,transparent)}
+#izgledi a[aria-current]{color:currentColor}
+#izgledi [data-k=konoba]{font-family:"konoba",Georgia,serif;font-weight:800;letter-spacing:-.02em;--m:1.06}
+#izgledi [data-k=beach]{font-family:"beach",Georgia,serif;--m:.92}
+#izgledi [data-k=grill]{font-family:"grill",Georgia,serif;--m:.86}
+#izgledi [data-k=cafe]{font-family:"cafe",Georgia,serif;--m:.92}
+#izgledi [data-k=hotel]{font-family:"hotel",Georgia,serif;--m:1.08}
+#izgledi [data-k=classic]{font-family:Georgia,serif;font-weight:700;letter-spacing:-.03em;--m:.92}
+#opis{margin:0 0 16px;font-size:20px;line-height:1.35;max-width:27em;text-wrap:balance}
+#kod{margin-top:18px;display:flex;align-items:center;gap:14px;font-size:17px;line-height:1.3;max-width:19em}
+#kod i{flex:none;width:92px;height:92px;border-radius:8px;overflow:hidden}
+#jelo{text-decoration:none;color:inherit}
+.huge{display:none}
+#mobitel,#mijenjaj{display:none}
+
+@media(max-width:899px),(max-aspect-ratio:1/1){
+ :root{--n:clamp(29px,8.600vw,50px)}
+ .poziv{text-align:center;margin-top:auto}.poziv .gumbi{justify-content:center}
+ [data-style=konoba] .poziv{color:#fff}
+ [data-style=konoba] #stage{--sea:calc(var(--my) + var(--s)*.47)}
+ [data-style=cafe] .uvod{padding-top:72px}
+ [data-style=hotel] .uvod{padding:46px 28px 40px}
+ #opis{margin-inline:auto}
+ .poziv .javi{display:none}
+ #kod{display:none}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #stage{min-height:max(100svh,620px)}
+ [data-style] #stage{--mx:73%;--my:50%;--s:min(36vw,62svh)}
+ [data-style=konoba] #stage{--sea:calc(50% + var(--ph)/2 - 58px)}
+ .poziv .svih{display:none}
+ [data-style=beach] #stage{--sea:62%;--sand:84%}
+ .grove{-webkit-mask:linear-gradient(90deg,#0000 46%,#000 62%);mask:linear-gradient(90deg,#0000 46%,#000 62%)}
+ .uvod{min-height:max(100svh,620px);width:56%;padding:36px 0 40px 5vw;justify-content:center;gap:26px}
+ [data-style] .uvod h1{font-size:25px}
+ #izgledi{display:grid;justify-items:start;gap:0}
+ #izgledi a{line-height:1.06}
+ #opis{font-size:23px;max-width:22em}
+ .board,#jelo,#lid{display:none}
+ #mobitel{display:block;position:absolute;left:var(--mx);top:calc(50% - 28px);height:var(--ph);aspect-ratio:390/800;translate:-50% -50%;z-index:0;border-radius:calc(var(--ph)*.062);background:#101214;padding:calc(var(--ph)*.0125);box-shadow:0 40px 60px -18px #0009,inset 0 0 0 1.500px #ffffff30}
+ .ekran{width:100%;height:100%;border-radius:calc(var(--ph)*.05);overflow:hidden;background:var(--bg)}
+ .ekran iframe{border:0;width:390px;height:calc(100%/var(--z,.9));transform-origin:0 0;transform:scale(var(--z,.9));display:block}
+ #floats{width:calc(var(--ph)*.78);height:var(--ph);margin:calc(var(--ph)/-2 - 28px) 0 0 calc(var(--ph)*-.39)}
+ #mijenjaj{position:absolute;z-index:4;left:var(--mx);top:calc(50% + var(--ph)/2 - 14px);translate:-50% 0;display:flex;align-items:center;background:#101214;color:#fff;border-radius:26px;box-shadow:0 14px 26px -8px #0008}
+ #mijenjaj button{width:52px;height:50px;border-radius:26px;display:grid;place-items:center;color:inherit;background:none}
+ #mijenjaj button:hover{background:#2c3035}
+ #mijenjaj :focus-visible{outline:3px solid #fff;outline-offset:-4px}
+ #mijenjaj svg{width:22px;height:22px}
+ #mijenjaj p{margin:0;width:236px;text-align:center;font-size:18px;line-height:1.1;color:#c3c9d0;white-space:nowrap}
+ #mijenjaj strong{color:#fff;margin-right:4px}
+}
+
+section:not(#stage){padding:clamp(64px,9vw,128px) max(20px,5vw)}
+section:not(#stage)>*{max-width:1360px;margin-inline:auto}
+
+/* ---------- deset izgleda ---------- */
+.izlog{padding-bottom:0!important}
+.izlog p{font-size:21px;line-height:1.4;color:var(--soft);margin-block:14px clamp(26px,3.400vw,48px)}
+#deset{list-style:none;padding:0;margin-block:0;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(26px,3vw,44px) clamp(14px,1.700vw,26px)}
+#deset a{display:grid;gap:3px;align-content:start;text-decoration:none}
+#deset img{width:100%;height:auto;aspect-ratio:360/702;object-fit:cover;border-radius:clamp(14px,1.500vw,22px);background:var(--card);display:block;margin-bottom:9px;box-shadow:0 0 0 1px var(--line),0 22px 34px -22px #0009;transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+#deset a:hover img{translate:0 -6px}
+#deset strong{font-size:20px;line-height:1.2}
+#deset span{color:var(--soft);line-height:1.35;font-size:17px}
+@media(min-width:900px) and (min-aspect-ratio:1/1){#deset [aria-current] img{box-shadow:0 0 0 4px var(--bg),0 0 0 8px var(--red)}}
+@media(max-width:899px){
+ #deset{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(58vw,250px);overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 10px;scroll-padding:20px;scrollbar-width:none}
+ section.izlog>#deset{margin-inline:-20px}
+ #deset li{scroll-snap-align:start}
+}
+
+/* ---------- put od koda do jela ---------- */
+#koraci{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.600vw,40px);margin-top:clamp(28px,4vw,56px)}
+#koraci li{display:grid;align-content:start;gap:4px}
+.foto{position:relative;margin-bottom:14px}
+.foto img{width:100%;height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:var(--r2);background:var(--card);display:block;box-shadow:0 0 0 1px var(--line)}
+.foto i{position:absolute;aspect-ratio:1;mix-blend-mode:multiply}
+#koraci h3{font-size:clamp(22px,1.900vw,28px)}
+#koraci p{margin:0;color:var(--soft);line-height:1.4}
+@media(max-width:899px){
+ #koraci{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(70vw,290px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;scroll-padding:20px;scrollbar-width:none}
+ section.put>#koraci{margin-inline:-20px}
+ #koraci li{scroll-snap-align:start}
+}
+
+/* ---------- osoblje ---------- */
+.osoblje{background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.350fr);gap:clamp(28px,5vw,88px);align-items:center;transition:background .5s}
+section.osoblje:not(#stage)>*{margin:0;max-width:none}
+.osoblje figure img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px #0007}
+.osoblje dl{margin:26px 0 0}
+.osoblje dt{font-weight:700;font-size:20px;margin-top:14px}
+.osoblje dd{margin:0;color:var(--soft);line-height:1.4}
+
+/* ---------- početak i pitanja ---------- */
+.pocetak{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,110px)}
+section.pocetak:not(#stage)>*{margin:0;max-width:none}
+.pocetak ul{padding:0;list-style:none;font-size:22px;line-height:1.35;margin:24px 0 28px}
+.pocetak li{padding:13px 0;border-bottom:1px solid var(--line)}
+#brojevi{color:var(--soft)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:21px;padding:16px 34px 16px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:28px;font-weight:400;transition:rotate .25s}
+[open]>summary::after{rotate:45deg}
+details p{margin:0 0 18px;color:var(--soft);max-width:36em}
+@media(max-width:899px){.osoblje,.pocetak{grid-template-columns:minmax(0,1fr)}}
+
+footer{padding:28px max(20px,5vw) 40px;border-top:1px solid var(--line);color:var(--soft);font-size:16px}
+footer p{margin:0;max-width:62em}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}

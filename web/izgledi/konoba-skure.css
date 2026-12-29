@@ -1,0 +1,41 @@
+/* Škure: zatvore se kad gost prijeđe na drugo jelo i otvore pred sljedećim. */
+@import url(../fonts/courgette.css);
+:root{--fd:"courgette",Georgia,serif;--r1:8px;--r2:8px;--rc:8px;--bg:#13201f;--ink:#f4efe3;--soft:#b3bfb6;--card:#1c2d2b;--line:#ffffff29;--price:#ffc58a;--zid:#26302f;--zid2:#1a2221;--okvir:#51625c;--nebo1:#0b1c3a;--nebo2:#2a4a6d;--more1:#17395a;--more2:#0c2440}
+:root.day{--bg:#fbf4e6;--ink:#2b3a34;--soft:#5e6c64;--card:#fffdf6;--line:#2b3a3429;--price:#9b4413;--zid:#f6e3bf;--zid2:#ecd2a2;--okvir:#fdf8ec;--nebo1:#8fcbe2;--nebo2:#e4f3ef;--more1:#3aa0b8;--more2:#1c7892}
+:is(h1,h2,h3,#brand){line-height:1.14}
+#brand{font-size:23px}
+:root #stage{--w:min(74cqw,calc(var(--s)*1.16));--vis:calc(var(--s)*1.24);color:var(--ink);background:radial-gradient(circle at 20% 10%,#ffffff26,#0000 50%),linear-gradient(var(--zid),var(--zid2));container-type:inline-size}
+/* otvor prozora s pogledom na more */
+.a1{left:var(--mx);top:var(--my);width:var(--w);height:var(--vis);translate:-50% -50%;border:9px solid var(--okvir);background:radial-gradient(circle at 74% 20%,#fff7da 0 13px,#fff7da33 14px,#0000 60px),linear-gradient(var(--more1),var(--more2)) 0 100%/100% 40% no-repeat,linear-gradient(var(--nebo1),var(--nebo2) 62%);box-shadow:inset 0 10px 18px #0005,0 0 0 1px #0002}
+.a2{left:var(--mx);top:calc(var(--my) + var(--vis)*.1);width:calc(var(--w) - 18px);height:30px;translate:-50% -100%;background:#4b7d74;clip-path:polygon(0 100%,0 60%,14% 28%,26% 52%,40% 20%,54% 66%,66% 100%);opacity:.75}
+:root:not(.day) .a2{background:#0a1c2e}
+/* klupčica */
+.a3{left:var(--mx);top:calc(var(--my) + var(--vis)/2 - 4px);width:calc(var(--w) + 34px);height:17px;translate:-50% 0;background:linear-gradient(#fff6,#0000 40%,#0003),var(--okvir);box-shadow:0 7px 9px #0004;border-radius:2px}
+#front{z-index:3;perspective:900px;perspective-origin:50% 32%}
+.b1,.b2{top:calc(var(--my) - var(--vis)/2);width:calc(var(--w)/2);height:var(--vis);background:url(../img/o-skura.webp) 0 0/100% 100%;transition:none;filter:drop-shadow(0 8px 8px #0006)}
+.b1{left:calc(var(--mx) - var(--w)/2);transform-origin:0 50%;transform:rotateY(-132deg)}
+.b2{left:var(--mx);transform-origin:100% 50%;transform:rotateY(132deg);background:none}
+.b2::before{content:"";position:absolute;inset:0;scale:-1 1;background:url(../img/o-skura.webp) 0 0/100% 100%}
+.mijena .b1{animation:otvoriL 1.35s cubic-bezier(.5,.02,.2,1)}.mijena .b2{animation:otvoriD 1.35s .06s cubic-bezier(.5,.02,.2,1) backwards}
+@keyframes otvoriL{0%,16%{transform:rotateY(0)}86%{transform:rotateY(-139deg)}100%{transform:rotateY(-132deg)}}
+@keyframes otvoriD{0%,16%{transform:rotateY(0)}86%{transform:rotateY(139deg)}100%{transform:rotateY(132deg)}}
+.dish{filter:drop-shadow(0 14px 11px #0007)}
+#floats{opacity:0}
+#copy h2{font-size:clamp(26px,8vw,44px)}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+#cats button{font:400 17px/1.2 var(--fd)}
+#intro{perspective:1100px;background:linear-gradient(#1c7892,#1c7892) 0 100%/100% 52% no-repeat,radial-gradient(circle at 72% 14%,#fff7da 0 26px,#fff7da33 27px,#0000 120px),linear-gradient(#8fcbe2,#e4f3ef 48%)}
+#intro::before,#intro::after{content:"";position:absolute;top:0;bottom:0;width:50%;z-index:1;background:url(../img/o-skura.webp) 0 0/100% 100%}
+#intro::before{left:0;transform-origin:0 50%;transform:rotateY(-73deg);animation:ulazL 1.9s .25s cubic-bezier(.5,.02,.2,1) backwards}
+#intro::after{right:-50%;transform-origin:0 50%;transform:scaleX(-1) rotateY(-73deg);animation:ulazD 1.9s .25s cubic-bezier(.5,.02,.2,1) backwards}
+@keyframes ulazL{from{transform:rotateY(0)}}
+@keyframes ulazD{from{transform:scaleX(-1) rotateY(0)}}
+.hello{z-index:2;background:linear-gradient(#0c3a4a00,#0c3a4ae0 38%)}.hello h1{font-size:clamp(42px,12.500vw,84px)}.hello p{color:#eaf6f2}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:12px;--pod:22px;--puni:.79;--max:66vw}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(47px,4.31vw,82px)}
+ :root #stage{--s:min(33vw,51svh);--mx:74%;--w:calc(var(--s)*1.16)}#copy{width:35%}
+ #intro::before{transform:rotateY(76deg)}#intro::after{transform:scaleX(-1) rotateY(76deg)}
+}

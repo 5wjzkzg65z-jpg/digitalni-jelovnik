@@ -1,0 +1,55 @@
+/* Novine: naslovnica dnevnika. Glavna vijest je jelo, ostala jela su stupci sa strane. */
+@import url(../fonts/pirata-one.css);
+@import url(../fonts/old-standard-tt-700.css);
+@import url(../fonts/old-standard-tt-400.css);
+:root:root{--fd:"old-standard-tt-700",Georgia,serif;--ft:"old-standard-tt-400",Georgia,serif;--r1:0px;--r2:0px;--rc:0px;--bg:#ebe4d3;--ink:#1c1a17;--soft:#575145;--card:#f4eedf;--line:#1c1a174d;--price:#8c1d12;font-synthesis:none}
+body{font-size:17px}
+#brand,.hello h1{font-family:"pirata-one",Georgia,serif}
+#brand{font-size:32px;line-height:1.1}
+header{border-bottom:4px double #1c1a17}
+:root #stage{color:#1c1a17;margin:0 14px;background:var(--bg)}
+#note{z-index:0}
+/* zaglavlje broja */
+.rbr{display:block;position:absolute;left:0;right:0;top:0;height:32px;border-bottom:1px solid #1c1a17;font:400 16px/32px var(--ft);text-align:left}
+.rbr::before{content:"Br. "}.rbr i{font-style:normal}
+.cijena{display:block;position:absolute;right:0;top:0;font:400 16px/32px var(--ft)}.cijena s{display:none}
+.rijec{display:block;position:absolute;left:0;right:0;top:0;text-align:center;font:400 17px/32px var(--fd)}
+/* stupci: ostala jela iz iste kategorije. Vijest koja ne stane cijela prelomi se u drugi stupac, a on je skriven. */
+.vijesti{display:flex;flex-flow:column wrap;align-content:flex-start;overflow:hidden;position:absolute;right:0;top:40px;width:32%;height:var(--vis);font:400 13px/1.26 var(--ft);text-align:left;hyphens:auto;background:repeating-linear-gradient(#0000 0 5px,#1c1a1766 5px 6px)}
+.vijesti>div{flex:none;width:100%;background:var(--bg);border-top:1px solid #1c1a17;padding:6px 0 8px}.vijesti>div:first-child{border:0;padding-top:0}
+.vijesti b{display:block;font:400 17px/1.04 var(--fd);margin-bottom:4px}.vijesti p{margin:0}
+/* fotografija u okviru, s bijelim rubom koji razmakne stupce */
+.board{opacity:1!important;scale:1;rotate:none!important;border:1px solid #1c1a17;left:0;margin:calc(var(--vis)/-2) 0 0;height:var(--vis);width:65%}
+.board::before{content:"";position:absolute;inset:4px;background:radial-gradient(circle,#1c1a17 0 21%,#0000 25%) 0 0/4px 4px,linear-gradient(#cfc6b2,#a89f8b)}
+.dish{filter:drop-shadow(0 7px 5px #0007)}
+#floats,.steam{display:none}
+.mijena .board,.mijena .dish[data-p="0"]{animation:tisak .55s steps(5)}
+@keyframes tisak{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -10% 0)}}
+#copy{padding:0 0 2px;background:var(--bg)}
+#copy h2{font-size:clamp(31px,9.800vw,60px);line-height:.98;letter-spacing:-.015em;border-top:4px double #1c1a17;padding-top:9px}
+#copy p{font-size:17px;line-height:1.3;margin:6px auto 10px}
+.main{font:400 18px/1.2 var(--fd)}
+#stage .round{background:none}
+#cats{border-bottom:1px solid #1c1a17;padding-bottom:4px;margin:0 14px 6px;padding-inline:0}
+#cats button{font:400 18px/1.2 var(--ft);padding-inline:11px}
+#cats [aria-current=true]{background:#1c1a17;color:#ebe4d3}
+.row{border-color:#1c1a174d}
+#rows h3{border-top:4px double #1c1a17;border-bottom:1px solid #1c1a17;padding:8px 0;text-align:center}
+#intro{background:#ebe4d3;color:#1c1a17}
+#intro::before{content:"";position:absolute;inset:16px;border:4px double #1c1a17}
+#iArt::before{content:"";position:absolute;left:36px;right:36px;top:calc(36% - min(41vw,25svh));height:min(82vw,50svh);border:1px solid #1c1a17;background:radial-gradient(circle,#1c1a17 0 21%,#0000 25%) 0 0/4px 4px,linear-gradient(#cfc6b2,#a89f8b)}
+:root [data-kind=flat] #iArt>img:not(.logo){width:min(76vw,47svh);animation:none}
+.hello{color:#1c1a17;background:none;padding-inline:36px}
+.hello h1{font-size:clamp(52px,15.500vw,120px);line-height:.98;border-block:1px solid #1c1a17;padding:8px 0 12px;margin-block:8px}
+.hello p{color:#1c1a17}.hello .main{background:#1c1a17;color:#ebe4d3}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--vis:calc(var(--H) - var(--ch) - 50px);--s:min(60vw,calc(var(--vis)*.98));--mx:32.500%;--my:calc(var(--vis)/2 + 40px)}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(55px,5.00vw,95px)}
+ :root #stage{--vis:calc(var(--H) - 64px);--s:min(32vw,56svh);--mx:60%;--my:calc(var(--vis)/2 + 48px)}
+ #copy{left:0;width:38%}.board{left:42%;width:36%}
+ .vijesti{top:48px;width:19%;font-size:16px}.vijesti b{font-size:23px}
+ .rijec{font-size:20px}
+ #iArt::before{top:6%;height:48svh;left:50%;right:auto;width:88svh;translate:-50% 0}:root [data-kind=flat] #iArt>img:not(.logo){top:30%;width:43svh}
+}

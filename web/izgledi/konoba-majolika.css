@@ -1,0 +1,39 @@
+/* Majolika: zid od oslikanih pločica, plavi tanjur i keramička ploča s nazivom. */
+@import url(../fonts/fondamento.css);
+:root:root{--fd:"fondamento",Georgia,serif;--r1:14px;--r2:10px;--rc:14px;--bg:#fbfaf4;--ink:#122a63;--soft:#4c5c88;--card:#fff;--line:#122a6329;--price:#a34a08}
+:is(h1,h2,h3,#brand){line-height:1.06}
+#brand{font-size:25px}
+/* pločice se slažu od središta jela, da uzorak uvijek bude u osi */
+:root #stage{--t:min(33.334cqw,150px);color:#122a63;background:#fbfaf4;container-type:inline-size}
+.a1{inset:0;--t:min(34cqw,170px);background:linear-gradient(90deg,#0b1f5426 1px,#0000 2px calc(100% - 1px),#ffffffa0) calc(50% + var(--t)/2) calc(var(--my) + var(--t)/2)/var(--t) var(--t),linear-gradient(#0b1f5426 1px,#0000 2px calc(100% - 1px),#ffffffa0) calc(50% + var(--t)/2) calc(var(--my) + var(--t)/2)/var(--t) var(--t),url(../img/t-majolika.webp) calc(50% + var(--t)/2) calc(var(--my) + var(--t)/2)/var(--t) var(--t)}
+/* odsjaj glazure */
+.a2{inset:0;background:linear-gradient(112deg,#fff0 38%,#ffffff8c 48%,#ffffff33 53%,#fff0 60%) 0 0/300% 100%;background-position:100% 0}
+.mijena .a2{animation:glazura 1.3s ease-out}
+@keyframes glazura{from{background-position:100% 0}to{background-position:-60% 0}}
+.a3{inset:0;background:radial-gradient(circle at var(--mx) var(--my),#0b1f5400 calc(var(--s)*.5),#0b1f543d calc(var(--s)*.52),#0b1f5400 calc(var(--s)*.8))}
+/* plavi obod tanjura */
+.board{opacity:1;scale:1.2;border-radius:50%;background:radial-gradient(circle closest-side,#fff 0 82%,#1f4394 82.500% 84%,#fdfcf7 84.500% 86%,#0000 86.500%),repeating-conic-gradient(#1f4394 0 6deg,#fdfcf7 6deg 12deg,#f0b72e 12deg 15deg,#fdfcf7 15deg 21deg);-webkit-mask:radial-gradient(circle closest-side,#000 98.500%,#0000);mask:radial-gradient(circle closest-side,#000 98.500%,#0000);transition:rotate .9s cubic-bezier(.2,.75,.2,1)}
+.board::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 5px #1f4394,inset 0 0 0 7px #fdfcf7}
+.dish{filter:drop-shadow(0 10px 8px #0b1f5466)}
+#copy{background:#fdfcf7;border:4px solid #1f4394;border-radius:18px;box-shadow:inset 0 0 0 4px #fdfcf7,inset 0 0 0 6px #f0b72e,0 10px 20px #0b1f5459}
+#copy h2{font-size:clamp(28px,8.800vw,46px);color:#1f4394}
+#copy p{margin:4px auto 10px}
+#stage .round{border-color:#1f4394;color:#1f4394;background:none}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+#cats button{font:400 19px/1.2 var(--fd)}
+#rows h3{font-size:34px;color:#1f4394}
+#intro{--t:min(38vw,190px);background:url(../img/t-majolika.webp) calc(50% + var(--t)/2) calc(36% + var(--t)/2)/var(--t) var(--t) #fbfaf4}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(98vw,60svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle closest-side,#fff 0 82%,#1f4394 82.500% 84%,#fdfcf7 84.500% 86%,#0000 86.500%),repeating-conic-gradient(#1f4394 0 6deg,#fdfcf7 6deg 12deg,#f0b72e 12deg 15deg,#fdfcf7 15deg 21deg);box-shadow:0 0 0 5px #1f4394,0 20px 34px #0b1f5466}
+.hello{margin:0 16px 20px;width:auto;padding:26px 16px;color:#122a63;background:#fdfcf7;border:4px solid #1f4394;border-radius:20px;box-shadow:inset 0 0 0 4px #fdfcf7,inset 0 0 0 6px #f0b72e,0 12px 28px #0b1f5466}
+.hello h1{color:#1f4394;font-size:clamp(42px,13vw,88px)}.hello p{color:#122a63}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--s:min(68vw,calc((var(--H) - var(--ch) + 4px)*.82));--my:calc(100% - var(--ch) + 16px - var(--s)*.58)}
+}
+@media(max-height:680px) and (max-width:899px){
+ :root #stage{--s:min(68vw,calc((var(--H) - var(--ch) + 4px)*.9))}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(44px,4.03vw,77px)}
+ .board{scale:1.18}#copy{padding:34px 34px 22px}
+ .hello{padding-inline:56px}
+}

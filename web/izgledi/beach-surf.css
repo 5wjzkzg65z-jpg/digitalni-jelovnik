@@ -1,0 +1,37 @@
+/* Surf: pet pruga iz sedamdesetih dođe s dna, obiđe čašu i spusti se natrag. */
+@import url(../fonts/fraunces-900.css);
+@property --put{syntax:'<angle>';inherits:true;initial-value:180deg}
+:root{--fd:"fraunces-900",Georgia,serif;--r1:16px;--r2:26px;--rc:14px;--bg:#2b1710;--ink:#fbe9c9;--soft:#d3b797;--card:#3b2217;--line:#fbe9c92b;--price:#ffb45e;--papir:#3b2015;--slovo:#fbe9c9;--p1:#f2bf4e;--p2:#e8892b;--p3:#c9511c;--p4:#8c3420;--p5:#3f9a93}
+:root.day{--bg:#fbeed3;--ink:#4a2012;--soft:#7c5540;--card:#fff8e8;--line:#4a201229;--price:#a83e12;--papir:#f7e2b8;--slovo:#4a2012;--p1:#7b2d1e;--p2:#c4501b;--p3:#e8892b;--p4:#f2bf4e;--p5:#3b8f8a}
+:is(h1,h2,h3,#brand){letter-spacing:-.025em;line-height:1}
+:root #stage{color:var(--slovo);background:var(--papir)}
+.a1{--w:calc(var(--s)*1.24);left:var(--mx);top:var(--my);width:var(--w);height:150%;margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2);border-radius:calc(var(--w)/2) calc(var(--w)/2) 0 0;
+ --u:calc(var(--w)/2);
+ background:radial-gradient(circle at 50% var(--u),#0000 calc(var(--u)*.52),var(--p1) calc(var(--u)*.525) calc(var(--u)*.61),var(--p2) calc(var(--u)*.615) calc(var(--u)*.705),var(--p3) calc(var(--u)*.71) calc(var(--u)*.8),var(--p4) calc(var(--u)*.805) calc(var(--u)*.895),var(--p5) calc(var(--u)*.9) calc(var(--u)*.995),#0000 var(--u)) 0 0/100% var(--u) no-repeat,
+ linear-gradient(90deg,var(--p5) 0 5%,var(--p4) 0 9.800%,var(--p3) 0 14.600%,var(--p2) 0 19.300%,var(--p1) 0 23.700%,#0000 0 76.300%,var(--p1) 0 80.700%,var(--p2) 0 85.400%,var(--p3) 0 90.200%,var(--p4) 0 95%,var(--p5) 0) 0 var(--u)/100% 100% no-repeat;
+ -webkit-mask:conic-gradient(from 180deg at 50% var(--u),#000 var(--put),#0000 0);mask:conic-gradient(from 180deg at 50% var(--u),#000 var(--put),#0000 0);--put:360deg}
+.mijena .a1{animation:teci 1.15s cubic-bezier(.4,.1,.2,1)}
+@keyframes teci{from{--put:0deg}to{--put:360deg}}
+.a2{left:var(--mx);top:var(--my);width:calc(var(--s)*.6);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:hsl(var(--h) 76% 62%);transition:background .6s}
+.day .a2{background:hsl(var(--h) 78% 76%)}
+.dish{filter:drop-shadow(0 16px 12px #4a201266)}
+#copy h2{font-size:clamp(32px,10.400vw,54px)}
+#copy p{font-size:17px}
+#stage .round{background:var(--papir);border:0;box-shadow:0 0 0 2px var(--slovo)}
+#stage .mini button{background:var(--papir);padding:0 14px;border-radius:var(--rc);min-height:44px;text-decoration:none}
+.mini{gap:8px}
+#cats [aria-current=true]{background:#e8892b;color:#2b1710}
+#cats button{border-radius:var(--rc)}
+#intro{background:#f7e2b8}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(118vw,72svh);height:200%;translate:-50% calc(min(118vw,72svh)/-2);--u:calc(min(118vw,72svh)/2);background:radial-gradient(circle at 50% var(--u),#0000 calc(var(--u)*.52),#7b2d1e calc(var(--u)*.525) calc(var(--u)*.61),#c4501b calc(var(--u)*.615) calc(var(--u)*.705),#e8892b calc(var(--u)*.71) calc(var(--u)*.8),#f2bf4e calc(var(--u)*.805) calc(var(--u)*.895),#3b8f8a calc(var(--u)*.9) calc(var(--u)*.995),#0000 var(--u)) 0 0/100% var(--u) no-repeat,linear-gradient(90deg,#3b8f8a 0 5%,#f2bf4e 0 9.800%,#e8892b 0 14.600%,#c4501b 0 19.300%,#7b2d1e 0 23.700%,#0000 0 76.300%,#7b2d1e 0 80.700%,#c4501b 0 85.400%,#e8892b 0 90.200%,#f2bf4e 0 95%,#3b8f8a 0) 0 var(--u)/100% 100% no-repeat;-webkit-mask:conic-gradient(from 180deg at 50% var(--u),#000 var(--put),#0000 0);mask:conic-gradient(from 180deg at 50% var(--u),#000 var(--put),#0000 0);--put:360deg;animation:teci 1.7s cubic-bezier(.4,.1,.2,1)}
+.hello{color:#4a2012;background:linear-gradient(#f7e2b800,#f7e2b8 34%)}.hello p{color:#4a2012}
+.hello h1{font-size:clamp(46px,14vw,92px)}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage.flat{--s:min(92vw,calc((var(--H) - var(--gh) - 24px)*.99));--my:calc(100% - var(--s)*.4)}
+ :root #stage:not(.flat){--s:min(86vw,calc((var(--H) - var(--gh) - 128px)*.94))}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(50px,4.58vw,87px)}
+ :root #stage:not(.flat){--s:min(40vw,66svh);--my:58%}
+ #stage .mini button{background:none;padding:0;text-decoration:underline}.mini{gap:18px}
+}

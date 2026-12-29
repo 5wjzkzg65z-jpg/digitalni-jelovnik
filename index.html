@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="hr" data-style="konoba" class="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Digitalni jelovnik za konobe, barove, slastičarnice i hotele</title>
+<meta name="description" content="Deset izgleda za svaki lokal. Gost skenira kod, vidi jelo i naruči, a narudžba odmah stiže osoblju.">
+<meta property="og:type" content="website"><meta property="og:title" content="Digitalni jelovnik za konobe, barove, slastičarnice i hotele"><meta property="og:description" content="Deset izgleda za svaki lokal. Gost skenira kod, vidi jelo i naruči, a narudžba odmah stiže osoblju.">
+<meta property="og:url" content="https://5wjzkzg65z-jpg.github.io/digitalni-jelovnik/"><meta property="og:image" content="https://5wjzkzg65z-jpg.github.io/digitalni-jelovnik/web/pregled/naslovna.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="theme-color" content="#cfe5e8">
+<link rel="icon" href="web/ikona.svg"><link rel="stylesheet" href="web/guest.css"><link rel="stylesheet" href="web/skins.css"><link rel="stylesheet" href="web/naslovna.css">
+</head>
+<body>
+<main>
+<section id="stage">
+ <div id="scene" aria-hidden="true"></div>
+ <div class="board" aria-hidden="true"></div>
+ <a id="jelo" class="dish" data-p="0" tabindex="-1" aria-hidden="true"></a>
+ <div id="lid" aria-hidden="true"></div>
+ <div id="floats" aria-hidden="true"></div>
+ <div id="mobitel"><div class="ekran"></div></div>
+ <div id="mijenjaj" role="group" aria-label="Izgled na mobitelu"><button data-i="-1" aria-label="Prethodni izgled"></button><p aria-live="polite"></p><button data-i="1" aria-label="Sljedeći izgled"></button></div>
+ <div id="front" aria-hidden="true"></div>
+ <div class="uvod">
+  <h1>Digitalni jelovnik za</h1>
+  <nav id="izgledi" aria-label="Vrsta lokala">
+   <a href="#konoba" data-k="konoba">konobu</a>
+   <a href="#beach-bar" data-k="beach">beach bar</a>
+   <a href="#grill" data-k="grill">grill</a>
+   <a href="#slasticarnica" data-k="cafe">slastičarnicu</a>
+   <a href="#hotel" data-k="hotel">hotel</a>
+   <a href="#pizzerija" data-k="classic">pizzeriju</a>
+  </nav>
+  <div class="poziv" aria-live="polite">
+   <p id="opis"></p>
+   <div class="gumbi"><a class="main" id="otvori" href="konoba/index.html">Otvori jelovnik</a><a class="ghost svih" href="#">Vidi svih deset izgleda</a><a class="ghost javi" data-kontakt hidden>Javite nam se</a></div>
+   <div id="kod" hidden><i></i><span>Skenirajte i isprobajte na svom mobitelu.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="izlog" aria-labelledby="hDeset">
+ <h2 id="hDeset"></h2>
+ <p>Svaki ima svoja slova, podlogu i pokret. Izgled, boju i logotip možete promijeniti i kasnije.</p>
+ <ul id="deset"></ul>
+</section>
+
+<section class="put" aria-labelledby="hPut">
+ <h2 id="hPut">Od koda do posluženog jela</h2>
+ <ol id="koraci"></ol>
+</section>
+
+<section class="osoblje" aria-labelledby="hVi">
+ <div>
+  <h2 id="hVi">Jelovnik mijenjate sami</h2>
+  <dl>
+   <dt>Cijena ili „nema više”</dt><dd>Promijenite je na mobitelu i odmah je nova na svim stolovima.</dd>
+   <dt>Fotografija jela</dt><dd>Slikate tanjur, a program mu ukloni pozadinu. Ne treba vam studio.</dd>
+   <dt>Alergeni</dt><dd>Gost vidi oznaku „potvrđeno” tek kad ih vi pregledate.</dd>
+   <dt>Izvještaj</dt><dd>Vidite što se naručuje, a što gosti samo gledaju.</dd>
+   <dt>Kartice s kodom</dt><dd>Ispišete ih sami, u izgledu svog jelovnika.</dd>
+   <dt>Sedam jezika</dt><dd>Hrvatski, engleski, njemački, talijanski, francuski, španjolski i poljski.</dd>
+  </dl>
+ </div>
+ <figure><picture><source media="(max-width:899px)" width="390" height="760"><img width="1280" height="860" loading="lazy" alt="Stranica za uređivanje: popis jela s cijenama, alergenima i gumbom Rasprodano"></picture></figure>
+</section>
+
+<section class="pocetak" aria-labelledby="hPoc">
+ <div>
+  <h2 id="hPoc">Što trebamo od vas</h2>
+  <ul>
+   <li>Jelovnik s cijenama. Dovoljna je i fotografija papirnatog.</li>
+   <li>Fotografije jela, ako ih imate.</li>
+   <li id="mjesta">Broj stolova.</li>
+  </ul>
+  <p class="gumbi"><a class="main" data-kontakt hidden>Želim ovakav jelovnik</a></p>
+  <p id="brojevi"></p>
+ </div>
+ <div class="pitanja">
+  <details><summary>Treba li gost instalirati aplikaciju?</summary><p>Ne. Skenira kod i jelovnik se otvori u pregledniku.</p></details>
+  <details><summary>Treba li nam nova oprema?</summary><p>Ne. Dovoljan je mobitel, tablet ili računalo s internetom.</p></details>
+  <details><summary>Plaća li gost mobitelom?</summary><p>Ne. Jelovnikom zatraži račun i odabere gotovinu ili karticu, a plaća konobaru kao i dosad. Jelovnik nije fiskalna blagajna.</p></details>
+  <details><summary>Što ako gost želi papirnati jelovnik?</summary><p>Zadržite nekoliko komada. Digitalni ne isključuje papirnati.</p></details>
+ </div>
+</section>
+</main>
+<footer>
+ <p>Lokali, jela i cijene na ovoj stranici su izmišljeni. Fotografije su primjeri, a većina ih je izrađena umjetnom inteligencijom. U vašem jelovniku stoje vaša jela i vaše fotografije.</p>
+</footer>
+<script src="web/common.js"></script><script src="web/data.js"></script><script src="web/looks.js"></script>
+<script>globalThis.WEB_ROOT='web/'</script>
+<script src="web/art.js"></script><script src="web/scene.js"></script><script src="web/qr.js"></script><script src="kontakt.js"></script><script src="web/zajednicko.js"></script><script src="web/naslovna.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* Vinil: ploča u boji pića. Kod svakog novog pića DJ je povuče natrag i pusti. */
+@import url(../fonts/unbounded-700.css);
+:root:root{--fd:"unbounded-700",sans-serif;--r1:999px;--r2:18px;--rc:99px;--bg:#14101a;--ink:#fbeee3;--soft:#b9a9b4;--card:#211a29;--line:#ffffff24;--price:#ff9d6e}
+:is(h1,h2,h3,#brand){letter-spacing:-.035em;line-height:1.06}
+#brand{font-size:16px}
+:root #stage{color:var(--ink);background:radial-gradient(circle at 78% 24%,hsl(var(--h) 62% 34%),#0000 72%),linear-gradient(150deg,#241a30,#14101a 60%)}
+.a1,.a2{left:var(--mx);top:var(--my);width:calc(var(--s)*1.42);aspect-ratio:1;translate:-50% -50%;border-radius:50%}
+.a1{background:radial-gradient(circle closest-side,#14101a 0 2.200%,hsl(var(--h) 82% 58%) 2.500% 33%,hsl(var(--h) 70% 38%) 33.500% 34%,#0000 34.500%),conic-gradient(#fff0 0 6%,#ffffff30 12%,#fff0 18% 53%,#ffffff26 61%,#fff0 68%),repeating-radial-gradient(circle closest-side,#0b090d 0 1.100%,#1d1822 1.500% 1.900%);box-shadow:0 18px 50px #000b,0 0 0 2px #2b2432;animation:vrti 5s linear infinite}
+@keyframes vrti{to{transform:rotate(360deg)}}
+.mijena .a1{animation:povuci .9s cubic-bezier(.3,.1,.3,1),vrti 5s .9s linear infinite}
+@keyframes povuci{25%{transform:rotate(-58deg)}45%{transform:rotate(-20deg)}60%{transform:rotate(-46deg)}100%{transform:rotate(360deg)}}
+/* gramofonska ručica */
+.b1{left:calc(var(--mx) + var(--s)*.36);top:-6%;width:12px;height:calc(var(--my) - var(--s)*.1);border-radius:6px;background:linear-gradient(90deg,#8d8490,#f1e9ee 45%,#7b727f);transform-origin:50% 0;transform:rotate(calc(17deg + var(--at)*13deg));transition:transform .9s cubic-bezier(.3,.8,.3,1);box-shadow:-10px 16px 14px #0007;z-index:0}
+.b1::after{content:"";position:absolute;left:-7px;bottom:-30px;width:26px;height:38px;border-radius:5px;background:linear-gradient(#f1e9ee,#8d8490);box-shadow:inset 0 -8px 0 var(--red)}
+/* ekvilizator iza opisa */
+:is(.a3,.a4,.a5,.a6,.a7,.a8){bottom:0;width:13.500%;height:46%;background:linear-gradient(#0000,hsl(var(--h) 80% 60%/.32));transform-origin:50% 100%;animation:ritam .9s ease-in-out infinite alternate;-webkit-mask:repeating-linear-gradient(#000 0 7px,#0000 7px 11px);mask:repeating-linear-gradient(#000 0 7px,#0000 7px 11px)}
+.a3{left:1.500%;animation-duration:.72s}.a4{left:18.200%;animation-duration:1.02s}.a5{left:34.900%;animation-duration:.61s}.a6{left:51.600%;animation-duration:.85s}.a7{left:68.300%;animation-duration:1.12s}.a8{left:85%;animation-duration:.77s}
+@keyframes ritam{from{transform:scaleY(.22)}to{transform:scaleY(.95)}}
+.dish{filter:drop-shadow(0 18px 16px #000a)}
+#floats{display:none}
+#copy h2{font-size:clamp(24px,7.200vw,34px)}
+#copy p{color:#e2d3d6}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+.main{font-weight:700}
+#intro{background:radial-gradient(circle at 50% 36%,#ff7a3d,#a3324a 48%,#14101a 86%)}
+#intro::before{content:"";position:absolute;left:50%;top:36%;width:min(108vw,62svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle closest-side,#ff7a3d 0 33%,#a3421b 33.500% 34%,#0000 34.500%),conic-gradient(#fff0 0 6%,#ffffff33 12%,#fff0 18% 53%,#ffffff26 61%,#fff0 68%),repeating-radial-gradient(circle closest-side,#0b090d 0 1.100%,#1d1822 1.500% 1.900%);animation:vrti 5s linear infinite}
+.hello{background:linear-gradient(#0000,#14101ae6 40%)}.hello h1{font-size:clamp(34px,10vw,72px)}.hello p{color:#ffd9c4}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--s:min(82vw,calc((var(--H) - var(--ch))*.94));--mx:60%;--my:calc(var(--s)*.51)}
+ :root #stage:not(.flat){--s:min(78vw,calc((var(--H) - var(--ch) - 14px)*.92));--mx:62%;--my:calc(var(--s)*.53 + 8px)}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(35px,3.19vw,61px)}
+}

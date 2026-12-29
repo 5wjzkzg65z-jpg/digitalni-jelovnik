@@ -1,0 +1,37 @@
+/* Suncobrani: plaža iz drona. Svako piće dođe sa svojim suncobranom. */
+@import url(../fonts/rammetto-one.css);
+:root:root{--fd:"rammetto-one",sans-serif;--r1:22px;--r2:24px;--rc:20px;--bg:#fff7e8;--ink:#4b2512;--soft:#7a5a45;--card:#fff;--line:#4b251226;--price:#a8321f}
+:is(h1,h2,h3,#brand){letter-spacing:-.02em;line-height:1.12}
+#brand{font-size:18px}
+:root #stage{color:#4b2512;background:#f0dcbd url(../img/t-pijesak.webp) 50% 40%/auto 90%}
+/* more i pjena na gornjem rubu */
+.a1{left:-3%;right:-3%;top:-10px;height:104px;background:url(../img/t-voda.webp) 50% 0/420px auto;-webkit-mask:var(--val) 50% 100%/100% 100%;mask:var(--val) 50% 100%/100% 100%;animation:plima 5s ease-in-out infinite alternate}
+.a2{left:-3%;right:-3%;top:-3px;height:108px;background:#fff;opacity:.9;-webkit-mask:var(--val) 50% 100%/100% 100%;mask:var(--val) 50% 100%/100% 100%;animation:plima 5s .35s ease-in-out infinite alternate}
+.a2{z-index:-1}
+#scene{--val:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0h400v70c-30 18-62 22-98 10s-62-22-100-10-66 28-106 20S28 62 0 72z'/%3E%3C/svg%3E")}
+@keyframes plima{from{transform:translateY(-20px)}to{transform:translateY(-2px)}}
+/* mokri pijesak koji pjena ostavi */
+.a3{left:0;right:0;top:0;height:128px;background:linear-gradient(#a8855a59,#a8855a00)}
+.a4{inset:auto 0 0;height:calc(var(--ch,230px) + 40px);background:linear-gradient(#fdf0d900,#fdf0d9 34%)}
+.dish::before{content:"";position:absolute;inset:-19%;z-index:-1;background:url(../img/o-suncobran.webp) 0 0/100% 100%;animation:orbit 34s linear infinite;pointer-events:none;filter:hue-rotate(calc(var(--k)*47deg)) drop-shadow(0 0 0 #0000)}
+.mijena .dish[data-p="0"]::before{animation:zavrti 1.1s cubic-bezier(.2,.8,.2,1),orbit 34s 1.1s linear infinite}
+@keyframes zavrti{from{rotate:-200deg}}
+.dish{filter:drop-shadow(10px 18px 9px #6b43218c)}
+#floats{display:none}
+.dish[data-p="-1"],.dish[data-p="1"]{opacity:1}
+#copy h2{font-size:clamp(22px,7vw,38px)}
+#copy p{font-weight:500}
+#stage .round{background:#fff;border:0;box-shadow:0 3px 8px #6b432140}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+#intro{background:linear-gradient(#0000 48%,#fdf0d9 74%),url(../img/t-pijesak.webp) 50% 30%/auto 110%}
+#intro::before{content:"";position:absolute;left:-3%;right:-3%;top:-12px;height:19svh;background:url(../img/t-voda.webp) 50% 0/520px auto;--val:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0h400v70c-30 18-62 22-98 10s-62-22-100-10-66 28-106 20S28 62 0 72z'/%3E%3C/svg%3E");-webkit-mask:var(--val) 0 100%/100% 100%;mask:var(--val) 0 100%/100% 100%;animation:plima 5s ease-in-out infinite alternate}
+#iArt::before{content:"";position:absolute;left:50%;top:37%;width:min(112vw,68svh);aspect-ratio:1;translate:-50% -50%;background:url(../img/o-suncobran.webp) 0 0/100%;filter:drop-shadow(16px 26px 14px #6b432180);animation:spin 46s linear infinite}
+.hello{color:#4b2512;background:none}.hello p{color:#4b2512}.hello h1{font-size:clamp(34px,10.500vw,78px)}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:44px;--pod:28px;--puni:.76;--max:64vw}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(36px,3.33vw,63px)}
+ .a1{height:150px}.a2{height:156px}.a4{inset:0 auto 0 0;width:52%;height:auto;background:linear-gradient(90deg,#fdf0d9 62%,#fdf0d900)}
+ #iArt::before{top:32%;width:58svh}:root [data-kind] #iArt>:not(.logo){top:32%}
+}

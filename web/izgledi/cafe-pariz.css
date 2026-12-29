@@ -1,0 +1,45 @@
+/* Pariški salon: kolač na mramornom stoliću, a stakleno zvono se podigne kod svakog slatkiša. */
+@import url(../fonts/oranienbaum.css);
+:root:root{--fd:"oranienbaum",Georgia,serif;--r1:3px;--r2:4px;--rc:3px;--bg:#eef5f7;--ink:#24343d;--soft:#566871;--card:#fbfdfd;--line:#24343d26;--price:#7a5416}
+:is(h1,h2,h3,#brand){letter-spacing:.002em;line-height:1.04}
+#brand{font-size:28px}
+:root #stage{color:#24343d;background:#d3e3e8}
+/* ploča stolića je na 57,5 % visine slike, pa slika raste s prostorom iznad nje; zid se nastavlja u stranu */
+.a1{left:calc(var(--mx) - 1500px);width:3000px;top:0;bottom:0;background:url(../img/t-pariz.webp) 50% 0/auto calc((var(--H) - var(--C))/.575) repeat-x}
+/* svjetlo iz niše */
+.a2{left:var(--mx);top:var(--my);width:calc(var(--s)*1.7);aspect-ratio:1;translate:-50% -56%;background:radial-gradient(circle closest-side,#fffbeed9,#fffbee00);transition:opacity .8s}
+.mijena .a2{animation:nisa 1.6s ease-out}
+@keyframes nisa{from{opacity:.1}}
+/* drvena obloga sa zlatnom letvicom, u njoj je opis */
+.a3{left:0;right:0;bottom:0;height:calc(var(--C) - 12px);background:linear-gradient(#eef5f700,#eef5f7 30px)}
+.a4{left:11px;right:11px;bottom:11px;height:calc(var(--C) - 44px);border:1.500px solid #c39a4c;border-radius:3px;box-shadow:inset 0 0 0 4px #eef5f7,inset 0 0 0 5px #c39a4c80}
+/* stakleno zvono */
+#front{z-index:3}
+.b1{left:var(--mx);top:var(--my);width:var(--s);aspect-ratio:.96;translate:-50% -51%;border-radius:50% 50% 4% 4%/60% 60% 3% 3%;background:radial-gradient(ellipse 30% 50% at 24% 42%,#ffffffa6,#fff0 72%),linear-gradient(98deg,#ffffff6b,#fff0 24% 74%,#ffffff80 93%,#ffffff33);box-shadow:inset 0 0 0 1.500px #ffffffd9,inset 0 -8px 0 -3px #ffffff8c,inset 0 0 30px #ffffff73,0 10px 18px -8px #24343d66;opacity:0}
+.b1::before{content:"";position:absolute;left:50%;bottom:calc(100% - 3px);width:21px;height:21px;translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d6e4e9 52%,#8fa9b3);box-shadow:0 0 0 1px #ffffffb3}
+.mijena .b1{animation:zvono 1.35s cubic-bezier(.45,0,.25,1)}
+@keyframes zvono{0%,20%{transform:none;opacity:1}72%{opacity:.95}100%{transform:translateY(-124%) rotate(6deg);opacity:0}}
+.dish{filter:drop-shadow(0 9px 7px #24343d59)}
+.dish:not([data-p="0"]){opacity:0}
+#floats{display:none}
+#copy{padding:50px 28px 18px}
+#copy h2{font-size:clamp(31px,9.800vw,58px)}
+#copy p{color:#40525b;margin:5px auto 10px}
+#stage .round{border-color:#b98f43;background:none}
+#cats button{font:400 20px/1.15 var(--fd)}
+#cats [aria-current=true]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 #b98f43}
+#rows h3{font-size:36px}
+#intro{background:#d3e3e8 url(../img/t-pariz.webp) 50% 0/auto 96svh repeat-x}
+:root [data-kind] #iArt>:not(.logo){width:min(74vw,38svh);top:calc(55.500svh - min(74vw,38svh)*.47);filter:drop-shadow(0 14px 12px #24343d66)}
+.hello{color:#24343d;background:linear-gradient(#eef5f700,#eef5f7 32%)}.hello h1{font-size:clamp(52px,15.500vw,112px)}.hello p{color:#40525b}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--C:calc(var(--ch) - 2px);--s:min(74vw,calc((var(--H) - var(--C) - 34px)*.92))}
+}
+@media(max-height:680px) and (max-width:899px){
+ .a4{display:none}#copy{padding-top:22px}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(50px,4.58vw,87px)}
+ .a3{display:none}.a4{left:3%;right:auto;width:42%;top:16%;bottom:16%;height:auto;background:#eef5f7e6}
+ #copy{left:6%;width:35%;padding:0}
+}

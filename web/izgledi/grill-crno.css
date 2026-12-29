@@ -1,0 +1,37 @@
+/* Crni rez: crno, zlatna crta i jedno svjetlo koje prijeđe preko mesa. */
+@import url(../fonts/bodoni-moda-500.css);
+:root:root{--fd:"bodoni-moda-500",Georgia,serif;--r1:0px;--r2:0px;--rc:0px;--bg:#000;--ink:#f3ece0;--soft:#a59c8e;--card:#0f0e0d;--line:#f3ece026;--price:#d9ad6c}
+:is(h1,h2,h3,#brand){letter-spacing:-.02em;line-height:1.02}
+#brand{font-size:23px;letter-spacing:0}
+:root #stage{color:var(--ink);margin:0;background:#000}
+.a1{left:var(--mx);top:var(--my);width:calc(var(--s)*1.5);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle closest-side,#4a331b,#1a120a 52%,#0000);transition:opacity .6s}
+.mijena .a1{animation:upali 2s ease-out}
+@keyframes upali{from{opacity:0}40%{opacity:.2}}
+/* svjetlo otkriva jelo slijeva nadesno */
+.dish{filter:drop-shadow(0 26px 24px #000)}
+.mijena .dish[data-p="0"]{animation:svjetlo 1.7s cubic-bezier(.3,.1,.2,1)}
+.dish[data-p="0"]{-webkit-mask:linear-gradient(104deg,#000 44%,#00000014 58%) 0 0/320% 100%;mask:linear-gradient(104deg,#000 44%,#00000014 58%) 0 0/320% 100%}
+@keyframes svjetlo{from{-webkit-mask-position:100% 0;mask-position:100% 0}}
+#floats,.steam{display:none}
+#copy{background:linear-gradient(#0000,#000000d9 30%,#000 60%);padding-top:44px!important}
+#copy h2{font-size:clamp(32px,10.600vw,56px);text-wrap:pretty}
+#copy p{color:#cfc5b6}
+#stage .main{background:none;color:#e5bd80;border:1px solid #b98a4a;font:400 19px/1.2 var(--fd)}
+#stage .round{border-color:#f3ece04d}
+#cats [aria-current=true]{background:none;color:#e5bd80;box-shadow:inset 0 -1px 0 #b98a4a}
+#cats button{font:400 18px/1.2 var(--fd)}
+#intro{background:#000}
+#iArt::before{content:"";position:absolute;left:50%;top:34%;width:150vmin;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle closest-side,#5a3d1f,#1a120a 50%,#0000)}
+:root [data-kind] #iArt>img:not(.logo){width:min(150vw,82svh);left:78%;top:34%;max-width:none}
+.hello{text-align:left;background:linear-gradient(#0000,#000 46%)}
+.hello h1{font-size:clamp(50px,15vw,104px)}.hello p{color:#cfc5b6}
+.hello .main{background:none;color:#e5bd80;border:1px solid #b98a4a}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage.flat{--s:min(124vw,calc((var(--H) - var(--ch) + 74px)*1.1));--mx:calc(100% - var(--s)*.34);--my:calc(var(--s)*.44)}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(52px,4.72vw,90px)}
+ #copy{background:none;padding:0!important}
+ :root [data-kind] #iArt>img:not(.logo){width:min(70vw,120svh);left:74%;top:50%}
+ .hello{padding-left:6vw}
+}

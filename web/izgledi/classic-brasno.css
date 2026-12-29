@@ -1,0 +1,46 @@
+/* Brašno: pizza padne na tamnu ploču, digne se oblak brašna i sve se kratko zatrese. */
+@import url(../fonts/anton.css);
+:root:root{--fd:"anton",Impact,sans-serif;--r1:4px;--r2:12px;--rc:4px;--bg:#121416;--ink:#f7f5f0;--soft:#aeb3b7;--card:#1f2326;--line:#f7f5f02b;--price:#ff9a80}
+:is(h1,h2,h3,#brand){text-transform:uppercase;letter-spacing:.004em;line-height:1.06}
+#brand{font-size:23px}
+:root #stage{color:#f7f5f0;background:#1c2023}
+.a1{inset:-10px;background:url(../img/t-brasno.webp) 50% 0/cover}
+.a1::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--ch,230px) + 60px);background:linear-gradient(#14171900,#141719e0 46%,#141719)}
+/* trag brašna ispod jela, za svako jelo drukčije okrenut */
+.a2{left:var(--mx);top:var(--my);width:calc(var(--s)*1.85);aspect-ratio:1;translate:-50% -50%;background:url(../img/o-oblak.webp) 0 0/100% 100%;opacity:.62;rotate:calc(var(--turn)*67deg)}
+/* udar: oblak se digne u .44 s, kad jelo dotakne ploču */
+.b1,.b2{left:var(--mx);top:var(--my);width:calc(var(--s)*1.9);aspect-ratio:1;translate:-50% -50%;background:url(../img/o-oblak.webp) 0 0/100% 100%;opacity:0}
+.mijena .b1{animation:oblak 1.25s .42s cubic-bezier(.1,.7,.3,1) backwards}
+.mijena .b2{animation:oblak2 1.7s .44s cubic-bezier(.1,.7,.3,1) backwards}
+@keyframes oblak{0%{scale:.55;opacity:0}10%{opacity:1}100%{scale:1.5;opacity:0}}
+@keyframes oblak2{0%{scale:.5;opacity:0;rotate:80deg}14%{opacity:.8}100%{scale:1.95;opacity:0;rotate:110deg}}
+.mijena #scene,.mijena #copy h2{animation:udar .34s .43s linear}
+@keyframes udar{15%{transform:translate(-4px,5px)}35%{transform:translate(4px,-3px)}55%{transform:translate(-3px,2px)}75%{transform:translate(2px,-1px)}}
+.board{display:none}
+.dish{filter:drop-shadow(0 9px 7px #000c)}
+.dish.zoom{transition:transform .5s}
+#floats{display:none}
+#copy h2{font-size:clamp(35px,10.800vw,72px)}
+#copy p{color:#e6e6e2}
+.main{font:400 21px/1.1 var(--fd);text-transform:uppercase;letter-spacing:.03em}
+#stage .round{border-color:#f7f5f0a6;background:#14171980}
+#cats button{font:400 19px/1.3 var(--fd);text-transform:uppercase;letter-spacing:.02em}
+#cats [aria-current=true]{background:#f7f5f0;color:#141719}
+#rows h3{font-size:38px}
+#intro{background:linear-gradient(#0000 50%,#141719 76%),url(../img/t-brasno.webp) 50% 0/auto 86svh #141719}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(150vw,88svh);aspect-ratio:1;translate:-50% -50%;background:url(../img/o-oblak.webp) 0 0/100% 100%;animation:oblak-uvod 1.6s .5s cubic-bezier(.1,.7,.3,1) both}
+@keyframes oblak-uvod{0%{scale:.3;opacity:0}14%{opacity:1}100%{scale:1;opacity:.6}}
+:root [data-kind] #iArt>:not(.logo){width:min(80vw,48svh);animation:padni .5s .1s cubic-bezier(.55,0,.85,.5) both,spin 110s linear 1s infinite}
+@keyframes padni{from{transform:translateY(-34%) scale(1.8) rotate(-20deg);opacity:0}}
+.hello{background:none;z-index:1}.hello h1{font-size:clamp(66px,20vw,150px)}.hello p{color:#e6e6e2}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:22px;--pod:16px;--puni:.92;--max:75vw}
+}
+@media(max-height:680px) and (max-width:899px){
+ :root [data-kind] #iArt>:not(.logo){top:32%;width:min(72vw,42svh)}.hello h1{font-size:clamp(52px,16vw,120px)}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(68px,6.25vw,119px)}
+ .a1::after{inset:0 auto 0 0;width:56%;height:auto;background:linear-gradient(90deg,#141719d9 50%,#14171900)}
+ #intro{background-size:auto,cover}
+}

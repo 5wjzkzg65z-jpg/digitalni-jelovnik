@@ -1,0 +1,40 @@
+/* Ulica: betonski zid pun boje, a jelo je naljepnica s bijelim rubom. */
+@import url(../fonts/rubik-wet-paint.css);
+:root{--fd:"rubik-wet-paint",Impact,sans-serif;--r1:8px;--r2:10px;--rc:8px;--bg:#141416;--ink:#f6f6f4;--soft:#b3b3b6;--card:#222226;--line:#ffffff33;--price:#ff8cc4;--zid:brightness(.5) contrast(1.25) saturate(1.5)}
+:root.day{--bg:#ececea;--ink:#17171a;--soft:#55555a;--card:#fff;--line:#17171a2e;--price:#b80f63;--zid:none}
+:is(h1,h2,h3,#brand){letter-spacing:.005em;line-height:1}
+#brand{font-size:25px}
+:root #stage{color:#fff;background:#b9b9b6}
+.a1{inset:-2px;background:url(../img/t-grafit.webp) 50% 0/auto calc(100% - var(--ch,230px) + 66px);filter:var(--zid)}
+.a1::after{content:"";position:absolute;inset:auto 0 0;height:var(--ch,230px);background:#17171a}
+/* sprej iza naljepnice prska u boji jela */
+.a2{left:var(--mx);top:var(--my);width:calc(var(--s)*1.7);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle closest-side,hsl(var(--h) 95% 56%/.92) 52%,hsl(var(--h) 95% 56%/.5) 66%,#0000 82%),radial-gradient(circle,hsl(var(--h) 95% 52%) 0 1.500px,#0000 2px) 0 0/15px 13px;-webkit-mask:radial-gradient(circle closest-side,#000 70%,#0000);mask:radial-gradient(circle closest-side,#000 70%,#0000)}
+.mijena .a2{animation:sprej .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes sprej{from{scale:.3;opacity:0}}
+/* kapi spreja */
+.a3{left:calc(50% - var(--s)*.34);top:calc(var(--my) + var(--s)*.36);width:calc(var(--s)*.68);height:calc(var(--s)*.4);background:linear-gradient(hsl(var(--h) 95% 56%) 0 0) 12% 0/7px 62% no-repeat,linear-gradient(hsl(var(--h) 95% 56%) 0 0) 41% 0/5px 88% no-repeat,linear-gradient(hsl(var(--h) 95% 56%) 0 0) 58% 0/8px 50% no-repeat,linear-gradient(hsl(var(--h) 95% 56%) 0 0) 86% 0/6px 74% no-repeat;transform-origin:50% 0}
+.mijena .a3{animation:cure 1.4s .2s cubic-bezier(.3,.1,.3,1) backwards}
+@keyframes cure{from{transform:scaleY(0)}}
+/* izderani donji rub plakata */
+.a4{left:0;right:0;bottom:0;height:calc(var(--ch,230px) + 16px);background:#17171a;clip-path:polygon(0 13px,6% 8px,11% 15px,19% 5px,27% 12px,34% 7px,42% 14px,49% 4px,58% 11px,66% 6px,73% 15px,81% 7px,88% 13px,94% 5px,100% 11px,100% 100%,0 100%)}
+.dish{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 9px 7px #0007)}
+.f{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 3px #0005)}
+.f>*,.turn{animation:none}.f:nth-child(n+5){display:none}
+#copy h2{font-size:clamp(28px,8.800vw,48px);color:#ffe600}
+#copy p{color:#ececea}
+#cats button{font-weight:700}
+#cats [aria-current=true]{background:var(--red);color:var(--on);rotate:-2deg}
+#rows h3{font-size:30px}
+#intro{background:linear-gradient(#0000 58%,#17171a 58.100%),url(../img/t-grafit.webp) 50% 0/auto 62% #17171a}
+:root [data-kind] #iArt>img:not(.logo){animation:zalijepi .6s .35s cubic-bezier(.2,.9,.3,1.25) both;rotate:-6deg;filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 16px 12px #0008)}
+@keyframes zalijepi{from{scale:1.9;opacity:0;rotate:22deg}}
+.hello{background:none}.hello h1{font-size:clamp(50px,15.500vw,110px);color:#ffe600}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:14px;--pod:24px;--puni:.88;--max:74vw}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(46px,4.17vw,79px)}
+ .a1{background-size:cover;background-position:100% 0}.a1::after{display:none}.a4{inset:0 auto 0 0;width:44%;height:auto;clip-path:polygon(0 0,97% 0,100% 9%,96% 18%,99% 31%,95% 42%,100% 55%,96% 67%,99% 78%,95% 90%,98% 100%,0 100%)}
+ .a3{left:calc(69% - var(--s)*.34)}#copy{left:4%;width:35%}
+ #intro{background-size:auto,cover}
+}

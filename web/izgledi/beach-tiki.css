@@ -1,0 +1,40 @@
+/* Tiki: bambus i dvije baklje, a naziv pića je urezan u drvenu ploču. */
+@import url(../fonts/barrio.css);
+:root:root{--fd:"barrio",Impact,sans-serif;--r1:12px;--r2:16px;--rc:12px;--bg:#140a05;--ink:#ffefd2;--soft:#c9ab84;--card:#26150b;--line:#ffefd22e;--price:#ffb45e}
+:is(h1,h2,h3,#brand){letter-spacing:.01em;line-height:1.02}
+#brand{font-size:25px}
+:root #stage{color:#ffefd2;background:#120803}
+/* slika je prerezana po bambusu, da obje baklje ostanu na zaslonu */
+.a1,.a2{top:0;width:50.500%;height:calc(100% - var(--ch,250px) + 40px);background:url(../img/t-tiki.webp) 0 0/auto 100%}
+.a1{left:0}.a2{right:0;background-position:100% 0}
+.a3,.a4{--v:calc(100% - var(--ch,250px) + 40px);top:calc(var(--v)*.45);width:190px;height:190px;margin:-95px;background:radial-gradient(circle closest-side,#ffd27a,#ff8f2ea6 22%,#ff6a1a40 52%,#0000);mix-blend-mode:screen;animation:baklja 1.7s ease-in-out infinite alternate}
+.a3{left:calc(var(--H)*.028)}.a4{right:calc(var(--H)*.028);animation-duration:2.1s;animation-delay:-.9s}
+@keyframes baklja{0%{opacity:.5;scale:.9}22%{opacity:.86}38%{opacity:.6;scale:1.06}63%{opacity:1}100%{opacity:.72;scale:1.12}}
+.a5{left:0;right:0;bottom:0;height:var(--ch,250px);background:linear-gradient(#120803cc,#120803 30%)}
+.dish{filter:drop-shadow(0 14px 9px #000c)}
+.dish:not([data-p="0"]){filter:drop-shadow(0 8px 6px #000c) brightness(.62)}
+.c-cocktail #floats,.c-cocktail .f>*{animation-duration:80s}
+#copy{padding:34px 26px 20px;margin:0 2px 2px;background:url(../img/o-ploca-drvo.webp) 0 0/100% 100%;filter:drop-shadow(0 -8px 12px #0009)}
+#copy h2{font-size:clamp(27px,8.500vw,46px);color:#ffdfa6;text-shadow:0 -1px 0 #0009,0 1px 0 #ffffff26,0 0 16px #0008}
+#copy p{color:#ffeed3;font-weight:500;margin:4px auto 9px;text-shadow:0 1px 3px #000}
+#stage .main{padding-inline:14px}
+#stage .round{border:2px solid #ffdfa6;background:#1f0d04a6;color:#ffdfa6}
+#stage .mini button{text-shadow:0 1px 3px #000}
+#cats button{font:400 20px/1.1 var(--fd)}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+#intro{background:linear-gradient(#0000 52%,#120803 76%),linear-gradient(90deg,#0000 50%,#0000 0),url(../img/t-tiki.webp) 0 0/auto 76%,#120803}
+#intro::before{content:"";position:absolute;right:0;top:0;width:50%;height:100%;background:linear-gradient(#0000 52%,#120803 76%),url(../img/t-tiki.webp) 100% 0/auto 76% #120803}
+#intro::after{content:"";position:absolute;left:0;right:0;top:0;height:76%;background:radial-gradient(circle at 5% 45%,#ff8f2e80,#0000 34%),radial-gradient(circle at 95% 45%,#ff8f2e80,#0000 34%);mix-blend-mode:screen;animation:odsjaj-uvod 1.8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes odsjaj-uvod{from{opacity:.5}to{opacity:1}}
+#iArt,.hello{z-index:1}#iArt{position:absolute;inset:0}
+.hello{margin:0 6px 12px;width:auto;padding:52px 26px 46px;background:url(../img/o-ploca-drvo.webp) 0 0/100% 100%}
+.hello h1{font-size:clamp(44px,13vw,92px);color:#ffdfa6}.hello p{color:#ffeed3}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--C:calc(var(--ch) - 12px);--s:min(76vw,calc((var(--H) - var(--C) - 22px)*.93))}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(41px,3.75vw,71px)}
+ .a1{width:100%;height:100%;background-position:50% 0;background-size:cover}.a2{display:none}.a3,.a4{top:58cqw;translate:0 -14cqw;width:340px;height:340px;margin:-170px}.a3{left:4.500%}.a4{right:4.500%}.a5{display:none}
+ #copy{padding:54px 48px 38px;margin:0}
+ #intro{background:linear-gradient(#0000 56%,#120803 88%),url(../img/t-tiki.webp) 50% 0/cover}#intro::before{display:none}#intro::after{height:100%;background:radial-gradient(circle at 4.500% 46%,#ff8f2e80,#0000 30%),radial-gradient(circle at 95.500% 46%,#ff8f2e80,#0000 30%)}
+}

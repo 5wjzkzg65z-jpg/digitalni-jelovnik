@@ -1,0 +1,51 @@
+/* Kutija: poklopac s pečatom otvori se za svaku pizzu, a piće i deserti stoje na složenim kutijama. */
+@import url(../fonts/saira-stencil-one.css);
+:root:root{--fd:"saira-stencil-one",Impact,sans-serif;--r1:5px;--r2:8px;--rc:5px;--bg:#e2bd85;--ink:#23150b;--soft:#5e4125;--card:#fff6e6;--line:#23150b33;--price:#96190f;
+ --pecat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200' fill='none' stroke='%23b5281e'%3E%3Ccircle r='92' stroke-width='7'/%3E%3Ccircle r='80' stroke-width='2.500'/%3E%3Cpath d='M-46-38C-16-54 16-54 46-38L0 62z' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M-38-22c24-12 52-12 76 0' stroke-width='6'/%3E%3Cg fill='%23b5281e' stroke='none'%3E%3Ccircle cx='-13' cy='-4' r='8'/%3E%3Ccircle cx='14' cy='2' r='8'/%3E%3Ccircle cx='0' cy='28' r='7'/%3E%3C/g%3E%3C/svg%3E")}
+:is(h1,h2,h3,#brand){text-transform:uppercase;letter-spacing:0;line-height:1.02}
+#brand{font-size:21px}
+:root #stage{color:#23150b;background:radial-gradient(ellipse at 50% 28%,#d0402f,#a8231a 60%,#8b1912)}
+/* dno kutije */
+.a1{left:var(--mx);top:var(--my);width:calc(var(--s)*1.14);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle,#0000 40%,#5e341059 78%),url(../img/t-karton.webp) 50% 50%/420px;border:9px solid;border-color:#c1935a #b3844b #d4a769 #b3844b;border-radius:4px;box-shadow:inset 0 0 14px #4a2708a6,0 22px 26px -4px #3a0703b3}
+/* poklopac: a2 je unutarnja strana koja ostane otvorena, b1 vanjska s pečatom */
+.a2,.b1{left:var(--mx);top:calc(var(--my) - var(--s)*.57);width:calc(var(--s)*1.14);aspect-ratio:1;translate:-50% 0;transform-origin:50% 0;transform:perspective(1000px) rotateX(101deg);border-radius:4px}
+.a2{background:linear-gradient(#5e341080,#0000 60%),url(../img/t-karton.webp) 50% 50%/420px;box-shadow:inset 0 0 0 7px #b3844b}
+#front{z-index:3}
+.b1{backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--pecat) 50% 50%/64% no-repeat,url(../img/t-karton.webp) 50% 50%/420px;box-shadow:inset 0 0 0 2px #a87a43,inset 0 0 40px #7a4a1a59}
+.mijena :is(.a2,.b1){animation:otvori 1.25s cubic-bezier(.5,0,.2,1)}
+@keyframes otvori{0%,24%{transform:perspective(1000px) rotateX(0)}100%{transform:perspective(1000px) rotateX(101deg)}}
+/* natpisi s transporta: ova strana gore */
+.b2{left:14px;top:13px;width:38px;height:42px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 42' fill='%23ffe9c4'%3E%3Cpath d='M10 1l9 12h-5v18H6V13H1zM28 1l9 12h-5v18h-8V13h-5zM1 36h36v5H1z'/%3E%3C/svg%3E") 0 0/100% 100%;opacity:.85}
+/* prednja strana kutije s opisom */
+.a4{left:0;right:0;bottom:0;height:calc(var(--ch,230px) + 2px);background:linear-gradient(#fff3 0 2px,#0000 3px),url(../img/t-karton.webp) 50% 50%/460px;border-top:7px solid;border-image:repeating-linear-gradient(90deg,#8a5a2a 0 5px,#dcb27a 5px 10px) 7;box-shadow:0 -10px 20px #3a070380}
+/* složene kutije ispod čaše ili deserta */
+#stage:not(.flat) :is(.a1,.a2,.b1){display:none}
+#stage:not(.flat) .a3{left:var(--mx);bottom:calc(var(--ch,230px) + 4px);width:calc(var(--s)*1.24);height:84px;translate:-50% 0;border-radius:3px;background:linear-gradient(90deg,#0000 74%,#b5281e 74.500% 79%,#0000 79.500%),repeating-linear-gradient(#e8c591 0 2px,#d3a567 3px 20px,#a87a43 26px,#4a2708 27px 28px);box-shadow:0 12px 18px #3a0703a6}
+.mijena .a3{animation:slegni .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes slegni{30%{transform:scale(1.03,.92)}}
+.board{display:none}
+.dish{filter:drop-shadow(0 8px 6px #3a0703a6)}
+#floats{display:none}
+#copy{padding-top:20px}
+#copy h2{font-size:clamp(26px,8.200vw,52px)}
+#copy p{color:#3a2413;font-weight:500}
+#stage .round{border:2px solid #23150b;background:none}
+#cats button{font:400 18px/1.25 var(--fd);text-transform:uppercase}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+#rows h3{font-size:31px}
+#intro{background:radial-gradient(ellipse at 50% 30%,#d0402f,#a8231a 60%,#8b1912)}
+#iArt::before{content:"";position:absolute;left:50%;top:35%;width:min(86vw,51svh);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle,#0000 40%,#5e341059 78%),url(../img/t-karton.webp) 50% 50%/460px;border:12px solid;border-color:#c1935a #b3844b #d4a769 #b3844b;border-radius:5px;box-shadow:inset 0 0 18px #4a2708a6,0 28px 34px -4px #3a0703b3}
+#iArt::after{content:"";position:absolute;left:50%;top:calc(35% - min(43vw,25.500svh));width:min(86vw,51svh);aspect-ratio:1;translate:-50% 0;transform-origin:50% 0;transform:perspective(1100px) rotateX(101deg);opacity:0;background:var(--pecat) 50% 50%/64% no-repeat,url(../img/t-karton.webp) 50% 50%/460px;border-radius:5px;box-shadow:inset 0 0 0 2px #a87a43;animation:otvori-uvod 2s .1s cubic-bezier(.5,0,.2,1) backwards;z-index:1}
+@keyframes otvori-uvod{0%,38%{transform:perspective(1100px) rotateX(0);opacity:1}92%{opacity:1}100%{transform:perspective(1100px) rotateX(101deg);opacity:0}}
+:root [data-kind] #iArt>:not(.logo){top:35%;width:min(74vw,44svh);animation:none}
+.hello{z-index:2;color:#23150b;background:linear-gradient(#fff3 0 2px,#0000 3px),url(../img/t-karton.webp) 50% 50%/460px;border-top:9px solid;border-image:repeating-linear-gradient(90deg,#8a5a2a 0 6px,#dcb27a 6px 12px) 9;padding-top:30px;box-shadow:0 -14px 26px #3a070380}.hello h1{font-size:clamp(46px,13.500vw,100px)}.hello p{color:#3a2413}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:clamp(38px,calc((var(--H) - var(--ch))*.17),64px);--pod:20px;--puni:.84;--max:73vw}
+ :root #stage:not(.flat){--lift:12px;--pod:78px;--puni:1}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(47px,4.31vw,82px)}
+ .a4{inset:0 auto 0 0;width:46%;height:auto;border-top:0;border-right:9px solid;border-image:repeating-linear-gradient(#8a5a2a 0 6px,#dcb27a 6px 12px) 9}
+ .b2{left:auto;right:22px;top:20px;width:60px;height:66px}#stage:not(.flat) .a3{bottom:auto;top:calc(var(--my) + var(--s)*.47)}
+ :root #stage{--mx:73%;--my:54%;--s:min(33vw,54svh)}#copy{left:4%;width:38%;padding:0}
+}

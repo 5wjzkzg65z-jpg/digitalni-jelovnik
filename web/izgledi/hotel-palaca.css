@@ -1,0 +1,41 @@
+/* Palača: svako jelo je slika na zidu od damasta, a naziv stoji na mjedenoj pločici ispod okvira. */
+@import url(../fonts/cinzel-decorative-700.css);
+:root:root{--fd:"cinzel-decorative-700",Georgia,serif;--r1:3px;--r2:4px;--rc:3px;--bg:#17060a;--ink:#f9ead0;--soft:#c8a79a;--card:#2a0e14;--line:#f9ead02b;--price:#eccb85}
+:is(h1,h2,h3,#brand){letter-spacing:-.012em;line-height:1.1}
+#brand{font-size:21px;color:#eccb85}
+:root #stage{color:#f9ead0;background:#5a0a16 url(../img/t-damast.webp) 50% 0/210px}
+/* svjetlo slikarske lampe i zatamnjeni rubovi */
+.a1{inset:0;background:radial-gradient(ellipse calc(var(--s)*1.05) calc(var(--s)*1.15) at var(--mx) calc(var(--my) - var(--s)*.12),#ffd98a40,#0000 60%,#17060acc 100%),linear-gradient(#0000 40%,#17060ab8)}
+.mijena .a1{animation:lampa 1.3s ease-out}
+@keyframes lampa{0%{opacity:.35}40%{opacity:.5}100%{opacity:1}}
+/* letva od koje zid postaje drvena obloga */
+.a2{left:0;right:0;bottom:0;height:calc(var(--ch,230px) - 28px);background:linear-gradient(#eccb85 0 2px,#5b3a16 2px 5px,#2b0d12 5px 9px,#1d090d 9px)}
+/* slika: platno i pozlaćen okvir; jelo malo prelazi preko okvira */
+.dish::before,.dish::after{content:"";position:absolute;inset:-17.500%;z-index:-1}
+.dish::before{inset:-3%;background:radial-gradient(circle at 46% 34%,#8a6a4a,#4a3222 46%,#1d120c);box-shadow:inset 0 0 26px #000c}
+.dish::after{background:url(../img/o-okvir.webp) 0 0/100% 100%;filter:drop-shadow(0 16px 13px #0009)}
+.dish{border-radius:0;filter:none;transform-origin:50% 50%}
+.dish>*{filter:drop-shadow(0 13px 10px #000a)}
+.mijena .dish[data-p="0"]{animation:zanjihaj 1.5s .4s cubic-bezier(.3,.5,.4,1)}
+@keyframes zanjihaj{14%{rotate:2.200deg}36%{rotate:-1.600deg}60%{rotate:.9deg}82%{rotate:-.4deg}}
+#floats,#lid,[data-a=lid]{display:none}
+/* mjedena pločica */
+#copy h2{font-size:clamp(19px,5.900vw,36px);width:fit-content;max-width:100%;margin:0 auto;padding:10px 27px 9px;color:#2a1804;text-shadow:0 1px 0 #ffeebb99;border-radius:3px;background:radial-gradient(circle at 12px 50%,#5b3a0c 0 2.500px,#fbe7ad 3px 4px,#0000 4.500px),radial-gradient(circle at calc(100% - 12px) 50%,#5b3a0c 0 2.500px,#fbe7ad 3px 4px,#0000 4.500px),linear-gradient(100deg,#d2a448,#f5dc99 28%,#c7973c 54%,#efd189 78%,#b98a32);box-shadow:0 0 0 1px #7a5215,0 6px 10px #0009,inset 0 1px 0 #fff3c9}
+#copy p{color:#f6e5cd;margin-top:11px}
+#stage .round{border-color:#d2a448;background:#17060a99}
+#cats button{font:400 15px/1.4 var(--fd)}
+#cats [aria-current=true]{background:none;color:#eccb85;border:1.500px solid #d2a448}
+#rows h3{color:#eccb85;font-size:25px}
+.top h2{font-size:22px}
+#intro{background:radial-gradient(ellipse 90vw 52svh at 50% 34%,#ffd98a38,#0000 62%,#17060ad9 100%),linear-gradient(#0000 54%,#17060a 78%),url(../img/t-damast.webp) 50% 0/260px #5a0a16}
+#iArt::before{content:"";position:absolute;left:50%;top:35%;width:min(70vw,41svh);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle at 46% 34%,#8a6a4a,#4a3222 46%,#1d120c)}
+#iArt::after{content:"";position:absolute;left:50%;top:35%;width:min(92vw,54svh);aspect-ratio:1;translate:-50% -50%;background:url(../img/o-okvir.webp) 0 0/100% 100%;filter:drop-shadow(0 20px 18px #000a)}
+:root [data-kind] #iArt>:not(.logo){top:35%;width:min(70vw,41svh);z-index:1}
+.hello{background:none}.hello h1{font-size:clamp(38px,11.500vw,88px);color:#eccb85}.hello p{color:#f6e5cd}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:8px;--pod:14px;--puni:.72;--max:62vw}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ .a2{height:20%}:root #stage{--s:min(31vw,50svh);--my:44%}
+ #copy{background:#17060aee;padding:30px 32px 16px;border:1px solid #d2a44880}#copy h2{margin:0;font-size:clamp(24px,2.700vw,42px)}
+}

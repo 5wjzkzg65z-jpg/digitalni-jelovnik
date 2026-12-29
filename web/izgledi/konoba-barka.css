@@ -1,0 +1,34 @@
+/* Barka: tirkizne daske, bijela vodna linija i crveno dno s nazivom jela. */
+@import url(../fonts/big-shoulders-stencil-800.css);
+:root:root{--fd:"big-shoulders-stencil-800",Impact,sans-serif;--r1:4px;--r2:5px;--rc:4px;--bg:#eaf5f5;--ink:#0d3038;--soft:#48666c;--card:#fff;--line:#0d30382b;--price:#a3260f;--dno:#9c2c1c}
+:is(h1,h2,h3,#brand){text-transform:uppercase;letter-spacing:.005em;line-height:.96}
+#brand{font-size:27px}
+:root #stage{color:#fff;background:#49a9b4 url(../img/t-barka.webp) 0 0/auto 78%}
+/* redni broj na pramcu */
+.rbr{display:block;position:absolute;left:13px;bottom:calc(var(--ch,226px) + 22px);font:400 60px/.8 var(--fd);color:#fff;text-shadow:0 1px 3px #06282f66}.rbr i{font-style:normal;font-size:.5em}
+#note{z-index:1}
+.a1{left:0;right:0;bottom:0;height:var(--ch,226px);background:linear-gradient(#0003,#0000 30px),repeating-linear-gradient(#0000 0 70px,#5c140a73 70px 73px),linear-gradient(#a93423,#852214)}
+.a2{left:0;right:0;bottom:var(--ch,226px);height:13px;background:#fbf7ec;box-shadow:0 2px 0 #0003,0 -2px 4px #0003}
+/* odsjaj mora na boku */
+.b1{inset:0 0 var(--ch,226px);background:repeating-radial-gradient(ellipse 90px 13px at 30% 100%,#0000 0 62%,#ffffff54 70% 78%,#0000 88%) 0 100%/170px 34px;-webkit-mask:linear-gradient(#0000 45%,#000);mask:linear-gradient(#0000 45%,#000);animation:odsjaj 5s ease-in-out infinite alternate}
+@keyframes odsjaj{from{background-position:0 100%;opacity:.55}to{background-position:85px 96%;opacity:1}}
+.dish{filter:drop-shadow(-8px 18px 13px #06282f8c)}
+#copy h2{font-size:clamp(33px,10.800vw,58px)}
+#copy p{color:#ffe6df}
+#stage .main{background:#fbf7ec;color:#8a2415;font:400 21px/1.1 var(--fd);letter-spacing:.02em}
+#stage .round{border:2px solid #fff;background:#0002}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+#cats button{font:400 20px/1.1 var(--fd);text-transform:uppercase;letter-spacing:.015em}
+#rows h3{font-size:34px}
+#intro{background:url(../img/t-barka.webp) 50% 0/auto 74%}
+.hello{background:linear-gradient(#fbf7ec 14px,#0003 0,#0000 40px),linear-gradient(#a93423,#852214);padding-top:36px}.hello h1{font-size:clamp(54px,16.500vw,130px)}.hello p{color:#ffe6df;margin:5px 0}
+.hello .main{background:#fbf7ec;color:#8a2415}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--max:98vw;--mx:calc(100% - var(--s)*.38)}#copy{padding-top:12px!important}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--crta:calc(var(--ch,240px) + 56px)}
+ .a1{height:var(--crta)}.a2,.b1{bottom:var(--crta)}.rbr{left:5%;bottom:calc(var(--crta) + 36px);font-size:min(150px,19svh)}
+ #copy{top:auto;bottom:26px;translate:none}#copy h2{font-size:clamp(56px,6.200vw,92px)}
+ :root #stage{background-size:cover}#intro{background-size:cover}
+}

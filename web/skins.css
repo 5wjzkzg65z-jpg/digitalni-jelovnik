@@ -1,0 +1,167 @@
+/* Pet izgleda jelovnika (CONTRACT.md, točka 9). Izgled bira atribut data-style na <html>; 'classic' je u guest.css.
+   Slova su besplatna (SIL Open Font License), popis i licenca: fonts/LICENCA.txt */
+@font-face{font-family:"konoba";src:url(fonts/konoba-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"konoba";src:url(fonts/konoba-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"beach";src:url(fonts/beach-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"beach";src:url(fonts/beach-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"grill";src:url(fonts/grill-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"grill";src:url(fonts/grill-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"cafe";src:url(fonts/cafe-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"cafe";src:url(fonts/cafe-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"hotel";src:url(fonts/hotel-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"hotel";src:url(fonts/hotel-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Zajedničko: valovi za konobu i beach bar. Jedan val je 200 od 1200 jedinica crteža. */
+.sea{position:absolute;left:0;right:0;top:var(--sea);bottom:0;background:linear-gradient(var(--w3),var(--w4) 70%) 0 60px/100% calc(100% - 60px) no-repeat}
+.swell{position:absolute;left:0;width:200%;height:48px;animation:swell 9s linear infinite}
+.s1{top:0;fill:var(--w1)}.s2{top:12px;fill:var(--w2);animation-duration:7s;animation-direction:reverse}.s3{top:24px;fill:var(--w3);animation-duration:5.500s}
+@keyframes swell{to{transform:translateX(-16.6667%)}}
+.board{transition:rotate .9s cubic-bezier(.2,.75,.2,1),opacity .4s,scale .5s}
+
+/* ========== konoba: tanjur na moru ========== */
+[data-style=konoba]{--fd:"konoba",Georgia,serif;--r1:16px;--bg:#061a24;--ink:#f3f7f6;--soft:#b5cbd2;--card:#0d2a37;--line:#ffffff26;--price:#ffb489;--w1:#1a6480;--w2:#104b63;--w3:#0a3548;--w4:#062533}
+[data-style=konoba].day{--bg:#f4f1ea;--ink:#0c2a36;--soft:#48626c;--card:#fffdf8;--line:#0c2a3626;--price:#a8421c;--w1:#7dbccb;--w2:#2f89a3;--w3:#0c5f7d;--w4:#084860}
+[data-style=konoba] #stage{--sea:min(calc(var(--my) + var(--s)*.47),calc(100% - 282px));color:#fff;background:radial-gradient(circle at 80% 9%,#fff1c8 0 13px,#fff1c826 14px,#0000 90px),linear-gradient(#123f55,#0a2a3a 60%)}
+[data-style=konoba].day #stage{background:radial-gradient(circle at 50% 18%,#fff,#fff0 60%),linear-gradient(#cfe5e8,#f3ead9 58%)}
+[data-style=konoba] :is(h1,h2){letter-spacing:-.015em}
+[data-style=konoba] #copy h2{text-shadow:0 1px 14px #062f42b0}
+.isles{position:absolute;left:0;width:100%;height:120px;top:calc(var(--sea) - 92px);fill:#0d3547;box-shadow:0 24px 0 #0a2d3e}.isles path:last-child{fill:#0a2d3e}.day .isles{fill:#a9cdd4;box-shadow:0 24px 0 #8bbac4}.day .isles path:last-child{fill:#8bbac4}
+[data-style=konoba] .flat .board{opacity:1;scale:1.3}
+[data-style=konoba] .dish.flat[data-p="0"]{animation:float 6s ease-in-out infinite alternate}
+[data-style=konoba] .flat .board{animation:float 6s .3s ease-in-out infinite alternate}
+@keyframes float{from{translate:0 -5px}to{translate:0 7px}}
+[data-style=konoba] .f>*{animation:drink calc(var(--t)*1.8) ease-in-out infinite alternate}
+@keyframes drink{from{transform:translate(-9%,-10%) rotate(-14deg)}to{transform:translate(10%,12%) rotate(16deg)}}
+[data-style=konoba] #cats [aria-current=true]{background:none;color:var(--ink);text-decoration:underline wavy 2px var(--red);text-underline-offset:9px}
+[data-style=konoba] .covered #lid{animation:ember 1.1s ease-in-out infinite alternate}
+@keyframes ember{from{filter:drop-shadow(0 0 10px #ff7a2a66)}to{filter:drop-shadow(0 0 26px #ff7a2ab8)}}
+[data-style=konoba] #intro{background:radial-gradient(circle at 50% 34%,#2b7f9b,#0b3d53 52%,#051c28)}
+[data-style=konoba] .embers{background:radial-gradient(circle,#ffffff80 0 1.500px,#0000 3px) 0 0/110px 150px,radial-gradient(circle,#bfe8f266 0 2.500px,#0000 4px) 50px 70px/170px 210px}
+[data-style=konoba] .hello{background:linear-gradient(#0000,#051c28e0 42%)}
+[data-style=konoba] .hello p{color:#d5e8ec}
+
+/* ========== beach bar: zalazak sunca ========== */
+[data-style=beach]{--fd:"beach",Georgia,serif;--r1:26px;--r2:30px;--bg:#170b2b;--ink:#fff4ea;--soft:#d6c4dc;--card:#261541;--line:#ffffff26;--price:#ffb765;--w1:#d9557a;--w2:#8a3277;--w3:#4e2368;--w4:#3b1a55}
+[data-style=beach].day{--bg:#fff3df;--ink:#2a1636;--soft:#66516d;--card:#fffaf1;--line:#2a163624;--price:#b5264f;--w1:#8fded3;--w2:#3dbcbd;--w3:#1798a4;--w4:#1798a4}
+[data-style=beach] #brand{font-size:19px}
+[data-style=beach] :is(h1,h2,h3,#brand){font-weight:400;letter-spacing:0;line-height:1.12}
+[data-style=beach] #stage{--sea:calc(var(--my) + var(--s)*.2);--sand:calc(var(--my) + var(--s)*.44);background:linear-gradient(#34145c 0,#8b2f7a calc(var(--sea)*.5),#ee6066 calc(var(--sea)*.86),#ffa45f var(--sea))}
+[data-style=beach].day #stage{background:linear-gradient(#7fd3dd 0,#d3f0e2 calc(var(--sea)*.55),#ffe9bd var(--sea))}
+.sun{position:absolute;left:var(--mx);top:calc(var(--my) - var(--s)*.1 + var(--at,0)*var(--s)*.2);width:calc(var(--s)*1.16);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:linear-gradient(#ffe88a,#ffb24f 48%,#ff5c72);transition:top 1.1s cubic-bezier(.3,.7,.2,1);
+ -webkit-mask:linear-gradient(#000 50%,#0000 0 52%,#000 0 61%,#0000 0 64%,#000 0 72%,#0000 0 76%,#000 0);mask:linear-gradient(#000 50%,#0000 0 52%,#000 0 61%,#0000 0 64%,#000 0 72%,#0000 0 76%,#000 0)}
+.day .sun{background:radial-gradient(circle,#fffbe0,#ffe27d 58%,#ffcf5c);-webkit-mask:none;mask:none;box-shadow:0 0 90px 30px #fff2b0}
+.sand{position:absolute;left:-12%;right:-12%;top:var(--sand);bottom:-30px;border-radius:50% 50% 0 0/46px 46px 0 0;background:linear-gradient(#3a1a50,#210e38 60%);box-shadow:0 -5px 0 #ffd9c833}
+.day .sand{background:linear-gradient(#ffe6bd,#f8cf93);box-shadow:0 -6px 0 #ffffffd0}
+.palm{position:absolute;width:min(58%,330px);aspect-ratio:1;object-fit:contain;transform-origin:20% 20%;animation:palm 7s ease-in-out infinite alternate;filter:brightness(.16) saturate(.5) contrast(1.2)}
+.day .palm{filter:none}
+.palm.a{left:-17%;top:-9%;rotate:24deg}.palm.b{right:-17%;top:-11%;scale:-1 1;rotate:-18deg;animation-delay:-3s}
+@keyframes palm{from{transform:rotate(-3deg)}to{transform:rotate(5deg)}}
+[data-style=beach] .dish.tall[data-p="-1"]{transform:translate(-80%,26%) scale(.46)}
+[data-style=beach] .dish.tall[data-p="1"]{transform:translate(80%,26%) scale(.46)}
+[data-style=beach] .c-cocktail #floats,[data-style=beach] .c-cocktail .f>*{animation:none}
+[data-style=beach] .f>*{animation:sway calc(var(--t)*1.5) ease-in-out infinite alternate}
+[data-style=beach] .badge{font-weight:600}
+[data-style=beach] #cats [aria-current=true]{background:linear-gradient(90deg,#ff8a4c,#ef4f78);color:#2a0b1c}
+[data-style=beach] #intro{background:linear-gradient(#2b0f50,#8e2f79 34%,#ff7a62 57%,#ffb266 62%,#7b2c70 62.200%,#2d1149)}
+[data-style=beach] #iArt::before{content:"";position:absolute;left:50%;top:40%;width:min(94vw,56svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:linear-gradient(#ffe88a,#ffb24f 48%,#ff5c72);-webkit-mask:linear-gradient(#000 50%,#0000 0 52%,#000 0 61%,#0000 0 64%,#000 0 72%,#0000 0 76%,#000 0);mask:linear-gradient(#000 50%,#0000 0 52%,#000 0 61%,#0000 0 64%,#000 0 72%,#0000 0 76%,#000 0);animation:rise 1.6s cubic-bezier(.2,.8,.2,1) both}
+[data-style=beach] .embers{display:none}
+[data-style=beach] .hello{background:linear-gradient(#0000,#2d1149e6 40%)}
+[data-style=beach] .hello h1{font-size:clamp(40px,11.500vw,80px)}[data-style=beach] .hello p{color:#ffe0cf}
+
+/* ========== grill: žar po noći, smeđi papir po danu ========== */
+[data-style=grill]{--lift:44px;--fd:"grill",Georgia,serif;--r1:4px;--r2:6px;--rc:3px;--bg:#0f0d0c;--ink:#f6efe6;--soft:#c4b8aa;--card:#1c1816;--line:#ffffff2b;--price:#ff9a4d}
+[data-style=grill].day{--bg:#ead7b7;--ink:#1c130c;--soft:#57442d;--card:#f7ead2;--line:#1c130c33;--price:#9c2a06}
+[data-style=grill] :is(h1,h2,h3,#brand){font-weight:400;letter-spacing:0;line-height:1.1}
+[data-style=grill] #stage{--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .35' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .1 0 0 0 0 0 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");background:var(--paper),radial-gradient(ellipse at 50% 34%,#3a2a20,#1a1512 60%,#120e0c)}
+[data-style=grill].day #stage{background:var(--paper),radial-gradient(ellipse at 50% 30%,#e6c693,#d2a96f)}
+.huge{position:absolute;left:50%;top:8px;translate:-50% 0;font:400 calc(126cqw/var(--len))/1 var(--fd);text-transform:uppercase;white-space:nowrap;color:#ffffff12}
+.day .huge{color:#7a2a0a29}
+.glow{position:absolute;inset:auto -20% -30%;height:70%;background:radial-gradient(ellipse at 50% 100%,#ff5a1a80,#ff5a1a1f 45%,#0000 68%);animation:breathe 3.6s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.55}to{opacity:1}}
+.sparks{position:absolute;inset:0;background:radial-gradient(circle,#ffb15c 0 1.500px,#0000 3px) 0 0/90px 130px,radial-gradient(circle,#ff6a2c 0 1px,#0000 2.500px) 40px 60px/130px 170px;animation:embers 8s linear infinite;-webkit-mask:linear-gradient(#0000 25%,#000);mask:linear-gradient(#0000 25%,#000)}
+.day :is(.glow,.sparks){display:none}
+[data-style=grill] .flat .board{opacity:1;scale:1.36}
+[data-style=grill] .board{filter:drop-shadow(0 16px 22px #000a) drop-shadow(0 0 30px #ff5a1a55)}
+[data-style=grill].day .board{filter:drop-shadow(0 16px 18px #3a1c0880)}
+[data-style=grill].day #copy h2{text-shadow:0 0 3px #dcb883,0 0 8px #dcb883,0 0 14px #dcb883}
+[data-style=grill] #cats button{text-transform:uppercase;font-size:15px}
+[data-style=grill] #cats [aria-current=true]{background:var(--red);color:var(--on)}
+[data-style=grill] #intro{background:radial-gradient(circle at 50% 36%,#8a2c08,#2a0f05 50%,#0b0706)}
+[data-style=grill] .hello{background:linear-gradient(#0000,#0b0706e6 42%)}
+
+/* ========== slastičarnica: tenda, čipka i šećer u prahu ========== */
+[data-style=cafe]{--lift:42px;--fd:"cafe",Georgia,serif;--r1:24px;--r2:30px;--rc:24px;--bg:#220c17;--ink:#ffeef0;--soft:#dfbec7;--card:#341524;--line:#ffffff26;--price:#ffb3c1;--a1:#8d1c43;--a2:#f3dcd9}
+[data-style=cafe].day{--bg:#fff6f2;--ink:#3a1622;--soft:#77505d;--card:#fff;--line:#3a162224;--price:#a92350;--a1:#c93a66;--a2:#fff}
+[data-style=cafe] :is(h1,h2,h3,#brand){font-weight:400;letter-spacing:-.01em}
+[data-style=cafe] #stage{background:radial-gradient(ellipse at 50% 32%,hsl(var(--h) 34% 36%),#42162b 58%,#2b0d1c)}
+[data-style=cafe].day #stage{color:var(--ink);background:radial-gradient(ellipse at 50% 34%,#fffaf6,hsl(var(--h) 72% 92%) 46%,hsl(var(--h) 62% 84%))}
+.awning{position:absolute;inset:0 0 auto;height:60px;background:linear-gradient(#0002,#0000 40%),repeating-linear-gradient(90deg,var(--a1) 0 34px,var(--a2) 34px 68px);filter:drop-shadow(0 5px 5px #0003);
+ -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 16px) no-repeat,radial-gradient(circle at 50% 0,#000 16.500px,#0000 17px) 0 100%/34px 17px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 16px) no-repeat,radial-gradient(circle at 50% 0,#000 16.500px,#0000 17px) 0 100%/34px 17px repeat-x}
+.sugar{position:absolute;inset:0;background:radial-gradient(circle,#fff 0 1.500px,#fff0 2.500px) 0 0/70px 90px,radial-gradient(circle,#ffffffb0 0 1px,#fff0 2px) 30px 40px/50px 70px;animation:sugar 7s linear infinite;opacity:.75;-webkit-mask:linear-gradient(#0000,#000 20%,#0000 78%);mask:linear-gradient(#0000,#000 20%,#0000 78%)}
+@keyframes sugar{to{background-position:20px 270px,20px 250px}}
+[data-style=cafe] .board{opacity:1;scale:1.2;color:#f9e4e4;filter:drop-shadow(0 8px 10px #0004)}
+[data-style=cafe].day .board{color:#fff;filter:drop-shadow(0 6px 10px #7a1f4033)}
+[data-style=cafe] .f>*{animation:hop calc(var(--t)*.9) cubic-bezier(.5,0,.5,1) infinite alternate}
+@keyframes hop{from{transform:translateY(6%) rotate(-7deg) scale(.97)}to{transform:translateY(-14%) rotate(8deg) scale(1.03)}}
+[data-style=cafe] #cats [aria-current=true]{background:var(--red);color:var(--on)}
+[data-style=cafe] #intro{background:radial-gradient(circle at 50% 36%,#ffe3e6,#f0a9b9 48%,#8d1c43)}
+[data-style=cafe] #intro::before{content:"";position:absolute;inset:0 0 auto;height:86px;background:repeating-linear-gradient(90deg,#a92350 0 44px,#fff 44px 88px);-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 21px) no-repeat,radial-gradient(circle at 50% 0,#000 21.500px,#0000 22px) 0 100%/44px 22px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 21px) no-repeat,radial-gradient(circle at 50% 0,#000 21.500px,#0000 22px) 0 100%/44px 22px repeat-x;animation:awn .9s cubic-bezier(.3,1.2,.4,1) both}
+@keyframes awn{from{translate:0 -100%}}
+[data-style=cafe] .embers{background:radial-gradient(circle,#fff 0 1.500px,#fff0 3px) 0 0/70px 90px,radial-gradient(circle,#fffc 0 1px,#fff0 2.500px) 30px 40px/50px 70px;animation:sugar 7s linear infinite;opacity:.9}
+[data-style=cafe] .hello{background:linear-gradient(#0000,#7c1739e0 26%)}[data-style=cafe] .hello p{color:#fff0f3}
+
+/* ========== hotel: srebro, mjed i čempresi ========== */
+[data-style=hotel]{--fd:"hotel",Georgia,serif;--r1:2px;--r2:0px;--rc:0px;--bg:#0a1d17;--ink:#f2f3ea;--soft:#bccac1;--card:#122b22;--line:#ffffff29;--price:#e6c886;--metal:#d5dedacc}
+[data-style=hotel].day{--bg:#f3f2ea;--ink:#11271f;--soft:#4c6157;--card:#fffefa;--line:#11271f29;--price:#76581f;--metal:#8a6a2fb0}
+[data-style=hotel] :is(h1,h2,h3,#brand){font-weight:400;letter-spacing:.01em}
+[data-style=hotel] #brand{font-size:clamp(19px,5.500vw,24px)}
+[data-style=hotel] #stage{background:radial-gradient(ellipse at 50% 28%,#2c6f59,#123a2d 58%,#0a231b)}
+[data-style=hotel].day #stage{color:var(--ink);background:radial-gradient(ellipse at 50% 30%,#fdfcf7,#e2e8dd 58%,#c9d6c9)}
+.frame{position:absolute;inset:9px;border:1px solid var(--metal)}
+.frame::before{content:"";position:absolute;inset:5px;border:1px solid var(--metal);opacity:.55}
+.corner{position:absolute;width:32px;height:32px;fill:none;stroke:var(--metal);stroke-width:1.600;top:0;left:0}
+.corner:nth-child(2){left:auto;right:0;rotate:90deg}.corner:nth-child(3){top:auto;left:auto;right:0;bottom:0;rotate:180deg}.corner:nth-child(4){top:auto;bottom:0;rotate:270deg}
+.grove{position:absolute;left:-2%;right:-2%;top:9%;height:calc(var(--my) + var(--s)*.34);display:flex;justify-content:space-between;align-items:end;-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}
+.cypress{width:17%;height:86%;fill:#ffffff0f;stroke:#dfe8e459;stroke-width:1}.cypress .vein{fill:none;opacity:.6}
+.day .cypress{fill:#1c5a4714;stroke:#1c5a4752}
+.cypress:nth-child(2),.cypress:nth-child(4){height:66%}.cypress:nth-child(3){opacity:0}
+[data-style=hotel] .flat .board{opacity:1;scale:1.22}
+[data-style=hotel] .f>*{animation-duration:calc(var(--t)*2.2)}
+[data-style=hotel] #cats button{border-bottom:2px solid transparent;font:400 19px var(--fd);padding:9px 13px}
+[data-style=hotel] #cats [aria-current=true]{background:none;color:var(--ink);border-color:var(--red)}
+[data-style=hotel] .round{border-radius:50%}
+[data-style=hotel] #intro{background:radial-gradient(circle at 50% 34%,#2f7a61,#103528 54%,#071712)}
+[data-style=hotel] #intro::before{content:"";position:absolute;inset:14px;border:1px solid #d5dedaa0;outline:1px solid #d5deda50;outline-offset:-7px;pointer-events:none;z-index:1}
+[data-style=hotel] .embers{display:none}
+[data-style=hotel] #iArt>.cloche:not(.logo){animation:reveal 1.6s cubic-bezier(.2,.7,.2,1) both;transition:transform .9s cubic-bezier(.45,-.15,.3,1),opacity .4s .4s;transform-origin:70% 30%}
+[data-style=hotel] #intro.gone{transition:opacity .5s .75s,scale .5s .75s}
+[data-style=hotel] #intro.gone .cloche{transform:translate(46%,-70%) scale(1.25) rotate(34deg);opacity:0}
+[data-style=hotel] .hello{background:linear-gradient(#0000,#071712e0 42%)}[data-style=hotel] .hello p{color:#dbe6df}
+[data-style=hotel] .hello h1{font-size:clamp(42px,12vw,86px)}
+
+/* Kornet i čašica: dvije kuglice jedna do druge, treća povrh njih. Prednji rub (front) prekriva im dno. */
+.cone{position:relative;display:block;--dx:0%;--up:0%}
+.cone img{position:absolute;aspect-ratio:1;object-fit:contain}
+.cone.c-kornet{--hw:60%;--hb:-1%;--rim:45%;--sw:34%;--side:10%;--top:19%}
+.cone.c-casica{--hw:62%;--hb:-5%;--rim:29%;--sw:37%;--side:10%;--top:21%}
+.cone.c-kornet[data-n="1"]{--sw:38%}.cone.c-casica[data-n="1"]{--sw:50%}
+.cone .holder{width:var(--hw);left:calc(50% - var(--hw)/2);bottom:var(--hb)}
+.c-kornet .front{clip-path:polygon(28% 13%,31% 17%,36% 20%,43% 21.500%,50% 21.500%,57% 20%,64% 17%,70% 11%,72% 100%,28% 100%)}
+.c-casica .front{clip-path:polygon(0 15%,3% 18%,8% 20%,20% 22%,35% 23.200%,50% 23.600%,65% 23.200%,80% 22%,92% 20%,97% 18%,100% 15%,100% 100%,0 100%)}
+.cone .scoop{width:var(--sw);left:calc(50% - var(--sw)/2 + var(--dx));bottom:calc(var(--rim) + var(--up))}
+.cone:not([data-n="1"]) .scoop:nth-child(2){--dx:calc(var(--side)*-1)}.cone .scoop:nth-child(3){--dx:var(--side)}.cone .scoop:nth-child(4){--up:var(--top)}
+.hero.fresh{animation:none}.hero.fresh .scoop:nth-last-child(2){animation:plop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes plop{from{transform:translateY(-70%) scale(1.1,.9);opacity:0}}
+
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ [data-style=konoba] #stage{--sea:80%}
+ [data-style=konoba].day #copy{color:var(--ink)}[data-style=konoba] #copy h2,[data-style=grill].day #copy h2{text-shadow:none}
+ [data-style=beach] #stage{--sea:64%;--sand:82%}
+ [data-style=beach] #copy{color:var(--ink)}
+ [data-style=beach]:not(.day) #scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1c0a33e0 16%,#1c0a3300 58%)}
+ [data-style=cafe] #stage,[data-style=grill] #stage{--my:54%}
+ .isles{height:230px;top:calc(var(--sea) - 170px)}
+ .grove{left:0;right:0;top:auto;bottom:0;height:88%}.cypress{width:10%}
+ .palm{width:min(34%,420px)}
+ .corner{width:44px;height:44px}
+}

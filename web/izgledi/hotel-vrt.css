@@ -1,0 +1,45 @@
+/* Zimski vrt: lišće zakloni prozor pa se razmakne i pokaže jelo. */
+@import url(../fonts/fraunces-600i.css);
+:root{--fd:"fraunces-600i",Georgia,serif;--r1:99px;--r2:34px;--rc:99px;--bg:#081610;--ink:#f0f6e9;--soft:#a8bda9;--card:#13271c;--line:#f0f6e926;--price:#c6e29a;--nebo:radial-gradient(circle at 72% 10%,#dfeecb,#7fae9a 9%,#1f4b43 34%,#0b2a22 78%);--resetka:#cfe3c21f;--dno-b:#0b2018;--sjena:brightness(.62) saturate(1.1)}
+:root.day{--bg:#f3f7ec;--ink:#173021;--soft:#506554;--card:#fff;--line:#17302124;--price:#2b5e35;--nebo:radial-gradient(circle at 68% 6%,#fffef2,#f1f6d6 20%,#cfe6cf 56%,#acd3b8);--resetka:#ffffffd9;--dno-b:#f3f7ec;--sjena:none}
+:is(h1,h2,h3,#brand){letter-spacing:-.025em;line-height:1.02}
+#brand{font-size:24px}
+:root #stage{color:var(--ink);background:var(--nebo)}
+/* prozor staklenika: zrake iz središta i lukovi */
+.a1{left:var(--mx);top:calc(var(--my) + var(--s)*.3);width:max(150vw,1500px);aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(from -.45deg,var(--resetka) 0 .9deg,#0000 .9deg 18deg),radial-gradient(circle at 50% 50%,#0000 calc(var(--s)*.74),var(--resetka) calc(var(--s)*.74) calc(var(--s)*.76),#0000 calc(var(--s)*.76) calc(var(--s)*1.02),var(--resetka) calc(var(--s)*1.02) calc(var(--s)*1.04),#0000 calc(var(--s)*1.04))}
+/* sunce kroz staklo putuje kako gost lista */
+.a2{inset:-20%;background:linear-gradient(112deg,#fff0 34%,#fffbd66b 44% 49%,#fff0 56%,#fffbd64a 62% 65%,#fff0 71%);transform:translateX(calc(var(--at)*34% - 17%));transition:transform 1.6s cubic-bezier(.3,.6,.2,1)}
+.a3{left:0;right:0;bottom:0;height:calc(var(--ch,230px) + 54px);background:linear-gradient(#0000,var(--dno-b) 34%)}
+/* lišće ispred jela */
+#front{z-index:3}
+.b1,.b2{top:-3%;height:calc(100% - var(--ch,230px) + 8%);filter:var(--sjena) drop-shadow(0 12px 12px #0b2a1c66)}
+.b1{left:-3px;aspect-ratio:186/420;background:url(../img/o-lisce-a.webp) 0 0/100% 100%;transform:translateX(-50%) rotate(-4deg);transform-origin:0 100%}
+.b2{right:-3px;aspect-ratio:174/420;background:url(../img/o-lisce-b.webp) 0 0/100% 100%;transform:translateX(50%) rotate(4deg);transform-origin:100% 100%}
+.mijena .b1{animation:razmakni-l 1.5s cubic-bezier(.35,0,.15,1)}.mijena .b2{animation:razmakni-d 1.5s cubic-bezier(.35,0,.15,1)}
+@keyframes razmakni-l{0%{transform:translateX(-50%) rotate(-4deg)}26%,34%{transform:translateX(12%) rotate(5deg)}100%{transform:translateX(-50%) rotate(-4deg)}}
+@keyframes razmakni-d{0%{transform:translateX(50%) rotate(4deg)}26%,34%{transform:translateX(-12%) rotate(-5deg)}100%{transform:translateX(50%) rotate(4deg)}}
+.dish{filter:drop-shadow(0 15px 13px #0b2a1c80)}
+#floats,#lid,[data-a=lid]{display:none}
+#copy h2{font-size:clamp(31px,9.700vw,66px)}
+#copy p{color:var(--ink)}
+#stage .round{border-color:currentColor;background:none}
+#cats button{font:400 18px/1.25 var(--fd)}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+#rows h3{font-size:34px}
+#intro{background:var(--nebo)}
+#intro::before,#intro::after{content:"";position:absolute;top:-2svh;height:72svh;z-index:1;pointer-events:none;filter:drop-shadow(0 16px 16px #0b2a1c73)}
+#intro::before{left:-4px;aspect-ratio:186/420;background:url(../img/o-lisce-a.webp) 0 0/100% 100%;transform:translateX(-52%) rotate(-5deg);transform-origin:0 100%;animation:otvor-l 2.4s cubic-bezier(.4,0,.15,1)}
+#intro::after{right:-4px;aspect-ratio:174/420;background:url(../img/o-lisce-b.webp) 0 0/100% 100%;transform:translateX(52%) rotate(5deg);transform-origin:100% 100%;animation:otvor-d 2.4s cubic-bezier(.4,0,.15,1)}
+@keyframes otvor-l{0%,24%{transform:translateX(16%) rotate(6deg)}}
+@keyframes otvor-d{0%,24%{transform:translateX(-16%) rotate(-6deg)}}
+.hello{z-index:2;color:var(--ink);background:linear-gradient(#0000,var(--dno-b) 40%)}.hello h1{font-size:clamp(52px,15.500vw,116px)}.hello p{color:var(--ink)}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:20px;--pod:12px;--puni:.88;--max:70vw}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy{width:33%}.a3{display:none}:root:not(.day) .a2{opacity:.3}
+ .a1{-webkit-mask:radial-gradient(circle closest-side,#000 42%,#0000 60%);mask:radial-gradient(circle closest-side,#000 42%,#0000 60%)}.b1,.b2{height:106%}.b1{left:40%;-webkit-mask:linear-gradient(90deg,#0000,#000 26%);mask:linear-gradient(90deg,#0000,#000 26%);transform:none}.b2{transform:translateX(26%)}
+ .mijena .b1,.mijena .b2{animation-duration:1.8s}
+ @keyframes razmakni-l{0%,100%{transform:none}30%{transform:translateX(34%) rotate(5deg)}}
+ @keyframes razmakni-d{0%,100%{transform:translateX(26%)}30%{transform:translateX(-30%) rotate(-5deg)}}
+}

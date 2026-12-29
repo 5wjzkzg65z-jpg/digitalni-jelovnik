@@ -1,0 +1,38 @@
+/* Diner: jelo na kromiranom pultu, neonski krug na zidu i pod u kockicama. */
+@import url(../fonts/lobster.css);
+:root{--fd:"lobster",Georgia,serif;--r1:24px;--r2:22px;--rc:22px;--bg:#0c2a2e;--ink:#fdf6e9;--soft:#a9c9c6;--card:#133a3f;--line:#ffffff2e;--price:#ff9d8c;--zid:#0f3b40;--zid2:#0a2b30;--krug:#7d1420;--rub:#ff5a63;--k1:#f3ead9;--k2:#17191b;--plo:#3c0f16}
+:root.day{--bg:#fdf6e9;--ink:#3a1216;--soft:#6d5450;--card:#fff;--line:#3a121629;--price:#b01c28;--zid:#a9ddd3;--zid2:#8fcfc4;--krug:#c4222f;--rub:#fdf6e9;--plo:#b11c29}
+#brand{font-size:26px}
+:root #stage{color:#fff;background:linear-gradient(90deg,var(--zid2) 1px,#0000 1px 26px) 50% 0/26px 100%,var(--zid)}
+/* natpis u obliku gumba */
+.a1{left:var(--mx);top:calc(var(--my) - var(--s)*.06);width:calc(var(--s)*1.13);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 34% 26%,#ffffff59,#fff0 34%),var(--krug);box-shadow:0 0 0 7px var(--rub),0 0 0 10px var(--krug),0 16px 24px #0005}
+:root:not(.day) .a1{box-shadow:0 0 0 5px var(--rub),0 0 26px 8px #ff5a6399,inset 0 0 40px #0006;animation:zuji 5s infinite}
+@keyframes zuji{0%,91%,94%,97%,100%{filter:none}92.500%,95.500%{filter:brightness(.72)}}
+.mijena .a1{animation:gumb .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gumb{from{scale:.84;rotate:-9deg}}
+/* krom, kockice i crvena vinilna stranica pulta */
+.a2{left:0;right:0;top:var(--pult);height:26px;background:linear-gradient(#f9fbfc,#b9c3c8 26%,#5d686e 34%,#e9eef1 48%,#fff 58%,#87939a 78%,#4a5459)}
+.a3{left:0;right:0;top:calc(var(--pult) + 26px);height:22px;background:conic-gradient(var(--k1) 25%,var(--k2) 0 50%,var(--k1) 0 75%,var(--k2) 0) 50% 0/22px 22px}
+.a4{left:0;right:0;top:calc(var(--pult) + 48px);bottom:0;background:linear-gradient(#0004,#0000 26px),var(--plo)}
+.dish{filter:drop-shadow(0 9px 5px #0006)}
+#copy{padding-bottom:4px}
+#copy h2{font-size:clamp(25px,7.700vw,38px);line-height:1.1;text-shadow:0 2px 0 #0005}
+#copy p{margin:3px auto 9px;color:#ffe9e2}
+#stage .main{background:#fdf6e9;color:#8f1420;box-shadow:inset 0 -4px 0 #d9c7a8}
+#stage .round{background:#0003}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+#cats button{font:400 19px/1.2 var(--fd)}
+#intro{background:conic-gradient(#f3ead9 25%,#17191b 0 50%,#f3ead9 0 75%,#17191b 0) 50% 100%/44px 44px}
+#intro::before{content:"";position:absolute;inset:0 0 22%;background:linear-gradient(90deg,#8fcfc4 1px,#0000 1px 26px) 50% 0/26px 100%,#a9ddd3;border-bottom:18px solid #c9d2d6}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(94vw,56svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 34% 26%,#ffffff59,#fff0 34%),#c4222f;box-shadow:0 0 0 8px #fdf6e9,0 0 0 12px #c4222f,0 20px 30px #0005}
+.hello{background:linear-gradient(#0000 0 84px,#b11c29 84px);padding-top:104px}
+.hello h1{font-size:clamp(44px,13.500vw,90px);text-shadow:0 3px 0 #0005}.hello p{color:#ffe9e2}
+.hello .main{background:#fdf6e9;color:#8f1420}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--C:calc(var(--ch) + 52px)}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(49px,4.44vw,84px)}
+ #copy{color:var(--ink)}#copy h2{text-shadow:none}#copy p{color:var(--soft)}
+ #stage .main{background:var(--red);color:var(--on);box-shadow:none}
+}

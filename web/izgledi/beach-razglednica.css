@@ -1,0 +1,43 @@
+/* Razglednica: putnički plakat s plohama boje. Jedrilica dođe do kraja kad gost dođe do zadnjeg pića. */
+@import url(../fonts/righteous.css);
+:root{--fd:"righteous",sans-serif;--r1:26px;--r2:0px;--rc:22px;--bg:#0e1b3d;--ink:#fdf1d8;--soft:#b9c0d8;--card:#182a57;--line:#fdf1d82b;--price:#ffb765;--rub:#fdf1d8;--n1:#1b2f66;--n2:#243c7c;--sunce:#fdf1d8;--b1:#16254f;--b2:#0f1b3c;--m1:#2c5d92;--m2:#234a7b;--grad:#0a122b;--slovo:#fdf1d8;--jed:#fdf1d8}
+:root.day{--bg:#fdf1d8;--ink:#17325a;--soft:#59617a;--card:#fff9ea;--line:#17325a29;--price:#a83312;--rub:#fffaf0;--n1:#fbd98c;--n2:#f8c967;--sunce:#f26b3c;--b1:#e39a72;--b2:#b3593f;--m1:#2f9fae;--m2:#1b7b8d;--grad:#17325a;--slovo:#17325a;--jed:#fffaf0}
+#brand{font-size:21px}
+:root #stage{--more:calc(var(--my) + var(--s)*.12);color:var(--slovo);background:repeating-conic-gradient(from 3deg at 50% var(--more),var(--n1) 0 9deg,var(--n2) 0 18deg)}
+.a1{left:50%;top:calc(var(--more) - var(--s)*.62);width:calc(var(--s)*1.02);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:var(--sunce)}
+.a2,.a3{left:0;right:0;bottom:calc(100% - var(--more) - 1px);height:92px}
+.a2{background:var(--b1);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 92' preserveAspectRatio='none'%3E%3Cpath d='M0 92V44L46 14l40 24 34-20 50 40 62 22 44-10 46-44 36 16 42-32v82z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 92' preserveAspectRatio='none'%3E%3Cpath d='M0 92V44L46 14l40 24 34-20 50 40 62 22 44-10 46-44 36 16 42-32v82z'/%3E%3C/svg%3E") 0 0/100% 100%}
+/* grad na stijeni, sa zidinama i zvonikom */
+.a3{background:var(--grad);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 92' preserveAspectRatio='xMaxYMax slice'%3E%3Cpath d='M250 92l14-20h8V58h5v4h5v-4h5v4h5v-4h5v14h16V56l9-8 9 8v12h7V30h3v-8l7-12 7 12v8h3v36h9V50l11-9 11 9v20h9V46h4v5h6v-5h6v5h6v-5h4v46z'/%3E%3Cpath d='M0 92l22-16h40l26 16zM30 77c0-16 4-34 6-34s6 18 6 34zM46 77c0-12 3-24 5-24s5 12 5 24z'/%3E%3C/svg%3E") 100% 100%/cover;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 92' preserveAspectRatio='xMaxYMax slice'%3E%3Cpath d='M250 92l14-20h8V58h5v4h5v-4h5v4h5v-4h5v14h16V56l9-8 9 8v12h7V30h3v-8l7-12 7 12v8h3v36h9V50l11-9 11 9v20h9V46h4v5h6v-5h6v5h6v-5h4v46z'/%3E%3Cpath d='M0 92l22-16h40l26 16zM30 77c0-16 4-34 6-34s6 18 6 34zM46 77c0-12 3-24 5-24s5 12 5 24z'/%3E%3C/svg%3E") 100% 100%/cover}
+.a4{left:0;right:0;top:var(--more);bottom:0;background:repeating-linear-gradient(var(--m1) 0 15px,var(--m2) 15px 21px)}
+.a5{top:var(--more);left:50%;translate:-50% 0;width:calc(var(--s)*.86);height:74px;background:repeating-linear-gradient(var(--sunce) 0 6px,#0000 6px 21px);opacity:.8;clip-path:polygon(0 0,100% 0,72% 100%,28% 100%)}
+.a6{top:calc(var(--more) - 47px);left:calc(5% + var(--at)*74%);width:62px;height:62px;transition:left 1.4s cubic-bezier(.4,0,.2,1);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 62'%3E%3Cpath fill='%23fffaf0' d='M30 3v42H6C18 34 26 20 30 3zM34 10c10 10 16 22 18 35H34z'/%3E%3Cpath fill='%23c5402a' d='M4 48h54c-4 8-9 11-15 11H17C11 59 7 55 4 48z'/%3E%3C/svg%3E") 0 0/100%;animation:ljulja 3.4s ease-in-out infinite alternate;transform-origin:50% 90%}
+@keyframes ljulja{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.a7{left:0;right:0;bottom:0;height:176px;background:var(--m2)}
+.b1{inset:0;border:9px solid var(--rub)}
+.dish{filter:drop-shadow(0 10px 8px #0a122b55)}
+#floats{display:none}
+#copy h2{text-transform:uppercase;line-height:.96;color:var(--slovo)}
+#copy p,#copy .mini{color:#fff}
+#copy .round{color:#fff}
+.mijena #copy h2{animation:natpis .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes natpis{from{opacity:0;transform:translateY(16px)}}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+#cats button{font:400 16px/1 var(--fd)}
+#intro{background:repeating-conic-gradient(from 3deg at 50% 38%,#fbd98c 0 9deg,#f8c967 0 18deg)}
+#intro::before{content:"";position:absolute;left:50%;top:38%;width:min(86vw,50svh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#f26b3c}
+#intro::after{content:"";position:absolute;inset:0;border:12px solid #fffaf0;pointer-events:none}
+.hello{background:linear-gradient(#17325a 0 0) 0 40px no-repeat;padding-bottom:max(56px,8svh)}
+.hello::before{content:"";position:absolute;left:0;right:0;top:10px;height:31px;background:#17325a;clip-path:polygon(0 100%,0 40%,14% 0,26% 60%,42% 20%,60% 80%,78% 10%,100% 70%,100% 100%)}
+.hello h1{text-transform:uppercase;font-size:clamp(38px,11.500vw,84px)}.hello p{color:#fbd98c}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ #copy .znakovi{top:14px}#copy h2{top:24px}
+ .a7{height:calc(140px + var(--ph))}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--more:min(48%,calc(100% - var(--ch,250px) - 54px));--mx:71%;background:repeating-conic-gradient(from 3deg at 71% var(--more),var(--n1) 0 9deg,var(--n2) 0 18deg)}
+ .a1,.a5{left:71%}.a2,.a3{height:190px}.a7{display:none}.a6{width:110px;height:110px;top:calc(var(--more) - 84px);left:calc(3% + var(--at)*38%)}
+ #copy{top:calc(var(--more) + 32px);translate:none;width:40%}
+ #copy h2{font-size:clamp(46px,5vw,76px);color:#fff;text-shadow:0 2px 0 #0a122b55}
+ :root.day #stage{--m1:#1d7f90;--m2:#14687a}
+}

@@ -1,0 +1,42 @@
+/* Maslinik: dvije grane, tanak luk i puno zraka. */
+@import url(../fonts/cormorant-garamond-600i.css);
+:root{--fd:"cormorant-garamond-600i",Georgia,serif;--r1:99px;--r2:0px;--rc:99px;--bg:#1d2214;--ink:#eff1e2;--soft:#b8bfa3;--card:#282f1c;--line:#ffffff29;--price:#dbe08e;--luk:#a9b27a;--polje:#262d1a}
+:root.day{--bg:#eef0e6;--ink:#2a3015;--soft:#5c6447;--card:#fafbf5;--line:#2a301529;--price:#5a6118;--luk:#7f8a4a;--polje:#e2e6d2}
+:is(h1,h2,h3,#brand){letter-spacing:-.01em;line-height:1}
+#brand{font-size:28px}
+:root #stage{color:var(--ink);margin:0;background:var(--bg)}
+/* luk iznad jela, kao prozor na masliniku */
+.a1{left:50%;top:26px;width:calc(var(--s)*1.16);height:calc(var(--my) + var(--s)*.5);translate:-50% 0;border-radius:999px 999px 0 0;background:var(--polje);box-shadow:0 0 0 1px var(--luk),0 0 0 9px var(--bg),0 0 0 10px var(--luk);clip-path:inset(-12px -12px 0)}
+.b1{left:-46px;top:-18px;width:min(39vw,180px);aspect-ratio:253/460;background:url(../img/o-maslina-a.webp) 0 0/100% 100%;transform-origin:60% 0;animation:grana 8s ease-in-out infinite alternate;filter:drop-shadow(0 12px 9px #2a301540)}
+.b2{right:-30px;top:calc(var(--my) + var(--s)*.36);width:min(48vw,200px);aspect-ratio:460/222;background:url(../img/o-maslina-b.webp) 0 0/100% 100%;transform-origin:100% 40%;animation:grana 6s ease-in-out infinite alternate-reverse;filter:drop-shadow(0 10px 8px #2a301540)}
+#front{z-index:3}
+@keyframes grana{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.mijena .b1{animation:puhne 1.4s cubic-bezier(.3,.8,.4,1),grana 8s 1.4s ease-in-out infinite alternate}
+.mijena .b2{animation:puhne 1.2s cubic-bezier(.3,.8,.4,1),grana 6s 1.2s ease-in-out infinite alternate-reverse}
+@keyframes puhne{0%{transform:rotate(-3deg)}30%{transform:rotate(9deg)}65%{transform:rotate(-7deg)}100%{transform:rotate(-3deg)}}
+.dish{filter:drop-shadow(0 16px 12px #1b210c66)}
+#floats{display:none}
+#copy h2{font-size:clamp(33px,10.200vw,58px)}
+#copy p{font-size:17px;color:var(--soft)}
+#stage .round{border-color:var(--luk);background:none}
+#cats button{font:400 21px/1.1 var(--fd)}
+#cats [aria-current=true]{background:none;color:var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8'%3E%3Cpath d='M1 5c14-5 28 4 42-1 6-2 11-2 16 0' fill='none' stroke='%237f8a4a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 50% 96%/56px 8px no-repeat}
+#rows h3{font-size:36px}
+#intro{background:#eef0e6}
+#intro::before,#intro::after{content:"";position:absolute;z-index:1}
+#intro::before{left:-26px;top:-20px;width:min(56vw,34svh);aspect-ratio:253/460;background:url(../img/o-maslina-a.webp) 0 0/100% 100%;transform-origin:60% 0;animation:grana 8s ease-in-out infinite alternate}
+#intro::after{right:-34px;top:54%;width:min(60vw,34svh);aspect-ratio:460/222;background:url(../img/o-maslina-b.webp) 0 0/100% 100%;transform-origin:100% 40%;animation:grana 6s ease-in-out infinite alternate-reverse}
+#iArt::before{content:"";position:absolute;left:50%;top:9%;width:min(86vw,52svh);height:60%;translate:-50% 0;border-radius:999px 999px 0 0;background:#e2e6d2;box-shadow:0 0 0 1px #7f8a4a,0 0 0 10px #eef0e6,0 0 0 11px #7f8a4a}
+:root [data-kind=flat] #iArt>img:not(.logo){width:min(76vw,46svh);animation:reveal 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hello{z-index:2;color:#2a3015;background:linear-gradient(#eef0e600,#eef0e6 28%)}.hello h1{font-size:clamp(50px,15vw,106px)}.hello p{color:#4d5538}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:42px;--pod:12px}
+}
+@media(max-height:680px) and (max-width:899px){
+ .b2{right:-64px;top:calc(var(--my) + var(--s)*.3)}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(55px,5.00vw,95px)}
+ .a1{left:69%;top:7%;height:93%}
+ .b1{left:52%;width:210px}.b2{right:2%;top:62%;width:260px}
+}

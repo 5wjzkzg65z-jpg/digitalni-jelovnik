@@ -1,0 +1,37 @@
+/* Velika pizza: preko cijelog zaslona, kotrlja se, a zid mijenja boju. */
+@import url(../fonts/archivo-black.css);
+:root:root{--fd:"archivo-black",Impact,sans-serif;--r1:99px;--r2:0px;--rc:99px;--bg:hsl(var(--h) 88% 62%);--ink:#14110f;--soft:#14110fd9;--card:#fff8ec;--line:#14110f40;--price:#a3200c}
+:is(h1,h2,h3,#brand){letter-spacing:-.045em;line-height:.92;text-transform:uppercase}
+#brand{font-size:20px;letter-spacing:-.03em}
+:root #stage{color:#14110f;margin:0;background:none}
+.rijec{display:block;position:absolute;left:50%;top:calc(var(--my) - var(--s)*.51);translate:-50% -50%;font:400 calc(128cqw/var(--len))/.8 var(--fd);letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap;color:#ffffff73}
+.board{display:none}
+.dish{filter:drop-shadow(0 26px 22px #14110f66)}
+.f>*{animation-name:sway}.f:nth-child(5){display:none}
+#copy h2{font-size:clamp(36px,calc(118vw/var(--rijec)),68px)}
+#copy p{font-weight:600}
+#stage .main{background:#14110f;color:#fff;padding-inline:26px}
+#stage .round{border:0;background:#fff8ec}
+#stage .mini button{background:#fff8ec;border-radius:22px;padding:0 15px;text-decoration:none}.mini{gap:8px}
+#cats{background:var(--bg)}
+#cats button{color:#14110f}
+#cats [aria-current=true]{background:#14110f;color:#fff}
+#lang{background:#fff8ec;border:0}
+#list{max-width:none;background:#fff8ec;border-radius:36px 36px 0 0;padding-inline:max(16px,calc(50vw - 434px));--line:#14110f26;margin-top:-2px}
+#rows h3{font-size:34px}
+#dock{position:fixed;border:0;background:#fff8ec}
+#dock .cart{background:#14110f;color:#fff}
+#intro{background:#f7a21b}
+:root [data-kind=flat] #iArt>:not(.logo){width:min(168vw,96svh);top:min(20%,calc(100svh - 620px));max-width:none;filter:drop-shadow(0 12px 14px #14110f4d)}
+.hello{color:#14110f;background:none;text-align:left;padding-inline:18px}.hello p{color:#14110f;font-weight:600}
+.hello h1{font-size:clamp(60px,19vw,150px)}
+.hello .main{background:#14110f;color:#fff}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage.flat{--s:min(132vw,calc((var(--H) - var(--gh) - 34px)*1.2));--my:calc(100% - var(--s)*.31)}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage.flat{--s:min(58vw,116svh);--mx:74%;--my:56%}
+ .rijec{left:74%;top:9%;font-size:calc(66cqw/var(--len))}
+ #copy h2{font-size:clamp(52px,6vw,104px)}
+ #stage .mini button{background:none;padding:0;text-decoration:underline}.mini{gap:18px}
+}

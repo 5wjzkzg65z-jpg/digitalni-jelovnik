@@ -1,0 +1,37 @@
+/* Akvarel: boja pića razlije se po mokrom papiru. */
+@import url(../fonts/kaushan-script.css);
+:root:root{--fd:"kaushan-script",cursive;--r1:20px;--r2:4px;--rc:20px;--bg:#fdfdfb;--ink:#1c3a58;--soft:#45607b;--card:#fff;--line:#1c3a5826;--price:#a3315a;
+ --papir:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='.9'%3E%3CfeDistantLight azimuth='50' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+:is(h1,h2,h3,#brand){letter-spacing:-.005em;line-height:1.12}
+#brand{font-size:25px}
+body{background:var(--papir) #fdfdfb;background-blend-mode:multiply}
+#cats{background:#fdfdfb}
+:root #stage{color:#1c3a58;margin:0;background:none}
+/* tri mrlje iz iste slike, svaka u svojoj nijansi pića */
+:is(.a1,.a2,.a3){left:var(--mx);top:var(--my);aspect-ratio:1;-webkit-mask:url(../img/o-mrlje.webp) var(--koja) 50%/330% auto no-repeat;mask:url(../img/o-mrlje.webp) var(--koja) 50%/330% auto no-repeat;mix-blend-mode:multiply}
+.a1{--koja:1.200%;width:calc(var(--s)*1.5);translate:-50% -50%;background:hsl(var(--h) 86% 58%);transform:rotate(calc(var(--turn)*67deg))}
+.a2{--koja:49.500%;width:calc(var(--s)*1.02);translate:-92% -84%;background:hsl(calc(var(--h) + 34) 88% 62%);transform:rotate(calc(var(--turn)*-40deg))}
+.a3{--koja:97.500%;width:calc(var(--s)*.92);translate:-4% -8%;background:hsl(calc(var(--h) - 30) 82% 62%);transform:rotate(calc(var(--turn)*52deg))}
+.mijena .a1{animation:razlij 1.7s cubic-bezier(.12,.72,.18,1)}.mijena .a2{animation:razlij 1.9s .18s cubic-bezier(.12,.72,.18,1) backwards}.mijena .a3{animation:razlij 2s .3s cubic-bezier(.12,.72,.18,1) backwards}
+@keyframes razlij{0%{scale:.08;opacity:0;filter:blur(7px)}18%{opacity:1}100%{scale:1;filter:blur(0)}}
+.dish{filter:drop-shadow(0 14px 10px #1c3a5840)}
+#floats{display:none}
+#copy h2{font-size:clamp(32px,10vw,56px)}
+#copy p{font-size:17px}
+#stage .round{border-color:#1c3a5880;background:none}
+#cats button{font:400 19px/1.2 var(--fd)}
+#cats [aria-current=true]{color:var(--ink);background:hsl(var(--h) 86% 58%/.34);border-radius:46% 54% 58% 42%/58% 46% 54% 42%;transition:background .8s}
+#rows h3{font-size:34px}
+#intro{background:var(--papir) #fdfdfb;background-blend-mode:multiply}
+#iArt::before,#iArt::after{content:"";position:absolute;left:50%;top:36%;aspect-ratio:1;mix-blend-mode:multiply;-webkit-mask:url(../img/o-mrlje.webp) var(--koja) 50%/330% auto no-repeat;mask:url(../img/o-mrlje.webp) var(--koja) 50%/330% auto no-repeat;animation:razlij 2.6s .2s cubic-bezier(.12,.72,.18,1) both}
+#iArt::before{--koja:1.200%;width:min(150vw,92svh);translate:-50% -50%;background:#ff8a2a}
+#iArt::after{--koja:97.500%;width:min(110vw,66svh);translate:-30% -20%;background:#f0386b;z-index:-1}
+#iArt{position:absolute;inset:0;isolation:isolate}
+.hello{color:#1c3a58;background:linear-gradient(#fdfdfb00,#fdfdfb 40%)}.hello p{color:#35536f}.hello h1{font-size:clamp(50px,15vw,106px)}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:30px;--pod:26px;--puni:.88;--max:66vw}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(55px,5.00vw,95px)}
+ .a1{width:calc(var(--s)*1.4)}
+}

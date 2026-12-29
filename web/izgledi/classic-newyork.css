@@ -1,0 +1,49 @@
+/* New York: pločice iz podzemne, natpis postaje i linija na kojoj je svako jelo jedna stanica. */
+@import url(../fonts/bebas-neue.css);
+:root{--fd:"bebas-neue",Impact,sans-serif;--r1:4px;--r2:6px;--rc:4px;--bg:#101214;--ink:#f5f5f2;--soft:#b5b9bc;--card:#1b1e21;--line:#ffffff2e;--price:#ff8d7e;--pl1:#4a5256;--pl2:#343b3f;--fuga:#1c2022;--rub:#7d1712;--sj:#ffffff1f}
+:root.day{--bg:#f6f4ee;--ink:#17191b;--soft:#55595c;--card:#fff;--line:#17191b2b;--price:#a81c14;--pl1:#fff;--pl2:#ebe9e2;--fuga:#c9c6bc;--rub:#c22a22;--sj:#fff}
+:is(h1,h2,h3,#brand){letter-spacing:.015em;line-height:1}
+#brand{font-size:28px}
+:root #stage{color:#fff;background:linear-gradient(335deg,var(--fuga) 23px,#0000 23px) 32px 0,linear-gradient(155deg,var(--fuga) 23px,#0000 23px) 32px 0,linear-gradient(335deg,var(--fuga) 23px,#0000 23px) 0 29px,linear-gradient(155deg,var(--fuga) 23px,#0000 23px) 0 29px,var(--pl1);
+ background:conic-gradient(from 90deg at 2px 2px,#0000 25%,#0000 0),var(--cigle) 50% 0/76px 60px;
+ --cigle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='60'%3E%3Crect width='76' height='60' fill='%23c9c6bc'/%3E%3Cg id='a'%3E%3Crect x='1' y='1' width='74' height='28' rx='2' fill='%23f1efe8'/%3E%3Cpath d='M1 3a2 2 0 012-2h70a2 2 0 012 2v3H1z' fill='%23fff'/%3E%3Cpath d='M1 25h74v2a2 2 0 01-2 2H3a2 2 0 01-2-2z' fill='%23dcd9cf'/%3E%3C/g%3E%3Cuse href='%23a' x='-38' y='30'/%3E%3Cuse href='%23a' x='38' y='30'/%3E%3C/svg%3E")}
+:root:not(.day) #stage{--cigle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='60'%3E%3Crect width='76' height='60' fill='%2315191b'/%3E%3Cg id='a'%3E%3Crect x='1' y='1' width='74' height='28' rx='2' fill='%23384145'/%3E%3Cpath d='M1 3a2 2 0 012-2h70a2 2 0 012 2v3H1z' fill='%234d585d'/%3E%3Cpath d='M1 25h74v2a2 2 0 01-2 2H3a2 2 0 01-2-2z' fill='%23272e31'/%3E%3C/g%3E%3Cuse href='%23a' x='-38' y='30'/%3E%3Cuse href='%23a' x='38' y='30'/%3E%3C/svg%3E")}
+/* svjetlo prolaznog vlaka */
+.a1{inset:0;background:linear-gradient(100deg,#0000 30%,var(--sj) 46%,#0000 62%) 160% 0/60% 100% no-repeat;opacity:.9}
+.mijena .a1{animation:vlak 1s ease-out}
+@keyframes vlak{from{background-position:-160% 0}to{background-position:260% 0}}
+/* mozaik traka */
+.a2,.a3{left:0;right:0;height:15px;background:conic-gradient(var(--rub) 25%,#0000 0 50%,var(--rub) 0 75%,#0000 0) 50% 0/15px 15px,color-mix(in srgb,var(--rub) 62%,#fff)}
+.a2{top:0}.a3{display:none}
+/* ploča s imenom postaje */
+#note{z-index:4}
+.rijec{display:none}
+#copy{background:#121416;border-top:4px solid #fff;outline:4px solid #121416;outline-offset:0;padding-top:14px!important}
+#copy h2{font-size:clamp(34px,11vw,62px)}
+#copy p{color:#dfe2e4;margin-top:4px}
+#stage .round{border-color:#ffffff80}
+/* linija: zadnje stanice su iza gosta, sljedeće ispred */
+.tocke{display:flex;position:absolute;left:26px;right:26px;top:38px;height:44px;justify-content:space-between;align-items:center;padding:0}
+.tocke::before{content:"";position:absolute;left:-26px;right:-26px;height:13px;background:var(--red)}
+.tocke i{position:relative;width:17px;height:17px;border-radius:50%;background:#fff;border:4px solid #17191b;transition:.3s}
+.tocke .on{width:40px;height:40px;background:var(--red);border-color:#fff;box-shadow:0 0 0 3px #17191b,0 4px 10px #0006;margin-inline:-11px}
+.rbr{display:block;position:absolute;left:26px;right:26px;top:38px;height:44px}
+.rbr{display:none}
+.dish{filter:drop-shadow(0 16px 12px #0007)}
+#cats [aria-current=true]{background:#17191b;color:#fff}.day #cats [aria-current=true]{background:#17191b}
+:root:not(.day) #cats [aria-current=true]{background:#fff;color:#17191b}
+#cats button{font:400 21px/1.1 var(--fd);letter-spacing:.03em}
+.main{font:400 22px/1.1 var(--fd);letter-spacing:.03em}
+#intro{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='60'%3E%3Crect width='76' height='60' fill='%23c9c6bc'/%3E%3Cg id='a'%3E%3Crect x='1' y='1' width='74' height='28' rx='2' fill='%23f1efe8'/%3E%3Cpath d='M1 3a2 2 0 012-2h70a2 2 0 012 2v3H1z' fill='%23fff'/%3E%3Cpath d='M1 25h74v2a2 2 0 01-2 2H3a2 2 0 01-2-2z' fill='%23dcd9cf'/%3E%3C/g%3E%3Cuse href='%23a' x='-38' y='30'/%3E%3Cuse href='%23a' x='38' y='30'/%3E%3C/svg%3E") 50% 0/101px 80px}
+.hello{background:linear-gradient(#0000 0 56px,#121416 56px 62px,#fff 62px 66px,#121416 66px);padding-top:86px}
+.hello h1{font-size:clamp(62px,19vw,130px)}.hello p{color:#dfe2e4}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:82px;--pod:12px;--max:74vw}#copy{min-height:var(--ch)}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(59px,5.42vw,103px)}
+ #copy{padding:30px 34px 20px!important;outline-width:8px}
+ .tocke{top:26px;left:5%;right:5%}.tocke::before{left:-10%;right:-10%}
+ :root #stage{--my:56%}
+ .a3{display:block;bottom:18%}
+}

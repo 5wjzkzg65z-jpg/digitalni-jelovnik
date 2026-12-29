@@ -1,0 +1,45 @@
+/* Laguna: tirkizna voda odozgo, svako piće pluta u svom kolutu, a pjena liže pijesak. */
+@import url(../fonts/baloo-2-800.css);
+:root{--fd:"baloo-2-800",sans-serif;--r1:24px;--r2:28px;--rc:22px;--bg:#062a35;--ink:#eefcfb;--soft:#a5cdd1;--card:#0b3946;--line:#ffffff29;--price:#ffb199;--pijesak:#0a3341;--pjena:#8fdce0;--voda:brightness(.36) saturate(1.3)}
+:root.day{--bg:#fffaf0;--ink:#083c4a;--soft:#45707a;--card:#fff;--line:#083c4a24;--price:#b23520;--pijesak:#fcefd6;--pjena:#fff;--voda:none}
+:is(h1,h2,h3,#brand){letter-spacing:-.02em;line-height:1.02}
+#brand{font-size:23px}
+:root #stage{color:var(--ink);background:#17a9b0}
+:root:not(.day) #stage{background:#06323d}
+.a1,.a2{inset:-14%;background:url(../img/t-voda.webp) 50% 50%/auto 58%;filter:var(--voda);animation:voda 13s ease-in-out infinite alternate}
+
+.a2{mix-blend-mode:screen;opacity:.42;scale:-1.25 1.25;animation-duration:17s;animation-direction:alternate-reverse}
+@keyframes voda{from{transform:translate(-3%,-2%) rotate(-1deg)}to{transform:translate(3%,3%) rotate(1.5deg)}}
+/* bazenska rasvjeta */
+:root:not(.day) .a3{left:var(--mx);top:var(--my);width:calc(var(--s)*2);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle closest-side,#6ff2ee66,#0000)}
+.a4,.a5{left:-4%;right:-4%;bottom:0;height:calc(var(--ch,230px) + 46px);-webkit-mask:var(--val) 0 0/100% 100%;mask:var(--val) 0 0/100% 100%;--val:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cpath d='M0 30C50 6 104 4 158 22s96 26 142 8 72-20 100-8v290H0z'/%3E%3C/svg%3E")}
+.a4{background:linear-gradient(var(--pjena),#fff0 60px);animation:plima 4.6s ease-in-out infinite alternate}
+.a5{background:linear-gradient(#0a3c4640,#0000 46px),var(--pijesak);bottom:-12px}
+@keyframes plima{from{transform:translateY(-3px)}to{transform:translateY(-15px)}}
+/* kolut: za tanjure je krug, a oko čaše elipsa kojoj je prednji dio ispred čaše */
+.dish::before,.dish.tall::after{content:"";position:absolute;background:url(../img/o-kolut.webp) 0 0/100% 100%;pointer-events:none}
+.dish::before{inset:-15%;z-index:-1;animation:orbit 60s linear infinite}
+.dish.tall::before,.dish.tall::after{inset:62% -16% -19%;animation:none}
+.dish.tall::after{clip-path:inset(52% 0 0);z-index:1}
+.dish{filter:drop-shadow(0 16px 12px #04485399)}
+.dish[data-p="0"]{animation:pluta 4.8s ease-in-out infinite alternate}
+@keyframes pluta{from{translate:0 -6px;rotate:-1.6deg}to{translate:0 7px;rotate:1.8deg}}
+#floats{display:none}
+#copy h2{font-size:clamp(28px,9vw,50px)}
+#cats [aria-current=true]{background:var(--red);color:var(--on)}
+#intro{background:#17a9b0}
+#intro::before,#intro::after{content:"";position:absolute;inset:-14%;background:url(../img/t-voda.webp) 50% 50%/auto 62%;animation:voda 13s ease-in-out infinite alternate}
+#intro::after{mix-blend-mode:screen;opacity:.4;scale:-1.25 1.25;animation-duration:17s;z-index:0;pointer-events:none}
+#iArt,.hello{position:relative;z-index:1}#iArt{position:absolute;inset:0}
+#iArt::before{content:"";position:absolute;left:50%;top:36%;width:min(112vw,68svh);aspect-ratio:1;translate:-50% -50%;background:url(../img/o-kolut.webp) 0 0/100%;filter:drop-shadow(0 24px 26px #04485380);animation:spin 70s linear infinite}
+.hello{background:linear-gradient(#063b4600,#063b46e6 24%)}.hello h1{font-size:clamp(50px,15vw,106px)}.hello p{color:#dff8f6}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){
+ :root #stage{--lift:18px;--pod:46px;--puni:.8;--max:68vw}
+ :root #stage:not(.flat){--puni:.82;--pod:64px;--max:78vw}
+}
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+ #copy h2{font-size:clamp(50px,4.58vw,87px)}
+ .a4,.a5{left:-6%;right:auto;top:0;bottom:0;width:58%;height:auto;-webkit-mask:var(--obala) 0 0/100% 100%;mask:var(--obala) 0 0/100% 100%;--obala:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400' preserveAspectRatio='none'%3E%3Cpath d='M270 0c24 50 26 104 8 158s-26 96-8 142 20 72 8 100H0V0z'/%3E%3C/svg%3E")}
+ .a4{background:linear-gradient(270deg,var(--pjena),#fff0 70px);left:-4.500%}
+ #copy{color:var(--ink)}
+}
